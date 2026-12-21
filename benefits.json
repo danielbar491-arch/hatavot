@@ -16620,6 +16620,165 @@
    ],
    "validUntil": "",
    "seen": "2026-12-21"
+  },
+  {
+   "program": "aguda",
+   "merchant": "נטשה דנונה",
+   "discount": "15% הנחה",
+   "title": "15% הנחה ברכישה באתר נטשה דנונה",
+   "details": "15% הנחה ברכישה באתר נטשה דנונה",
+   "howToRedeem": "מזינים בקופה באתר את קוד הקופון.",
+   "category": "בריאות ויופי",
+   "type": "coupon",
+   "online": true,
+   "source": "אגודת הסטודנטים - המכללה למנהל",
+   "url": "https://agudacolman.co.il/%D7%93%D7%A3-%D7%94%D7%98%D7%91%D7%95%D7%AA/",
+   "validUntil": "",
+   "seen": "2026-12-21",
+   "keywords": [
+    "Natasha Denona",
+    "נטשה דנונה"
+   ],
+   "value": 15,
+   "code": "COL15"
+  },
+  {
+   "program": "aguda",
+   "merchant": "9TO5",
+   "discount": "15% הנחה",
+   "title": "15% הנחה על משקפי שמש ומשקפי ראייה, כולל עדשות",
+   "details": "15% הנחה על משקפי שמש ומשקפי ראייה, כולל עדשות",
+   "howToRedeem": "מציגים כרטיס סטודנט בסניף.",
+   "category": "בריאות ויופי",
+   "type": "club",
+   "online": false,
+   "source": "אגודת הסטודנטים - המכללה למנהל",
+   "url": "https://agudacolman.co.il/%D7%93%D7%A3-%D7%94%D7%98%D7%91%D7%95%D7%AA/",
+   "validUntil": "",
+   "seen": "2026-12-21",
+   "keywords": [
+    "9to5",
+    "9 TO 5"
+   ],
+   "value": 15
+  },
+  {
+   "program": "aguda",
+   "merchant": "פלטין",
+   "discount": "10% הנחה",
+   "title": "10% הנחה באתר פלטין",
+   "details": "10% הנחה באתר פלטין",
+   "howToRedeem": "מזינים בקופה באתר את קוד הקופון.",
+   "category": "אופנה",
+   "type": "coupon",
+   "online": true,
+   "source": "אגודת הסטודנטים - המכללה למנהל",
+   "url": "https://agudacolman.co.il/%D7%93%D7%A3-%D7%94%D7%98%D7%91%D7%95%D7%AA/",
+   "validUntil": "",
+   "seen": "2026-12-21",
+   "keywords": [
+    "פלטין",
+    "פלטין אקספרס"
+   ],
+   "value": 10,
+   "code": "AGUDA"
+  },
+  {
+   "program": "aguda",
+   "merchant": "MAINSTREAM",
+   "discount": "10% הנחה",
+   "title": "10% הנחה בסניף הזהב (ראשון לציון)",
+   "details": "10% הנחה בסניף הזהב (ראשון לציון)",
+   "howToRedeem": "מציגים תעודת סטודנט בתוקף. בסניף הזהב בלבד.",
+   "category": "אופנה",
+   "type": "club",
+   "online": false,
+   "source": "אגודת הסטודנטים - המכללה למנהל",
+   "url": "https://agudacolman.co.il/%D7%93%D7%A3-%D7%94%D7%98%D7%91%D7%95%D7%AA/",
+   "validUntil": "",
+   "seen": "2026-12-21",
+   "keywords": [
+    "MAINSTREAM",
+    "מיינסטרים"
+   ],
+   "value": 10
+  },
+  {
+   "program": "aguda",
+   "merchant": "אופיס דיפו",
+   "discount": "5%-15% הנחה",
+   "title": "5% על כלי כתיבה וציוד לימודי, 10% על ריהוט, 15% על נייר צילום והדפסות",
+   "details": "5% על כלי כתיבה וציוד לימודי, 10% על ריהוט, 15% על נייר צילום והדפסות",
+   "howToRedeem": "מציגים כרטיס סטודנט בסניפי הרשת.",
+   "category": "בית",
+   "type": "club",
+   "online": false,
+   "source": "אגודת הסטודנטים - המכללה למנהל",
+   "url": "https://agudacolman.co.il/%D7%93%D7%A3-%D7%94%D7%98%D7%91%D7%95%D7%AA/",
+   "validUntil": "",
+   "seen": "2026-12-21",
+   "keywords": [
+    "Office Depot",
+    "אופיס דיפו"
+   ],
+   "value": 15
+  },
+  {
+   "program": "aguda",
+   "merchant": "רואים ירוק",
+   "discount": "15% הנחה",
+   "title": "15% הנחה במשתלה ובבית הקפה",
+   "details": "15% הנחה במשתלה ובבית הקפה",
+   "howToRedeem": "מציגים תעודת סטודנט.",
+   "category": "בית",
+   "type": "club",
+   "online": false,
+   "source": "אגודת הסטודנטים - המכללה למנהל",
+   "url": "https://agudacolman.co.il/%D7%93%D7%A3-%D7%94%D7%98%D7%91%D7%95%D7%AA/",
+   "validUntil": "",
+   "seen": "2026-12-21",
+   "keywords": [
+    "רואים ירוק"
+   ],
+   "value": 15
+  },
+  {
+   "program": "aguda",
+   "merchant": "מכבי ראשון לציון",
+   "discount": "הנחה על כרטיסים",
+   "title": "הנחות על כרטיסים למשחקים",
+   "details": "הנחות על כרטיסים למשחקים",
+   "howToRedeem": "פרטים וקישורי רכישה מתפרסמים באינסטגרם של האגודה. מציגים תעודת סטודנט.",
+   "category": "בילוי ותרבות",
+   "type": "club",
+   "online": false,
+   "source": "אגודת הסטודנטים - המכללה למנהל",
+   "url": "https://agudacolman.co.il/%D7%93%D7%A3-%D7%94%D7%98%D7%91%D7%95%D7%AA/",
+   "validUntil": "",
+   "seen": "2026-12-21",
+   "keywords": [
+    "מכבי ראשון לציון"
+   ],
+   "value": 0
+  },
+  {
+   "program": "aguda",
+   "merchant": "איזי קופי",
+   "discount": "הדפסה מסובסדת",
+   "title": "הדפסת A4 ב-13 אג' לעמוד חד צדדי ו-20 אג' לדו צדדי, משלוח חינם לנקודת חלוקה במכללה",
+   "details": "הדפסת A4 ב-13 אג' לעמוד חד צדדי ו-20 אג' לדו צדדי, משלוח חינם לנקודת חלוקה במכללה",
+   "howToRedeem": "דרך אתר איזי קופי, לחברי אגודה.",
+   "category": "אונליין",
+   "type": "club",
+   "online": true,
+   "source": "אגודת הסטודנטים - המכללה למנהל",
+   "url": "https://agudacolman.co.il/%D7%93%D7%A3-%D7%94%D7%98%D7%91%D7%95%D7%AA/",
+   "validUntil": "",
+   "seen": "2026-12-21",
+   "keywords": [
+    "איזי קופי"
+   ],
+   "value": 0
   }
  ],
  "cards": {
