@@ -1,18 +1,57 @@
 "use strict";
 {
 const PROGRAMS=[
- {id:"isracard",name:"ישראכרט",kind:"כרטיס אשראי",g:"card"},
- {id:"amex",name:"אמריקן אקספרס",kind:"כרטיס אשראי",g:"card"},
- {id:"cal",name:"כאל",kind:"כרטיס אשראי",g:"card"},
- {id:"diners",name:"דיינרס",kind:"כרטיס אשראי",g:"card"},
- {id:"max",name:"מקס",kind:"כרטיס אשראי",g:"card"},
- {id:"hot",name:"מועדון הוט",kind:"מועדון צרכנות",g:"club"},
- {id:"hever",name:"חבר",kind:"מועדון צרכנות",g:"club",closed:true},
- {id:"kranot",name:"קרנות השוטרים",kind:"מועדון צרכנות",g:"club",closed:true},
- {id:"istudent",name:"iStudent",kind:"מועדון סטודנטים",g:"club"},
- {id:"aguda",name:"אגודת הסטודנטים",kind:"המכללה למנהל",g:"club",closed:true},
- {id:"iai",name:"תעשייה אווירית",kind:"מועדון עובדים",g:"club",closed:true}
+ {id:"isracard",name:"ישראכרט",kind:"חברת אשראי",g:"card"},
+ {id:"amex",name:"אמריקן אקספרס",kind:"חברת אשראי",g:"card"},
+ {id:"cal",name:"כאל",kind:"חברת אשראי",g:"card"},
+ {id:"diners",name:"דיינרס",kind:"חברת אשראי",g:"card"},
+ {id:"max",name:"מקס",kind:"חברת אשראי",g:"card"},
+ {id:"m1824",name:"מועדון 1824",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
+ {id:"ashmoret",name:"אשמורת",kind:"מועדון של ישראכרט",g:"org",issuer:"isracard",closed:true},
+ {id:"behatzdaa",loadable:true,name:"בהצדעה",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
+ {id:"beyachad",name:"ביחד בשבילך",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
+ {id:"hever",loadable:true,name:"חבר",kind:"מועדון של ישראכרט",g:"org",issuer:"isracard",closed:true},
+ {id:"yoter",name:"יותר",kind:"מועדון של ישראכרט",g:"org",issuer:"isracard",closed:true},
+ {id:"yachad",name:"יחד",kind:"מועדון של ישראכרט",g:"org",issuer:"isracard",closed:true},
+ {id:"kranot",loadable:true,name:"קרנות השוטרים",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
+ {id:"clalpay",name:"Clal Pay",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
+ {id:"hitechzone",name:"hitech zone",kind:"מועדון של כאל",g:"org",issuer:"cal",closed:true},
+ {id:"maxbiz",name:"MAX Business",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
+ {id:"maxexec",name:"max executive",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
+ {id:"hot",name:"הוט",kind:"מועדון של ישראכרט",g:"pro",issuer:"isracard"},
+ {id:"tmura",name:"תמורה",kind:"מועדון של מקס",g:"pro",issuer:"max",closed:true},
+ {id:"extralaw",name:"Extra Members עורכי דין",kind:"מועדון של ישראכרט",g:"pro",issuer:"isracard",closed:true},
+ {id:"hibenefit",name:"Hi-Benefit",kind:"מועדון של ישראכרט",g:"pro",issuer:"isracard",closed:true},
+ {id:"p100",name:"P100",kind:"מועדון של ישראכרט",g:"pro",issuer:"isracard",closed:true},
+ {id:"wincard",name:"+WINCARD",kind:"מועדון של מקס",g:"retail",issuer:"max"},
+ {id:"doublew",name:"דאבל יו (W)",kind:"מועדון של ישראכרט",g:"retail",issuer:"isracard"},
+ {id:"shufersal",name:"שופרסל",kind:"מועדון של כאל",g:"retail",issuer:"cal"},
+ {id:"cal365",name:"Cal365 VIP",kind:"מועדון של כאל",g:"retail",issuer:"cal"},
+ {id:"dreamcard",name:"DREAM CARD VIP",kind:"מועדון של מקס",g:"retail",issuer:"max"},
+ {id:"ho",name:"H&O",kind:"מועדון של כאל",g:"retail",issuer:"cal"},
+ {id:"lifestyle",name:"LifeStyle",kind:"מועדון של ישראכרט",g:"retail",issuer:"isracard"},
+ {id:"powercard",name:"PowerCard",kind:"מועדון של כאל",g:"retail",issuer:"cal"},
+ {id:"superfly",name:"SuperFly",kind:"מועדון של ישראכרט",g:"retail",issuer:"isracard"},
+ {id:"victory",name:"VICTORY",kind:"מועדון של מקס",g:"retail",issuer:"max"},
+ {id:"flycard",name:"אל על FLY CARD",kind:"מועדון של ישראכרט",g:"travel",issuer:"isracard"},
+ {id:"tisot",name:"טיסות סודיות",kind:"מועדון של כאל",g:"travel",issuer:"cal"},
+ {id:"flyall",name:"FlyAll",kind:"מועדון של כאל",g:"travel",issuer:"cal"},
+ {id:"milesmore",name:"Miles & More",kind:"מועדון של כאל",g:"travel",issuer:"cal"},
+ {id:"skymax",name:"SKYMAX",kind:"מועדון של מקס",g:"travel",issuer:"max"},
+ {id:"cashcal",name:"CashCal",kind:"מועדון של כאל",g:"cash",issuer:"cal"},
+ {id:"cashcalpro",name:"CashCal Pro",kind:"מועדון של כאל",g:"cash",issuer:"cal"},
+ {id:"dinersextra",name:"Diners Extra",kind:"מועדון של דיינרס",g:"cash",issuer:"diners"},
+ {id:"maxback",name:"MAX Back Total",kind:"מועדון של מקס",g:"cash",issuer:"max"},
+ {id:"cashcalstud",name:"CashCal Pro סטודנטים",kind:"מועדון של כאל",g:"student",issuer:"cal"},
+ {id:"tau",name:"TAU",kind:"מועדון של מקס",g:"student",issuer:"max",closed:true},
+ {id:"istudent",name:"iStudent",kind:"מועדון הטבות",g:"student"},
+ {id:"aguda",name:"אגודת הסטודנטים (המכללה למנהל)",kind:"מועדון הטבות",g:"student",closed:true},
+ {id:"mycal",name:"My Cal",kind:"מועדון של כאל",g:"other",issuer:"cal"},
+ {id:"mymax",name:"MyMAX",kind:"מועדון של מקס",g:"other",issuer:"max"},
+ {id:"top",name:"TOP לאזרח הוותיק",kind:"מועדון של ישראכרט",g:"other",issuer:"isracard"},
+ {id:"iai",name:"תעשייה אווירית",kind:"מועדון הטבות",g:"other",closed:true}
 ];
+const GROUPS=[["card", "חברות כרטיסי אשראי"], ["org", "ארגונים ומקומות עבודה"], ["pro", "מקצועיים"], ["retail", "רשתות וסופרמרקטים"], ["travel", "טיסות ונוסע מתמיד"], ["cash", "החזר כספי"], ["student", "סטודנטים"], ["other", "כלליים ואחרים"]];
 const CATS=["הכל","אופנה","מסעדות","סופר","דלק ורכב","בילוי ותרבות","חופשות וטיסות","אלקטרוניקה","בית","בריאות ויופי","אונליין"];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -89,7 +128,7 @@ function renderNear(){const q=norm($("q").value);
  if(layer){layer.clearLayers();nearData.forEach(x=>L.circleMarker([x.lat,x.lon],{radius:x.deals.length?9:4,color:x.deals.length?"#22d3ee":"#6b7680",fillColor:x.deals.length?"#7c5cff":"#6b7680",weight:2,fillOpacity:x.deals.length?.95:.5}).on("click",()=>x.deals.length&&openSheet(x.name,x.deals,x.names)).bindTooltip(x.deals.length?perProg(x.deals).slice(0,2).map(d=>srcName(d)+" "+d.discount).join(" · "):x.name,{permanent:!!x.deals.length,direction:"top",offset:[0,-8],className:x.deals.length?"mtip":"mtip dim"}).addTo(layer))}}
 function stats(){const set=(i,v)=>{const e=$(i);if(e)e.textContent=v};set("st-b",active().length);set("st-p",PROGRAMS.length-off.size);set("st-c",typeof liveCredits==="function"?liveCredits().length:0)}
 function renderWallet(){stats();const cnt={};B.forEach(b=>cnt[b.program]=(cnt[b.program]||0)+1);
- $("wallet").innerHTML=PROGRAMS.filter(p=>!store.get("mine",null)||store.get("mine",[]).includes(p.id)).map(p=>`<div class="cc pc-${p.id}${off.has(p.id)?" off":""}" role="button" tabindex="0" data-open="${p.id}" aria-label="הצג את ${esc(p.name)} בתלת-ממד"><label class="tog" aria-label="הצג הטבות של ${esc(p.name)}"><input type="checkbox" data-p="${p.id}" ${off.has(p.id)?"":"checked"}></label><span>${esc(p.kind)}</span><div><div class="n">${cnt[p.id]||0}</div><b>${esc(p.name)}</b></div></div>`).join("")}
+ $("wallet").innerHTML=PROGRAMS.filter(p=>!store.get("mine",null)||store.get("mine",[]).includes(p.id)).map(p=>`<div class="cc pc-${p.id}${off.has(p.id)?" off":""}" role="button" tabindex="0" data-open="${p.id}" aria-label="הצג את ${esc(p.name)} בתלת-ממד"><label class="tog" aria-label="הצג הטבות של ${esc(p.name)}"><input type="checkbox" data-p="${p.id}" ${off.has(p.id)?"":"checked"}></label><span>${esc(p.kind)}${p.loadable||topupUrl(p.id)?" · נטען":""}</span><div><div class="n">${cnt[p.id]||0}</div><b>${esc(p.name)}</b></div></div>`).join("")}
 const dist=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*6371e3};
 function locate(){
  if(!navigator.geolocation){$("nstat").textContent="המכשיר לא תומך באיתור מיקום.";return}
@@ -113,6 +152,11 @@ function chips(){$("chips").innerHTML=CATS.map(c=>`<button type="button" aria-pr
 function show(v){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));if(v==="near"&&map)setTimeout(()=>map.invalidateSize(),0);store.set("tab",v)}
 document.querySelector(".tabs").addEventListener("click",e=>{const v=e.target.closest("button")?.dataset.v;if(v)show(v)});
 document.querySelector(".secbtn").addEventListener("click",()=>show("info"));
+$("guideBtn").addEventListener("click",()=>show("guide"));
+const otherLang=()=>window.LANG==="en"?"he":"en";
+$("langBtn").textContent=window.LANG==="en"?"עב":"EN";$("pickLang").textContent=window.LANG==="en"?"עברית":"English";
+$("langBtn").addEventListener("click",()=>window.setLang?.(otherLang()));$("pickLang").addEventListener("click",()=>window.setLang?.(otherLang()));
+$("replayPick").addEventListener("click",()=>openPicker());
 $("chips").addEventListener("click",e=>{const c=e.target.closest("button")?.dataset.c;if(c){cat=c;chips();renderAll()}});
 $("loc").addEventListener("click",locate);
 $("q").addEventListener("input",()=>{renderAll();renderNear()});
@@ -168,7 +212,7 @@ function openViewer(id){const p=prog(id),mine=B.filter(b=>b.program===id&&(!b.va
  $("f-back").innerHTML=`<div class="stripe" aria-hidden="true"></div><h3>${esc(p.name)}</h3>${mine.length?`<ol>${mine.slice(0,4).map(b=>`<li><b>${esc(b.discount)}</b> ${esc(b.merchant)}</li>`).join("")}</ol><p>${esc(types.join(" · "))}</p>`:`<p>ההטבות יופיעו אחרי הסנכרון.</p>`}`;
  const cats={};mine.forEach(b=>(cats[b.category||"כללי"]=cats[b.category||"כללי"]||[]).push(b));
  vList=mine;
- $("vbody").innerHTML=`<div class="vhead"><h2>${esc(p.name)}</h2><p class="hint">${mine.length?`${mine.length} הטבות פעילות · ${esc(types.join(" · "))}`:"עוד אין הטבות. הן יופיעו כאן אחרי הסנכרון."}</p></div>`+feeHtml(id)+(mine.length?`<h2 class="vsub">ההטבות של הכרטיס</h2>`:"")+Object.keys(cats).map(c=>`<h3 class="vcat">${esc(c)} <span>${cats[c].length}</span></h3><div class="list flush">${cats[c].map(b=>`<button type="button" class="it pc-${esc(b.program)}" data-v3="${mine.indexOf(b)}"><div><h3>${esc(b.merchant)}</h3><div class="m">${esc(b.title||b.details||"")}</div><div class="tps">${tpill(b.type)}${b.validUntil?`<span class="more">עד ${esc(fmtDate(b.validUntil))}</span>`:""}</div></div><div class="best"><b>${esc(b.discount)}</b></div></button>`).join("")}</div>`).join("");
+ $("vbody").innerHTML=`<div class="vhead"><h2>${esc(p.name)}</h2><p class="hint">${mine.length?`${mine.length} הטבות פעילות · ${esc(types.join(" · "))}`:"עוד אין הטבות. הן יופיעו כאן אחרי הסנכרון."}</p></div>`+topupHtml(id)+feeHtml(id)+(mine.length?`<h2 class="vsub">ההטבות של הכרטיס</h2>`:"")+Object.keys(cats).map(c=>`<h3 class="vcat">${esc(c)} <span>${cats[c].length}</span></h3><div class="list flush">${cats[c].map(b=>`<button type="button" class="it pc-${esc(b.program)}" data-v3="${mine.indexOf(b)}"><div><h3>${esc(b.merchant)}</h3><div class="m">${esc(b.title||b.details||"")}</div><div class="tps">${tpill(b.type)}${b.validUntil?`<span class="more">עד ${esc(fmtDate(b.validUntil))}</span>`:""}</div></div><div class="best"><b>${esc(b.discount)}</b></div></button>`).join("")}</div>`).join("");
  v3.rx=-8;v3.ry=-18;v3.flip=0;apply3d();$("viewer").showModal();$("viewer").scrollTop=0}
 let vList=[];
 $("wallet").addEventListener("click",e=>{if(e.target.closest(".tog"))return;const c=e.target.closest("[data-open]");if(c)openViewer(c.dataset.open)});
@@ -180,6 +224,7 @@ const end=()=>{if(!v3.drag)return;$("card3d").classList.remove("live");if(v3.mov
 sc.addEventListener("pointerup",end);sc.addEventListener("pointercancel",end);
 addEventListener("deviceorientation",e=>{if(!$("viewer").open||v3.drag||e.beta==null)return;v3.gx=Math.max(-20,Math.min(20,(e.beta-45)*.5));v3.gy=Math.max(-25,Math.min(25,e.gamma*.6));apply3d()});
 $("vclose").addEventListener("click",()=>$("viewer").close());$("vback").addEventListener("click",()=>$("viewer").close());
+$("vbody").addEventListener("submit",e=>{const f=e.target.closest(".tform");if(!f)return;e.preventDefault();const v=f.querySelector("input").value.trim();if(v&&!safeUrl(v)){f.querySelector("input").setCustomValidity("צריך קישור שמתחיל ב-https://");f.reportValidity();return}if(v)topups[f.dataset.id]=v;else delete topups[f.dataset.id];store.set("topups",topups);openViewer(f.dataset.id)});
 $("vbody").addEventListener("click",e=>{const b=e.target.closest("[data-v3]");if(b){const x=vList[+b.dataset.v3];if(x)openSheet(x.merchant,[x])}});
 // hero card tilt
 {const st=$("stack");st.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||e.buttons){const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$("hero").style.transform=`rotateY(${x*18}deg) rotateX(${-y*14}deg)`}});
@@ -192,6 +237,10 @@ async function getRate(base){const tries=[`https://api.frankfurter.dev/v2/rate/$
 async function loadFx(){if(FX&&Date.now()-FX.t<3*36e5){renderFx();return}
  const[u,e]=await Promise.all([getRate("USD"),getRate("EUR")]);if(u&&e){FX={usd:u.v,eur:e.v,date:u.date,boi:u.boi,t:Date.now()};store.set("fx",FX)}renderFx()}
 const r2=n=>n.toLocaleString("he-IL",{minimumFractionDigits:2,maximumFractionDigits:3});
+const topups=store.get("topups",{});
+function topupUrl(id){const u=(topups[id]||feeInfo(id)?.topup||"");return safeUrl(u)}
+function topupHtml(id){const p=prog(id);if(!p.loadable&&!topupUrl(id))return "";const u=topupUrl(id);
+ return `<div class="topup"><div><b>כרטיס נטען</b><span>${u?"טעינה מהירה באתר הרשמי":"הוסף את קישור אתר הטעינה פעם אחת, ומאז זה כפתור אחד"}</span></div>${u?`<a class="cta tbtn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">טען את הכרטיס</a>`:""}<form class="tform" data-id="${esc(id)}"><input type="url" inputmode="url" placeholder="https://..." aria-label="קישור לאתר הטעינה" value="${esc(topups[id]||"")}"><button class="ghost" type="submit">${u?"עדכן קישור":"שמור קישור"}</button></form></div>`}
 function feeInfo(id){const c=CARDS[id];return c&&typeof c==="object"?c:null}
 function renderFx(){const el=$("fx");if(!el)return;
  const rows=PROGRAMS.filter(p=>!off.has(p.id)).map(p=>[p,feeInfo(p.id)]).filter(([,c])=>c&&typeof c.fxFee==="number").sort((a,b)=>a[1].fxFee-b[1].fxFee);
@@ -215,15 +264,16 @@ loadFx();
 // ---- onboarding: each user picks their own cards and clubs (stored on device only) ----
 function renderPicker(){const sel=new Set(PROGRAMS.filter(p=>!off.has(p.id)).map(p=>p.id));
  const grp=(g,t)=>`<h3 class="pg">${t}</h3><div class="pick">${PROGRAMS.filter(p=>p.g===g).map(p=>`<button type="button" class="pk pc-${p.id}" aria-pressed="${store.get("mine",null)?sel.has(p.id):false}" data-pk="${p.id}"><span class="pkc" aria-hidden="true"></span><b>${esc(p.name)}</b><span>${esc(p.kind)}${p.closed?" · לחברים":""}</span></button>`).join("")}</div>`;
- $("pickBody").innerHTML=grp("card","כרטיסי אשראי")+grp("club","מועדונים והטבות");updPick()}
+ $("pickBody").innerHTML=`<input id="pickQ" class="pickq" type="search" placeholder="חפש כרטיס או מועדון" autocomplete="off">`+GROUPS.map(([g,t])=>grp(g,t)).join("");updPick()}
 function updPick(){const n=document.querySelectorAll('.pk[aria-pressed="true"]').length;$("pickGo").disabled=!n;$("pickGo").textContent=n?`המשך עם ${n} ${n===1?"כרטיס":"כרטיסים ומועדונים"}`:"בחר לפחות כרטיס אחד"}
+$("pickBody").addEventListener("input",e=>{if(e.target.id!=="pickQ")return;const q=norm(e.target.value);document.querySelectorAll(".pk").forEach(b=>{b.hidden=!!q&&!norm(b.textContent).includes(q)});document.querySelectorAll(".pg").forEach(h=>{h.hidden=!!q&&![...h.nextElementSibling.children].some(b=>!b.hidden)})});
 $("pickBody").addEventListener("click",e=>{const b=e.target.closest(".pk");if(!b)return;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");updPick()});
 $("pickGo").addEventListener("click",()=>{const sel=[...document.querySelectorAll('.pk[aria-pressed="true"]')].map(b=>b.dataset.pk);
- store.set("mine",sel);off=new Set(PROGRAMS.map(p=>p.id).filter(id=>!sel.includes(id)));store.set("off",[...off]);$("pick").close();renderWallet();renderAll();renderNear();renderFx()});
+ store.set("mine",sel);const act=new Set(sel);sel.forEach(id=>{const p=prog(id);if(p.issuer)act.add(p.issuer)});off=new Set(PROGRAMS.map(p=>p.id).filter(id=>!act.has(id)));store.set("off",[...off]);$("pick").close();renderWallet();renderAll();renderNear();renderFx()});
 function openPicker(){renderPicker();$("pick").showModal()}
 $("editCards").addEventListener("click",openPicker);
 $("pick").addEventListener("cancel",e=>{if(!store.get("mine",null))e.preventDefault()});
-chips();renderWallet();renderAll();if(!store.get("mine",null))openPicker();show(["near","all","online","credits","wallet","info"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
+chips();renderWallet();renderAll();if(!store.get("mine",null))openPicker();show(["near","all","online","credits","wallet","info","guide"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
 fetch("benefits.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
  CARDS=j.cards&&typeof j.cards==="object"?j.cards:{};
  B=(Array.isArray(j.benefits)?j.benefits:[]).filter(b=>b&&typeof b.merchant==="string"&&typeof b.program==="string");
