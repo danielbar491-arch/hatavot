@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07090c">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
-<link rel="stylesheet" href="styles.css?v=1b992be643">
+<link rel="stylesheet" href="styles.css?v=52190ff3a7">
 </head>
 <body>
 <header class="top">
@@ -41,6 +41,7 @@
       </div>
       <div id="stats" class="stats"><div><b id="st-b">0</b><span>הטבות פעילות</span></div><div><b id="st-s">₪0</b><span>חסכת החודש</span></div><div><b id="st-c">0</b><span>זיכויים</span></div></div>
       <button id="loc" class="cta" type="button"><i class="ic near"></i>מצא הטבות לידי</button>
+      <button id="mallBtn" class="ghost mallbtn" type="button">🏬 אני בקניון (כשה-GPS לא תופס)</button>
       <div id="abroad" class="abroad" hidden></div>
       <div id="expiring" class="banner" hidden></div>
       <p id="nstat" class="hint center">המיקום שלך נשאר במכשיר ולא נשמר בשום מקום.</p>
@@ -89,6 +90,7 @@
     <div id="clubList" class="clublist"></div>
     <div class="cform ccform"><label>שם המועדון<input id="ccName" type="text" maxlength="40" placeholder="למשל: שופרסל" autocomplete="off"></label>
       <label>מספר הכרטיס או הברקוד<input id="ccNum" type="text" inputmode="numeric" maxlength="40" autocomplete="off"></label>
+      <label id="ccScan" class="ghost scanbtn" hidden>📷 סרוק ברקוד מצילום או מהמצלמה<input id="ccScanIn" type="file" accept="image/*" capture="environment" hidden></label>
       <button id="ccAdd" type="button" class="cta">הוסף כרטיס</button><p id="ccMsg" class="hint" aria-live="polite"></p></div>
     <h2 class="vsub">הטבות פרטיות</h2>
     <p class="hint">הטבות של מועדונים סגורים (כמו שב"ס או קרנות השוטרים) לא מתפרסמות באתר הציבורי. טוענים אותן מקובץ, והן נשמרות רק בטלפון הזה.</p>
@@ -145,7 +147,7 @@
       <li><b>הגנה מהזרקת קוד.</b> כל טקסט שמגיע מאתרי ההטבות מוצג כטקסט בלבד ולא כקוד.</li>
       <li><b>חיבור מוצפן.</b> האתר זמין רק ב-HTTPS.</li>
       <li><b>הזיכויים וההעדפות שלך נשמרים רק במכשיר שלך.</b> הם לא נשלחים לשום שרת ולא נשמרים במאגר. מומלץ לגבות מדי פעם מלשונית הזיכויים.</li>
-    </ul>
+    <li><b>חשוב לדעת:</b> נעילת טביעת האצבע חוסמת את הכניסה לאפליקציה, אבל לא מצפינה את הנתונים השמורים בטלפון. לכן אין באפליקציה מידע רגיש באמת: מספרי כרטיסי מועדון וזיכויים בלבד, בלי מספרי אשראי וסיסמאות. מומלץ גם נעילת מסך לטלפון עצמו.</li></ul>
     <p class="hint" id="meta"></p>
   </section>
 </main>
@@ -167,11 +169,12 @@
 <button type="button" class="lopt" data-l="ru"><b>Русский</b><span>רוסית · Russian</span></button>
 <button type="button" id="langClose" class="ghost">✕</button></div></dialog>
 <dialog id="bcdlg" class="bcdlg"><div id="bcBody"></div><button id="bcClose" type="button" class="cta">סגור</button></dialog>
+<dialog id="malldlg" class="langdlg malldlg"><h3>באיזה קניון אתה?</h3><div class="mallq"><input id="mallQ" type="text" maxlength="40" placeholder="שם קניון או מתחם" autocomplete="off"><button type="button" id="mallGo" class="cta">חפש</button></div><div id="mallList" class="malllist"></div><p id="mallMsg" class="hint center" aria-live="polite"></p><button type="button" id="mallClose" class="ghost">סגור</button></dialog>
 <dialog id="alert" class="alert"><div class="bell" aria-hidden="true"></div><div id="alertBody"></div><button id="alertOk" class="cta" type="button">הבנתי</button></dialog>
 <dialog id="sheet" class="sheet"><div id="sheetBody"></div><button id="close" class="close" type="button">סגור</button></dialog>
 
 <script src="vendor/leaflet/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
-<script src="i18n.js?v=3d77a90438"></script>
-<script src="app.js?v=75917c5c5b"></script>
+<script src="i18n.js?v=1480a6c3e2"></script>
+<script src="app.js?v=85de2f7479"></script>
 </body>
 </html>

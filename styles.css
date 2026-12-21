@@ -526,3 +526,11 @@ html[dir=ltr] .install{padding:14px 44px 14px 16px}
 .install .kbd{display:inline-block;padding:1px 7px;border-radius:6px;background:#ffffff14;color:#fff;font-size:12px}
 @media(prefers-reduced-motion:no-preference){.alert.flash{animation:aflash .9s ease 2}}
 @keyframes aflash{50%{box-shadow:0 0 0 6px #c8a96a88,0 0 40px #c8a96a66}}
+
+.calc .quick{display:flex;gap:8px;margin:8px 0}.calc .quick button{flex:1;padding:8px 0;border-radius:10px;border:1px solid #c8a96a55;background:#c8a96a14;color:#d9bb7b;font:inherit;font-weight:700;cursor:pointer}
+.combo{margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:#c8a96a1a;color:#e6d3a6;font-size:13px}
+.mallbtn{display:block;width:100%;margin-top:10px}
+.malldlg .mallq{display:flex;gap:8px;margin-bottom:12px}.malldlg .mallq input{flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--s2);color:var(--fg);font:inherit}.malldlg .mallq .cta{width:auto;padding:10px 16px}
+.malllist{display:flex;flex-wrap:wrap;gap:8px;max-height:46vh;overflow:auto}.malllist button{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--s2);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+.scanbtn{display:block;text-align:center;cursor:pointer;margin:6px 0}
+.v,.big,.amt,.fnum,.nt-r,.calcres,.save,.ccbal,.stat b{font-variant-numeric:tabular-nums}
