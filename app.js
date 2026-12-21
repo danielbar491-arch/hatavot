@@ -377,6 +377,7 @@ $("lockBtn").addEventListener("click",unlock);
 if(store.get("lockId",null)){document.body.classList.add("locked");$("lockscr").hidden=false;unlock()}
 let hiddenAt=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)hiddenAt=Date.now();else if(store.get("lockId",null)&&Date.now()-hiddenAt>120000){document.body.classList.add("locked");$("lockscr").hidden=false;$("lockMsg").textContent="";unlock()}});
 chips();renderWallet();renderAll();renderSaved();renderHello();if(!store.get("mine",null))openPicker();show(["near","all","online","credits","wallet","info","guide","feedback","help"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 fetch("benefits.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
  CARDS=j.cards&&typeof j.cards==="object"?j.cards:{};
  B=(Array.isArray(j.benefits)?j.benefits:[]).filter(b=>b&&typeof b.merchant==="string"&&typeof b.program==="string");
