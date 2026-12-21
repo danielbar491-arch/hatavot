@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07090c">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
-<link rel="stylesheet" href="styles.css?v=f2cbcc919b">
+<link rel="stylesheet" href="styles.css?v=3f94707b3d">
 </head>
 <body>
 <header class="top">
@@ -72,7 +72,7 @@
   <section id="v-wallet" class="view" aria-label="הארנק">
     <h2>הארנק שלי</h2>
     <div id="fx" class="fx"></div>
-    <p class="hint">כבה כרטיס או מועדון כדי להסתיר את ההטבות שלו.</p>
+    <div class="wrow"><p class="hint">לחץ על כרטיס כדי לראות את כל מה שהוא נותן. הכפתור בפינה מסתיר אותו זמנית.</p><button type="button" id="editCards" class="ghost">ערוך כרטיסים</button></div>
     <div id="wallet" class="wallet"></div>
   </section>
 
@@ -98,11 +98,12 @@
   <button role="tab" data-v="wallet" aria-selected="false"><i class="ic wal"></i>ארנק</button>
 </nav>
 
+<dialog id="pick" class="pickdlg"><div class="pickhead"><span class="logo big" aria-hidden="true"></span><h2>אילו כרטיסים יש לך?</h2><p class="hint">בחר את כרטיסי האשראי והמועדונים שלך, ונראה לך רק את ההטבות שלך. הבחירה נשמרת רק בטלפון שלך, בלי הרשמה ובלי סיסמאות.</p></div><div id="pickBody"></div><button id="pickGo" class="cta" type="button" disabled>בחר לפחות כרטיס אחד</button></dialog>
 <dialog id="viewer" class="viewer"><button id="vback" class="vback" type="button">‹ חזרה לארנק</button><div class="scene" id="scene"><div class="card3d" id="card3d"><div class="face front3" id="f-front"></div><div class="face back3" id="f-back"></div></div></div><p class="hint center">גרור כדי לסובב · הקש כדי להפוך · הטה את הטלפון</p><div id="vbody" class="vbody"></div><button id="vclose" class="close" type="button">סגור</button></dialog>
 <dialog id="alert" class="alert"><div class="bell" aria-hidden="true"></div><div id="alertBody"></div><button id="alertOk" class="cta" type="button">הבנתי</button></dialog>
 <dialog id="sheet" class="sheet"><div id="sheetBody"></div><button id="close" class="close" type="button">סגור</button></dialog>
 
 <script src="vendor/leaflet/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
-<script src="app.js?v=ea362af822"></script>
+<script src="app.js?v=0eead7943d"></script>
 </body>
 </html>

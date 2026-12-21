@@ -316,3 +316,25 @@ h1{background:linear-gradient(90deg,#fff,#c9c2ff 60%,#8ff0ff);-webkit-background
 .feebox ul{margin:0;padding-inline-start:18px}
 .feebox .m,.feebox p.m{font-size:12px;color:var(--mute);margin:10px 0 0}
 .vsub{font-size:22px;margin-top:22px}
+.pc-amex{--c:#2e77bb}.pc-diners{--c:#5f6b7a}
+/* onboarding picker */
+.pickdlg{border:0;max-width:100vw;max-height:100vh;width:100%;height:100%;margin:0;padding:calc(24px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));background:transparent;color:var(--ink);overflow-y:auto}
+.pickdlg::backdrop{background:radial-gradient(60% 45% at 30% 10%,rgba(124,92,255,.55),transparent 70%),radial-gradient(50% 40% at 90% 30%,rgba(34,211,238,.35),transparent 70%),#06071a}
+.pickdlg>*{max-width:640px;margin-inline:auto}
+.pickhead{text-align:center;margin-bottom:8px}
+.logo.big{display:inline-block;width:64px;height:44px;border-radius:9px;margin-bottom:14px}
+.pickhead h2{font-size:clamp(28px,8vw,40px);background:linear-gradient(90deg,#fff,#c9c2ff 55%,#8ff0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pickhead .hint{margin:8px auto 0;max-width:440px}
+.pg{font-size:16px;margin:18px 0 10px;color:var(--mute);font-weight:700}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.pk{position:relative;text-align:start;min-height:76px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--s1);color:var(--ink);cursor:pointer;display:grid;gap:2px;overflow:hidden;backdrop-filter:blur(12px)}
+.pk b{font-size:16px}.pk span{font-size:12px;color:var(--mute)}
+.pkc{position:absolute;top:10px;inset-inline-end:10px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.pk[aria-pressed=true]{border-color:var(--c);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,transparent),var(--s1) 80%);box-shadow:0 0 18px color-mix(in srgb,var(--c) 45%,transparent)}
+.pk[aria-pressed=true] .pkc{background:var(--cy);border-color:var(--cy);box-shadow:0 0 10px var(--cy)}
+.pk[aria-pressed=true] .pkc::after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid #06071a;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.pickdlg .cta{display:flex;width:100%;max-width:640px;margin:22px auto 0;position:sticky;bottom:0}
+.pickdlg .cta:disabled{filter:grayscale(.8)}
+.wrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 16px}
+.wrow .hint{margin:0}
+.wrow .ghost{flex:none}
