@@ -313,7 +313,8 @@ $("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))$("sheet").clos
 
 // ---- credits (stored only on this device) ----
 let credits=store.get("credits",[]).filter(c=>c&&typeof c.store==="string");
-const saveCredits=()=>store.set("credits",credits);
+const askPersist=()=>{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}};
+const saveCredits=()=>{store.set("credits",credits);askPersist()};
 const nis=n=>"₪"+Number(n||0).toLocaleString("he-IL",{maximumFractionDigits:2});
 const daysLeft=d=>d?Math.ceil((new Date(d+"T23:59:59")-new Date())/864e5):null;
 const liveCredits=()=>credits.filter(c=>c.amount>0&&(daysLeft(c.exp)??1)>=0);
@@ -334,13 +335,17 @@ $("clist").addEventListener("click",e=>{const b=e.target.closest("button[data-a]
  if(b.dataset.a==="use"){const box=b.closest(".credit");if(box.querySelector(".usebox"))return;box.insertAdjacentHTML("beforeend",`<form class="usebox"><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="כמה ניצלת?" aria-label="סכום שנוצל"><button class="ghost" type="submit">עדכן</button></form>`);box.querySelector(".usebox input").focus();return}
  saveCredits();renderCredits();renderNear()});
 $("clist").addEventListener("submit",e=>{e.preventDefault();const box=e.target.closest(".credit"),c=credits.find(x=>x.id===box.dataset.id),v=parseFloat(e.target.querySelector("input").value)||0;if(c){c.amount=Math.max(0,Math.round((c.amount-v)*100)/100);saveCredits();renderCredits();renderNear()}});
-$("c-export").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({credits},null,1)],{type:"application/json"}));a.download="zikuyim-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
-$("c-import").addEventListener("change",async e=>{const f=e.target.files[0];if(!f||f.size>200000)return;try{const j=JSON.parse(await f.text());const arr=(j.credits||[]).filter(c=>c&&typeof c.store==="string").map(c=>({id:String(c.id||Date.now()),store:String(c.store).slice(0,60),amount:+c.amount||0,exp:/^\d{4}-\d\d-\d\d$/.test(c.exp||"")?c.exp:"",note:String(c.note||"").slice(0,120),added:String(c.added||"")}));const ids=new Set(credits.map(c=>c.id));credits=credits.concat(arr.filter(c=>!ids.has(c.id)));saveCredits();renderCredits();renderNear()}catch{alertMsg("הקובץ לא תקין")}e.target.value=""});
+const BK=["clubcards","billday","saved","fav","name","topups","mine","off"];
+$("c-export").addEventListener("click",async()=>{const data={app:"hatavot",v:2,date:today(),credits};BK.forEach(k=>{const v=store.get(k,null);if(v!==null)data[k]=v});
+ const name="hatavot-backup-"+today()+".json",blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});store.set("lastBackup",Date.now());renderBackupNag();
+ try{const file=new File([blob],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(err){if(err&&err.name==="AbortError")return}
+ const x=document.createElement("a");x.href=URL.createObjectURL(blob);x.download=name;x.click();setTimeout(()=>URL.revokeObjectURL(x.href),1000)});
+$("c-import").addEventListener("change",async e=>{const f=e.target.files[0];if(!f||f.size>200000)return;try{const j=JSON.parse(await f.text());const arr=(j.credits||[]).filter(c=>c&&typeof c.store==="string").map(c=>({id:String(c.id||Date.now()),store:String(c.store).slice(0,60),amount:+c.amount||0,exp:/^\d{4}-\d\d-\d\d$/.test(c.exp||"")?c.exp:"",note:String(c.note||"").slice(0,120),added:String(c.added||""),kind:KINDS[c.kind]?c.kind:"credit"}));const typ={clubcards:Array.isArray,saved:Array.isArray,fav:Array.isArray,mine:Array.isArray,off:Array.isArray,billday:x=>x&&typeof x==="object"&&!Array.isArray(x),topups:x=>x&&typeof x==="object"&&!Array.isArray(x),name:x=>typeof x==="string"&&x.length<40};let more=0;BK.forEach(k=>{if(k in j&&typ[k](j[k])){store.set(k,j[k]);more++}});if(more){saveCredits();location.reload();return}const ids=new Set(credits.map(c=>c.id));credits=credits.concat(arr.filter(c=>!ids.has(c.id)));saveCredits();renderCredits();renderNear()}catch{alertMsg("הקובץ לא תקין")}e.target.value=""});
 const alerted=new Set();
 function alertMsg(html){$("alertBody").innerHTML=html;if(!$("alert").open)$("alert").showModal()}
 $("alertOk").addEventListener("click",()=>$("alert").close());
 function checkCreditAlerts(){const hits=[];stores.filter(s=>s.dist<=150).forEach(s=>creditsFor(s.names).forEach(c=>{if(!alerted.has(c.id)){alerted.add(c.id);hits.push([s,c])}}));
- if(hits.length){if(navigator.vibrate)navigator.vibrate([80,60,80]);alertMsg(`<h3>יש לך זיכוי כאן!</h3>`+hits.map(([s,c])=>`<p><b>${esc(nis(c.amount))}</b> ב${esc(c.store)} · ${esc(s.name)}, ${Math.round(s.dist)} מ' ממך${c.exp?`<br><span class="m">בתוקף עד ${esc(fmtDate(c.exp))}</span>`:""}${c.note?`<br><span class="m">${esc(c.note)}</span>`:""}</p>`).join(""))}}
+ if(hits.length){if("vibrate" in navigator)try{navigator.vibrate([80,60,80])}catch{}$("alert").classList.remove("flash");void $("alert").offsetWidth;$("alert").classList.add("flash");alertMsg(`<h3>יש לך זיכוי כאן!</h3>`+hits.map(([s,c])=>`<p><b>${esc(nis(c.amount))}</b> ב${esc(c.store)} · ${esc(s.name)}, ${Math.round(s.dist)} מ' ממך${c.exp?`<br><span class="m">בתוקף עד ${esc(fmtDate(c.exp))}</span>`:""}${c.note?`<br><span class="m">${esc(c.note)}</span>`:""}</p>`).join(""))}}
 renderCredits();
 
 // ---- 3D card viewer ----
@@ -363,7 +368,10 @@ sc.addEventListener("pointerdown",e=>{v3.drag=[e.clientX,e.clientY,v3.rx,v3.ry];
 sc.addEventListener("pointermove",e=>{if(!v3.drag)return;const dx=e.clientX-v3.drag[0],dy=e.clientY-v3.drag[1];v3.moved=Math.max(v3.moved,Math.abs(dx)+Math.abs(dy));v3.ry=v3.drag[3]+dx*.6;v3.rx=Math.max(-60,Math.min(60,v3.drag[2]-dy*.5));apply3d()});
 const end=()=>{if(!v3.drag)return;$("card3d").classList.remove("live");if(v3.moved<6){v3.flip+=180}else{v3.ry=Math.round(v3.ry/180)*180===0?v3.ry:v3.ry}v3.drag=null;apply3d()};
 sc.addEventListener("pointerup",end);sc.addEventListener("pointercancel",end);
-addEventListener("deviceorientation",e=>{if(!$("viewer").open||v3.drag||e.beta==null)return;v3.gx=Math.max(-20,Math.min(20,(e.beta-45)*.5));v3.gy=Math.max(-25,Math.min(25,e.gamma*.6));apply3d()});
+const onTilt=e=>{if(!$("viewer").open||v3.drag||e.beta==null)return;v3.gx=Math.max(-20,Math.min(20,(e.beta-45)*.5));v3.gy=Math.max(-25,Math.min(25,e.gamma*.6));apply3d()};
+{const DOE=window.DeviceOrientationEvent,b=$("tiltBtn");
+ if(DOE&&typeof DOE.requestPermission==="function"){b.hidden=false;b.addEventListener("click",async()=>{try{if(await DOE.requestPermission()==="granted"){addEventListener("deviceorientation",onTilt);b.hidden=true}else b.textContent="ההטיה לא אושרה"}catch{b.hidden=true}})}
+ else if(DOE)addEventListener("deviceorientation",onTilt)}
 $("vclose").addEventListener("click",()=>$("viewer").close());$("vback").addEventListener("click",()=>$("viewer").close());
 $("vbody").addEventListener("submit",e=>{const f=e.target.closest(".tform");if(!f)return;e.preventDefault();const v=f.querySelector("input").value.trim();if(v&&!safeUrl(v)){f.querySelector("input").setCustomValidity("צריך קישור שמתחיל ב-https://");f.reportValidity();return}if(v)topups[f.dataset.id]=v;else delete topups[f.dataset.id];store.set("topups",topups);openViewer(f.dataset.id)});
 $("vbody").addEventListener("change",e=>{const s=e.target.closest("[data-bill]");if(!s)return;if(s.value)billDays[s.dataset.bill]=+s.value;else delete billDays[s.dataset.bill];store.set("billday",billDays);openViewerKeep(s.dataset.bill);billBanner();renderWallet()});
@@ -460,4 +468,23 @@ fetch("benefits.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
  $("meta").textContent=j.lastSync?"סנכרון אחרון: "+new Date(j.lastSync).toLocaleString("he-IL"):"";
  renderWallet();renderAll();renderNear();renderFx()}).catch(()=>{$("sync").textContent="שגיאה בטעינת ההטבות"});
 navigator.permissions?.query({name:"geolocation"}).then(p=>{if(p.state==="granted")locate()}).catch(()=>{});
+
+// ---- install help + backup reminder ----
+{
+ const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ let deferred=null;const box=$("install");
+ const hide=()=>{box.hidden=true;store.set("instDis",Date.now())};
+ const dismissed=Date.now()-(store.get("instDis",0)||0)<14*864e5;
+ const draw=html=>{if(standalone||dismissed)return;box.innerHTML=html+'<button type="button" class="x" data-x aria-label="סגור">×</button>';box.hidden=false};
+ if(ios)draw('<b>התקן את האפליקציה</b><p>לחץ על <span class="kbd">שתף</span> ואז <span class="kbd">הוסף למסך הבית</span>. השאר את "פתח כאפליקציית רשת" מסומן.</p>');
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;draw('<b>התקן את האפליקציה</b><p>גישה מהירה ממסך הבית, עובדת גם בלי קליטה, והנתונים שלך נשמרים טוב יותר.</p><button type="button" class="cta" data-inst>התקן</button>')});
+ addEventListener("appinstalled",()=>{box.hidden=true;askPersist()});
+ box.addEventListener("click",async e=>{if(e.target.closest("[data-x]"))hide();if(e.target.closest("[data-inst]")&&deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;box.hidden=true}});
+ if(standalone)askPersist();
+}
+function renderBackupNag(){const n=$("bknag");if(!n)return;const has=credits.length||store.get("clubcards",[]).length;const last=store.get("lastBackup",0)||0;n.hidden=!(has&&Date.now()-last>30*864e5)}
+$("bknag").addEventListener("click",e=>{if(e.target.closest("[data-bk]"))$("c-export").click();if(e.target.closest("[data-x]")){store.set("lastBackup",Date.now()-23*864e5);renderBackupNag()}});
+renderBackupNag();
+
 }
