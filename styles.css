@@ -388,3 +388,18 @@ html[dir=ltr] .fnum{text-align:left}
 .lk{text-align:center;padding:30px;max-width:320px}
 .lkicon{width:84px;height:84px;margin:0 auto 18px;border-radius:26px;background:linear-gradient(135deg,#7c5cff,#22d3ee);box-shadow:0 0 40px #7c5cff88;mask:radial-gradient(circle at 50% 62%,#000 13px,transparent 14px),linear-gradient(#000,#000);-webkit-mask-composite:xor;mask-composite:exclude}
 body.locked main,body.locked nav,body.locked header{visibility:hidden}
+
+/* ===== abroad mode ===== */
+.abroad{margin:14px 0;padding:16px;border-radius:22px;background:linear-gradient(140deg,#ff3d9a26,#7c5cff26 55%,#22d3ee22);border:1px solid #ff3d9a55;box-shadow:0 10px 40px #ff3d9a22}
+.abroad[hidden]{display:none}
+.abh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.abtag{font-weight:800;font-size:15px;padding:6px 12px;border-radius:99px;background:linear-gradient(90deg,#ff3d9a,#7c5cff);color:#fff}
+.abh select{font:inherit;color:#fff;background:#00000055;border:1px solid #ffffff30;border-radius:12px;padding:8px 10px;max-width:60%}
+.abbody{margin-top:12px}
+.abrate{font-size:15px;color:var(--mute)}.abrate b{font-size:24px;color:#fff;margin-inline-start:6px}
+.abl{margin:14px 0 8px;font-weight:700}
+.abrow{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#ffffff0b;border:1px solid #ffffff14;margin-bottom:6px}
+.abrow i{width:10px;height:10px;border-radius:50%;background:var(--c,#7c5cff);box-shadow:0 0 10px var(--c,#7c5cff)}
+.abrow .m{font-size:12px;color:var(--mute)}
+.abrow.win{border-color:#5ef0c0aa;box-shadow:0 0 18px #5ef0c033}.abrow.win b{color:#5ef0c0}
+.abben{margin:0;padding-inline-start:20px;color:var(--mute);font-size:14px}

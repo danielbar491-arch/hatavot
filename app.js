@@ -150,11 +150,43 @@ function stats(){const set=(i,v)=>{const e=$(i);if(e)e.textContent=v};set("st-b"
 function renderWallet(){stats();const cnt={};B.forEach(b=>cnt[b.program]=(cnt[b.program]||0)+1);
  $("wallet").innerHTML=PROGRAMS.filter(p=>!store.get("mine",null)||store.get("mine",[]).includes(p.id)).map(p=>`<div class="cc pc-${p.id}${off.has(p.id)?" off":""}" role="button" tabindex="0" data-open="${p.id}" aria-label="הצג את ${esc(p.name)} בתלת-ממד"><label class="tog" aria-label="הצג הטבות של ${esc(p.name)}"><input type="checkbox" data-p="${p.id}" ${off.has(p.id)?"":"checked"}></label><span>${esc(p.kind)}${p.loadable||topupUrl(p.id)?" · נטען":""}</span><div><div class="n">${cnt[p.id]||0}</div><b>${esc(p.name)}</b></div></div>`).join("")}
 const dist=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*6371e3};
+
+// ---- abroad mode: detected from GPS (outside Israel) + the phone's time zone; no extra servers ----
+const CUR={USD:["ארה\"ב","דולר"],EUR:["אירופה","יורו"],GBP:["בריטניה","לירה שטרלינג"],CHF:["שווייץ","פרנק"],TRY:["טורקיה","לירה טורקית"],THB:["תאילנד","באט"],
+ JPY:["יפן","ין"],CZK:["צ'כיה","קורונה צ'כית"],HUF:["הונגריה","פורינט"],PLN:["פולין","זלוטי"],RON:["רומניה","לאו"],BGN:["בולגריה","לב"],DKK:["דנמרק","כתר דני"],
+ SEK:["שוודיה","כתר שוודי"],NOK:["נורווגיה","כתר נורווגי"],CAD:["קנדה","דולר קנדי"],AUD:["אוסטרליה","דולר אוסטרלי"],INR:["הודו","רופי"],CNY:["סין","יואן"],
+ MXN:["מקסיקו","פסו"],BRL:["ברזיל","ריאל"],SGD:["סינגפור","דולר סינגפורי"],HKD:["הונג קונג","דולר הונג קונגי"],ZAR:["דרום אפריקה","ראנד"],KRW:["דרום קוריאה","וון"]};
+const TZC={"America/":"USD","Europe/London":"GBP","Europe/Zurich":"CHF","Europe/Istanbul":"TRY","Asia/Bangkok":"THB","Asia/Tokyo":"JPY","Europe/Prague":"CZK",
+ "Europe/Budapest":"HUF","Europe/Warsaw":"PLN","Europe/Bucharest":"RON","Europe/Sofia":"BGN","Europe/Copenhagen":"DKK","Europe/Stockholm":"SEK","Europe/Oslo":"NOK",
+ "America/Toronto":"CAD","America/Vancouver":"CAD","Australia/":"AUD","Asia/Kolkata":"INR","Asia/Shanghai":"CNY","America/Mexico_City":"MXN","America/Sao_Paulo":"BRL",
+ "Asia/Singapore":"SGD","Asia/Hong_Kong":"HKD","Africa/Johannesburg":"ZAR","Asia/Seoul":"KRW","Europe/":"EUR"};
+function tzCur(){const z=Intl.DateTimeFormat().resolvedOptions().timeZone||"";let best="",cur=null;for(const k in TZC)if(z.startsWith(k)&&k.length>best.length){best=k;cur=TZC[k]}return cur}
+const CURL={"USD": ["USA", "США"], "EUR": ["Europe", "Европа"], "GBP": ["UK", "Великобритания"], "CHF": ["Switzerland", "Швейцария"], "TRY": ["Turkey", "Турция"], "THB": ["Thailand", "Таиланд"], "JPY": ["Japan", "Япония"], "CZK": ["Czechia", "Чехия"], "HUF": ["Hungary", "Венгрия"], "PLN": ["Poland", "Польша"], "RON": ["Romania", "Румыния"], "BGN": ["Bulgaria", "Болгария"], "DKK": ["Denmark", "Дания"], "SEK": ["Sweden", "Швеция"], "NOK": ["Norway", "Норвегия"], "CAD": ["Canada", "Канада"], "AUD": ["Australia", "Австралия"], "INR": ["India", "Индия"], "CNY": ["China", "Китай"], "MXN": ["Mexico", "Мексика"], "BRL": ["Brazil", "Бразилия"], "SGD": ["Singapore", "Сингапур"], "HKD": ["Hong Kong", "Гонконг"], "ZAR": ["South Africa", "ЮАР"], "KRW": ["South Korea", "Южная Корея"]};
+const curName=k=>window.LANG==="en"?CURL[k][0]:window.LANG==="ru"?CURL[k][1]:CUR[k][0];
+const BOX=[["GBP",49.9,58.7,-8.2,1.8],["CHF",45.8,47.8,5.9,10.5],["TRY",36,42.1,26,44.8],["THB",5.6,20.5,97.3,105.7],["JPY",24,45.6,123,146],["CZK",48.5,51.1,12,18.9],["HUF",45.7,48.6,16.1,22.9],["PLN",49,54.9,14.1,24.2],["RON",43.6,48.3,20.2,29.7],["BGN",41.2,44.2,22.3,28.7],["CAD",49,70,-141,-52],["USD",24.4,49,-125,-66.9],["AUD",-44,-10,112,154],["EUR",35,60,-10,30]];
+const boxCur=(la,lo)=>(BOX.find(([,a,b,c,d])=>la>=a&&la<=b&&lo>=c&&lo<=d)||[])[0]||null;
+let lastLL=null;
+const inIsrael=(la,lo)=>la>29.4&&la<33.4&&lo>34.2&&lo<35.95;
+let abroadCur=store.get("abroadCur",null);
+async function renderAbroad(show){const el=$("abroad");if(!el)return;if(!show){el.hidden=true;return}
+ const cur=abroadCur||(lastLL&&boxCur(...lastLL))||tzCur()||"USD";el.hidden=false;
+ el.innerHTML=`<div class="abh"><span class="abtag">מצב חו"ל</span><select id="abCur" aria-label="מטבע מקומי">${Object.keys(CUR).map(k=>`<option value="${k}"${k===cur?" selected":""}>${k} · ${esc(curName(k))}</option>`).join("")}</select></div><div id="abBody" class="abbody">טוען שער...</div>`;
+ const r=await getRate(cur);const rows=PROGRAMS.filter(p=>!off.has(p.id)).map(p=>[p,feeInfo(p.id)]).filter(([,c])=>c&&typeof c.fxFee==="number").sort((x,y)=>x[1].fxFee-y[1].fxFee);
+ const body=$("abBody");if(!body)return;
+ if(!r){body.textContent="לא הצלחתי לטעון את שער המטבע כרגע.";return}
+ const base=100*r.v;
+ body.innerHTML=`<div class="abrate">100 ${esc(cur)} = <b>${esc(nis(Math.round(base)))}</b></div>`+
+  (rows.length?`<div class="abl">איזה כרטיס לשלוף כאן:</div>`+rows.map(([p,c],k)=>`<div class="abrow pc-${esc(p.id)}${k===0?" win":""}"><i></i><span>${esc(p.name)}</span><span class="m"><span>עמלה</span> ${esc(String(c.fxFee))}%</span><b>${esc(nis(Math.round(base*(1+c.fxFee/100))))}</b></div>`).join("")+
+   (rows[0][1].abroad?.length?`<div class="abl"><span>הטבות בחו"ל</span> · ${esc(rows[0][0].name)}</div><ul class="abben">${rows[0][1].abroad.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")
+  :`<p class="hint">עמלות ההמרה של הכרטיסים שלך יתווספו בסנכרון.</p>`)+
+  `<p class="hint">טיפ: אם המסוף שואל, תמיד לבחור לשלם במטבע המקומי (${esc(cur)}) ולא בשקלים. ההמרה של בית העסק כמעט תמיד יקרה יותר.</p>`}
+$("abroad")?.addEventListener("change",e=>{if(e.target.id==="abCur"){abroadCur=e.target.value;store.set("abroadCur",abroadCur);renderAbroad(true)}});
 function locate(){
  if(!navigator.geolocation){$("nstat").textContent="המכשיר לא תומך באיתור מיקום.";return}
  $("nstat").textContent="מאתר מיקום...";$("loc").disabled=true;document.body.classList.add("scanning");
  navigator.geolocation.getCurrentPosition(async p=>{
   const la=p.coords.latitude,lo=p.coords.longitude;
+  lastLL=[la,lo];renderAbroad(!inIsrael(la,lo));
   if(!map){map=L.map("map",{zoomControl:false}).setView([la,lo],16);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);layer=L.layerGroup().addTo(map)}else map.setView([la,lo],16);
   if(me)me.remove();me=L.marker([la,lo],{icon:L.divIcon({className:"me",iconSize:[16,16]})}).addTo(map);
   $("nstat").textContent="מחפש עסקים בסביבה...";
