@@ -1,0 +1,29 @@
+name: Refresh malls and branches
+on:
+  schedule:
+    - cron: "40 2 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sync-places
+  cancel-in-progress: false
+jobs:
+  places:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/sync-places.mjs
+      - name: Commit if changed
+        run: |
+          git add -N malls.json branches.json 2>/dev/null || true
+          if git diff --quiet -- malls.json branches.json; then echo "no changes"; exit 0; fi
+          git config user.name "kardio-sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add malls.json branches.json
+          git commit -m "Auto refresh malls and branches ($(date -u +%F) UTC)"
+          git pull --rebase -X theirs origin main && git push
