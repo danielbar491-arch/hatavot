@@ -14,6 +14,7 @@ const PROGRAMS=[
  {id:"behatzdaa",loadable:true,name:"בהצדעה",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
  {id:"beyachad",name:"ביחד בשבילך",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
  {id:"hever",loadable:true,name:"חבר",kind:"מועדון של ישראכרט",g:"org",issuer:"isracard",closed:true},
+ {id:"paisplus",name:"פיס פלוס",kind:"מועדון הטבות למנויי מפעל הפיס",g:"other",closed:true},
  {id:"yoter",name:"יותר",kind:"מועדון של ישראכרט",g:"idf",issuer:"isracard",closed:true},
  {id:"yachad",name:"יחד",kind:"מועדון של ישראכרט",g:"org",issuer:"isracard",closed:true},
  {id:"kranot",loadable:true,name:"קרנות השוטרים",kind:"מועדון של מקס",g:"idf",issuer:"max",closed:true},
