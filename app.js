@@ -471,7 +471,7 @@ async function unlock(){const id=store.get("lockId",null);if(!id){$("lockscr").h
 async function lockToggle(on){const st=$("lockSt");
  if(!on){store.set("lockId",null);st.textContent="כבויה";$("lockT").checked=false;return}
  if(!await lockAvail()){st.textContent="המכשיר לא תומך";$("lockT").checked=false;return}
- try{const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"ההטבות שלי"},user:{id:rnd(16),name:"me",displayName:"ההטבות שלי"},
+ try{const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"Kardio"},user:{id:rnd(16),name:"me",displayName:"Kardio"},
    pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:60000}});
   store.set("lockId",b64(c.rawId));st.textContent="פעילה";$("lockT").checked=true}
  catch{st.textContent="בוטל";$("lockT").checked=false}}

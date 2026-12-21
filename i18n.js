@@ -113,7 +113,7 @@ function walk(root){if(root.nodeType===3){const v=tr(root.nodeValue);if(v!==root
  for(const a of ATTRS){const v=root.getAttribute?.(a);if(v){const n=tr(v);if(n!==v)root.setAttribute(a,n)}}
  for(const c of root.childNodes)walk(c)}
 window.LANG=lang;
-if(lang!=="he"){const h=document.documentElement;h.lang=lang;h.dir="ltr";document.title=D["ההטבות שלי"];
+if(lang!=="he"){const h=document.documentElement;h.lang=lang;h.dir="ltr";document.title="Kardio";
  const go=()=>{walk(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")walk(m.target);else if(m.type==="attributes")walk(m.target);else m.addedNodes.forEach(walk)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS})};
  document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go()}
 window.setLang=l=>{try{localStorage.setItem("lang",l)}catch{}location.reload()};
