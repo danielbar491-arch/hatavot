@@ -54,10 +54,16 @@ const parks = parkEls.map(e => { const t = e.tags || {}; const [y, x] = ll(e);
   const R2 = d => d * Math.PI / 180;
   const dd = (a, b, c, d) => { const x = R2(d - b) * Math.cos(R2((a + c) / 2)), y = R2(c - a); return Math.sqrt(x * x + y * y) * 6371000; };
   for (const m of malls) {
+    if (m.c && !/[\u0590-\u05FF]/.test(m.c)) m.c = "";
     if (!m.c) { let best = null, bd = 1e9; for (const t of towns) { const d = dd(m.y, m.x, t.y, t.x) * (t.big ? 0.6 : 1); if (d < bd) { bd = d; best = t; } } if (best && bd < 12000) m.c = best.n; }
     m.pk = parks.map(p => [...p, Math.round(dd(m.y, m.x, p[0], p[1]))]).filter(p => p[6] <= 400).sort((a, b) => a[6] - b[6]).slice(0, 6);
   }
 }
+{ const R3 = d => d * Math.PI / 180, d3 = (a, b, c, d) => { const x = R3(d - b) * Math.cos(R3((a + c) / 2)), y = R3(c - a); return Math.sqrt(x * x + y * y) * 6371000; };
+  const keep = [];
+  for (const m of malls) { const dup = keep.find(k => norm(k.n) === norm(m.n) && d3(k.y, k.x, m.y, m.x) < 500);
+    if (!dup) keep.push(m); else { for (const f of ["a", "p", "h", "w", "en"]) if (!dup[f] && m[f]) dup[f] = m[f]; } }
+  malls.length = 0; malls.push(...keep); }
 // 2) Branches of merchants that have deals
 const deals = JSON.parse(fs.readFileSync("benefits.json", "utf8")).benefits || [];
 const keys = new Map(); // normalized key -> merchant
