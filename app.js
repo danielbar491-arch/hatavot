@@ -87,13 +87,14 @@ const srcName=x=>x.program!=="other"&&prog(x.program)?.name||x.source||"";
 function perProg(deals){const seen=new Set();return deals.filter(d=>!seen.has(d.program)&&seen.add(d.program))}
 const chipsRow=deals=>deals.length?`<div class="dchips">${perProg(deals).map((d,k)=>`<span class="dchip pc-${esc(d.program)}${k===0?" win":""}"><i></i>${esc(srcName(d))} <b>${esc(d.discount)}</b></span>`).join("")}</div>`:"";
 const CEMO={"אופנה":"👗","מסעדות":"🍽️","סופר":"🛒","דלק ורכב":"⛽","בילוי ותרבות":"🎬","חופשות וטיסות":"✈️","אלקטרוניקה":"📱","בית":"🛋️","בריאות ויופי":"💄","אונליין":"🌐"};
-function logoOf(title,deals){const l=(deals||[]).map(d=>d.logo).find(u=>typeof u==="string"&&/^logos\/[a-z0-9_-]+\.(webp|png|jpg)$/.test(u));return l||""}
+let LOGOS={};fetch("logos.json").then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==="object"){LOGOS=j;document.querySelectorAll(".av[data-ln]").forEach(el=>{const u=LOGOS[el.dataset.ln];if(u&&/^logos\/[a-z0-9_-]+\.(webp|png|jpg)$/.test(u)){el.className=el.className.replace(/ hue\d+/,"")+" img";el.innerHTML=`<img src="${esc(u)}" alt="" loading="lazy" decoding="async">`}})}}).catch(()=>{});
+function logoOf(title,deals){const ok=u=>typeof u==="string"&&/^logos\/[a-z0-9_-]+\.(webp|png|jpg)$/.test(u);if(ok(LOGOS[title]))return LOGOS[title];const m=(deals||[]).map(d=>LOGOS[d.merchant]||d.logo).find(ok);return m||""}
 function avatar(title,deals,big){const t=String(title||"").trim();const l=logoOf(t,deals);
  if(l)return `<span class="av${big?" big":""} img"><img src="${esc(l)}" alt="" loading="lazy" decoding="async"></span>`;
  let h=0;for(const ch of t)h=(h*31+ch.codePointAt(0))>>>0;const w=t.replace(/["'׳״.]/g,"").split(/\s+/).filter(Boolean);
  const ini=(w.length>1&&/[\u0590-\u05FFA-Za-z]/.test(w[1][0])?w[0][0]+w[1][0]:[...(w[0]||"?")].slice(0,2).join("")).toUpperCase();
  const cat=(deals||[]).map(d=>d.category).find(c=>CEMO[c]);
- return `<span class="av${big?" big":""} hue${h%12}"><b>${esc(ini)}</b>${cat?`<i>${CEMO[cat]}</i>`:""}</span>`}
+ return `<span class="av${big?" big":""} hue${h%12}" data-ln="${esc(t)}"><b>${esc(ini)}</b>${cat?`<i>${CEMO[cat]}</i>`:""}</span>`}
 function item(i,title,sub,deals){const d=deals[0],hasC=sub.includes("cbadge");
  const more=deals.length>1?`<span class="more">+${deals.length-1} הטבות נוספות</span>`:"";
  return `<button type="button" class="it${d||hasC?"":" none"}${d?" pc-"+esc(d.program):""}" data-i="${i}" ${d||hasC?"":"disabled"}><div class="ith">${avatar(title,deals)}<div><h3>${esc(title)}</h3><div class="m">${sub}</div>${d?`<div class="tps">${tpill(d.type)}${more}</div>`:""}</div></div>${d?`<div class="best"><b>${esc(d.discount)}</b><span class="pill pc-${esc(d.program)}"><i></i>${esc(srcName(d))}</span></div>`:""}${chipsRow(deals)}</button>`}
@@ -450,9 +451,13 @@ function openViewer(id){const p=prog(id),mine=B.filter(b=>b.program===id&&(!b.va
  $("f-back").innerHTML=`<div class="stripe" aria-hidden="true"></div><h3>${esc(p.name)}</h3>${mine.length?`<ol>${mine.slice(0,4).map(b=>`<li><b>${esc(b.discount)}</b> ${esc(b.merchant)}</li>`).join("")}</ol><p>${esc(types.join(" · "))}</p>`:`<p>ההטבות יופיעו אחרי הסנכרון.</p>`}`;
  const cats={};mine.forEach(b=>(cats[b.category||"כללי"]=cats[b.category||"כללי"]||[]).push(b));
  vList=mine;
- $("vbody").innerHTML=`<div class="vhead"><h2>${esc(p.name)}</h2><p class="hint">${mine.length?`${mine.length} הטבות פעילות · ${esc(types.join(" · "))}`:"עוד אין הטבות. הן יופיעו כאן אחרי הסנכרון."}</p></div>`+topupHtml(id)+billHtml(id)+cbHtml(id)+feeHtml(id)+(mine.length?`<h2 class="vsub">ההטבות של הכרטיס</h2>`:"")+Object.keys(cats).map(c=>`<h3 class="vcat">${esc(c)} <span>${cats[c].length}</span></h3><div class="list flush">${cats[c].map(b=>`<button type="button" class="it pc-${esc(b.program)}" data-v3="${mine.indexOf(b)}"><div><h3>${esc(b.merchant)}</h3><div class="m">${esc(b.title||b.details||"")}</div><div class="tps">${tpill(b.type)}${b.validUntil?`<span class="more">עד ${esc(fmtDate(b.validUntil))}</span>`:""}</div></div><div class="best"><b>${esc(b.discount)}</b></div></button>`).join("")}</div>`).join("");
+ $("vbody").innerHTML=`<div class="vhead"><h2>${esc(p.name)}</h2><p class="hint">${mine.length?`${mine.length} הטבות פעילות · ${esc(types.join(" · "))}`:"עוד אין הטבות. הן יופיעו כאן אחרי הסנכרון."}</p></div>`+topupHtml(id)+billHtml(id)+cbHtml(id)+feeHtml(id)+(mine.length?`<h2 class="vsub">ההטבות של הכרטיס</h2><input id="vq" class="vq" type="search" maxlength="40" placeholder="חפש עסק בכרטיס הזה" aria-label="חפש עסק בכרטיס הזה" autocomplete="off">`:"")+Object.keys(cats).map(c=>`<h3 class="vcat">${esc(c)} <span>${cats[c].length}</span></h3><div class="list flush">${cats[c].map(b=>`<button type="button" class="it pc-${esc(b.program)}" data-v3="${mine.indexOf(b)}" data-q="${esc(norm(b.merchant+" "+(b.title||"")))}"><div class="ith">${avatar(b.merchant,[b])}<div><h3>${esc(b.merchant)}</h3><div class="m">${esc(b.title||b.details||"")}</div><div class="tps">${tpill(b.type)}${b.validUntil?`<span class="more">עד ${esc(fmtDate(b.validUntil))}</span>`:""}</div></div></div><div class="best"><b>${esc(b.discount)}</b></div></button>`).join("")}</div>`).join("");
  v3.rx=-8;v3.ry=-18;v3.flip=0;apply3d();$("viewer").showModal();$("viewer").scrollTop=0}
 let vList=[];
+$("vbody").addEventListener("input",e=>{if(e.target.id!=="vq")return;const q=norm(e.target.value);let n=0;
+ $("vbody").querySelectorAll(".it[data-q]").forEach(b=>{const hit=!q||b.dataset.q.includes(q);b.hidden=!hit;if(hit)n++});
+ $("vbody").querySelectorAll(".vcat").forEach(h=>{const l=h.nextElementSibling;h.hidden=l&&![...l.children].some(c=>!c.hidden)});
+ let m=$("vqEmpty");if(!m){m=document.createElement("p");m.id="vqEmpty";m.className="hint";e.target.after(m)}m.textContent=q&&!n?"לא נמצא עסק בשם הזה בכרטיס":""});
 $("wallet").addEventListener("click",e=>{if(e.target.closest(".tog"))return;if(e.target.closest("[data-goc]")){show("credits");return}const c=e.target.closest("[data-open]");if(c)openViewer(c.dataset.open)});
 $("wallet").addEventListener("keydown",e=>{const c=e.target.closest("[data-open]");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openViewer(c.dataset.open)}});
 const sc=$("scene");

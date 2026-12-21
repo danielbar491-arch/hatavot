@@ -585,3 +585,5 @@ html[dir=ltr] .install{padding:14px 44px 14px 16px}
 .hue9{background:linear-gradient(135deg,#6a5a8c,#33294f)}.hue10{background:linear-gradient(135deg,#8c5a3a,#4f2c1a)}.hue11{background:linear-gradient(135deg,#4a8c6a,#1f4f38)}
 .ith>div{flex:1}
 .it .best{max-width:42vw;min-width:0}.it .best b{overflow-wrap:anywhere;font-size:clamp(18px,5.4vw,26px);line-height:1.1}
+.vq{width:100%;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--s2);color:var(--ink);padding:0 14px;font:inherit;margin:4px 0 10px}
+.vcat[hidden],.it[hidden]{display:none}
