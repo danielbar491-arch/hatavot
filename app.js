@@ -31,9 +31,11 @@ const TYPES={credit:"הנחת אשראי",club:"חבר מועדון",coupon:"ק�
 const typeName=t=>TYPES[t]||TYPES.other;
 const tpill=t=>`<span class="pill tp tp-${esc(TYPES[t]?t:"other")}">${esc(typeName(t))}</span>`;
 const srcName=x=>x.source||prog(x.program).name;
+function perProg(deals){const seen=new Set();return deals.filter(d=>!seen.has(d.program)&&seen.add(d.program))}
+const chipsRow=deals=>deals.length?`<div class="dchips">${perProg(deals).map((d,k)=>`<span class="dchip pc-${esc(d.program)}${k===0?" win":""}"><i></i>${esc(srcName(d))} <b>${esc(d.discount)}</b></span>`).join("")}</div>`:"";
 function item(i,title,sub,deals){const d=deals[0],hasC=sub.includes("cbadge");
  const more=deals.length>1?`<span class="more">+${deals.length-1} הטבות נוספות</span>`:"";
- return `<button type="button" class="it${d||hasC?"":" none"}${d?" pc-"+esc(d.program):""}" data-i="${i}" ${d||hasC?"":"disabled"}><div><h3>${esc(title)}</h3><div class="m">${sub}</div>${d?`<div class="tps">${tpill(d.type)}${more}</div>`:""}</div>${d?`<div class="best"><b>${esc(d.discount)}</b><span class="pill pc-${esc(d.program)}"><i></i>${esc(srcName(d))}</span></div>`:""}</button>`}
+ return `<button type="button" class="it${d||hasC?"":" none"}${d?" pc-"+esc(d.program):""}" data-i="${i}" ${d||hasC?"":"disabled"}><div><h3>${esc(title)}</h3><div class="m">${sub}</div>${d?`<div class="tps">${tpill(d.type)}${more}</div>`:""}</div>${d?`<div class="best"><b>${esc(d.discount)}</b><span class="pill pc-${esc(d.program)}"><i></i>${esc(srcName(d))}</span></div>`:""}${chipsRow(deals)}</button>`}
 function dealHtml(x,best){const u=safeUrl(x.url);
  return `<div class="deal${best?" top pc-"+esc(x.program):""}">${best?`<div class="crown">ההטבה הכי משתלמת כאן</div>`:""}
  <div class="dh"><div class="v">${esc(x.discount)}</div><div class="tags">${tpill(x.type)}<span class="pill pc-${esc(x.program)}"><i></i>${esc(srcName(x))}</span></div></div>
@@ -52,7 +54,14 @@ function openSheet(title,deals,names){
  const types=[...new Set(deals.map(d=>typeName(d.type)))];
  $("sheetBody").innerHTML=`<h3>${esc(title)}</h3><p class="sub">${deals.length===1?"הטבה אחת":deals.length+" הטבות"} בחנות הזו · ${esc(types.join(", "))}</p>`+(cr.length?`<div class="banner">יש לך כאן זיכוי: ${cr.map(c=>esc(nis(c.amount))+(c.note?" ("+esc(c.note)+")":"")).join(", ")}</div>`:"")+deals.map((x,k)=>dealHtml(x,k===0)).join("");
  $("sheet").showModal();$("sheet").scrollTop=0}
-function renderAll(){const q=norm($("q").value);let r=active();
+function renderOnline(){const q=norm($("q").value);let r=active().filter(b=>b.online===true||b.category==="אונליין"||b.site);
+ if(q)r=r.filter(b=>norm([b.merchant,b.site,b.title,b.details].join(" ")).includes(q));
+ const by={};r.forEach(b=>(by[b.merchant]=by[b.merchant]||[]).push(b));Object.values(by).forEach(g=>g.sort(byValue));
+ const keys=Object.keys(by).sort((a,b)=>byValue(by[a][0],by[b][0]));onlineData=keys.map(k=>[k,by[k]]);
+ const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch{return""}};
+ $("online").innerHTML=keys.length?keys.map((k,i)=>item("o"+i,k,esc(host(by[k].find(b=>b.site)?.site||"")||by[k][0].category||"אונליין"),by[k])).join(""):`<div class="empty">${B.length?"אין כרגע הטבות אונליין":"הטבות האונליין יופיעו כאן אחרי הסנכרון."}</div>`}
+let onlineData=[];
+function renderAll(){renderOnline();const q=norm($("q").value);let r=active();
  if(cat!=="הכל")r=r.filter(b=>b.category===cat);
  if(q)r=r.filter(b=>norm([b.merchant,b.title,b.category,b.details,(b.keywords||[]).join(" ")].join(" ")).includes(q));
  const by={};r.forEach(b=>(by[b.merchant]=by[b.merchant]||[]).push(b));Object.values(by).forEach(g=>g.sort(byValue));
@@ -75,7 +84,7 @@ function renderNear(){const q=norm($("q").value);
   f.querySelector(".hm").textContent=t.name;f.querySelector(".hp").textContent=prog(d.program).name;f.querySelector(".hv").textContent=d.discount||"";
   f.dataset.n="0";f.tabIndex=0;f.setAttribute("role","button")}
  setPc(b1,withDeals[1]?.deals[0].program);setPc(b2,withDeals[2]?.deals[0].program);
- if(layer){layer.clearLayers();nearData.forEach(x=>L.circleMarker([x.lat,x.lon],{radius:x.deals.length?9:4,color:x.deals.length?"#e8251a":"#6b7680",weight:2,fillOpacity:x.deals.length?.9:.5}).on("click",()=>x.deals.length&&openSheet(x.name,x.deals)).addTo(layer))}}
+ if(layer){layer.clearLayers();nearData.forEach(x=>L.circleMarker([x.lat,x.lon],{radius:x.deals.length?9:4,color:x.deals.length?"#22d3ee":"#6b7680",fillColor:x.deals.length?"#7c5cff":"#6b7680",weight:2,fillOpacity:x.deals.length?.95:.5}).on("click",()=>x.deals.length&&openSheet(x.name,x.deals,x.names)).bindTooltip(x.deals.length?perProg(x.deals).slice(0,2).map(d=>srcName(d)+" "+d.discount).join(" · "):x.name,{permanent:!!x.deals.length,direction:"top",offset:[0,-8],className:x.deals.length?"mtip":"mtip dim"}).addTo(layer))}}
 function stats(){const set=(i,v)=>{const e=$(i);if(e)e.textContent=v};set("st-b",active().length);set("st-p",PROGRAMS.length-off.size);set("st-c",typeof liveCredits==="function"?liveCredits().length:0)}
 function renderWallet(){stats();const cnt={};B.forEach(b=>cnt[b.program]=(cnt[b.program]||0)+1);
  $("wallet").innerHTML=PROGRAMS.map(p=>`<div class="cc pc-${p.id}${off.has(p.id)?" off":""}" role="button" tabindex="0" data-open="${p.id}" aria-label="הצג את ${esc(p.name)} בתלת-ממד"><label class="tog" aria-label="הצג הטבות של ${esc(p.name)}"><input type="checkbox" data-p="${p.id}" ${off.has(p.id)?"":"checked"}></label><span>${esc(p.kind)}</span><div><div class="n">${cnt[p.id]||0}</div><b>${esc(p.name)}</b></div></div>`).join("")}
@@ -101,12 +110,14 @@ function locate(){
 function chips(){$("chips").innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
 function show(v){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));if(v==="near"&&map)setTimeout(()=>map.invalidateSize(),0);store.set("tab",v)}
 document.querySelector(".tabs").addEventListener("click",e=>{const v=e.target.closest("button")?.dataset.v;if(v)show(v)});
+document.querySelector(".secbtn").addEventListener("click",()=>show("info"));
 $("chips").addEventListener("click",e=>{const c=e.target.closest("button")?.dataset.c;if(c){cat=c;chips();renderAll()}});
 $("loc").addEventListener("click",locate);
 $("q").addEventListener("input",()=>{renderAll();renderNear()});
 $("wallet").addEventListener("change",e=>{const p=e.target.dataset.p;if(!p)return;e.target.checked?off.delete(p):off.add(p);store.set("off",[...off]);renderWallet();renderAll();renderNear()});
 document.addEventListener("click",e=>{const b=e.target.closest(".it[data-i]");if(!b)return;const i=b.dataset.i,k=+i.slice(1);
  if(i[0]==="a"&&sheetData[k])openSheet(sheetData[k][0],sheetData[k][1]);
+ if(i[0]==="o"&&onlineData[k])openSheet(onlineData[k][0],onlineData[k][1]);
  if(i[0]==="n"&&nearData[k])openSheet(nearData[k].name,nearData[k].deals,nearData[k].names)});
 $("hero").addEventListener("click",()=>{const t=nearData.find(x=>x.deals.length);if(t&&$("hero").dataset.n)openSheet(t.name,t.deals,t.names)});
 $("sheetBody").addEventListener("click",async e=>{const c=e.target.closest(".code");if(!c)return;try{await navigator.clipboard.writeText(c.dataset.code);c.lastChild.textContent=" · הועתק"}catch{c.lastChild.textContent=" · העתק ידנית"}});
@@ -171,7 +182,7 @@ $("vbody").addEventListener("click",e=>{const b=e.target.closest("[data-v3]");if
 // hero card tilt
 {const st=$("stack");st.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||e.buttons){const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$("hero").style.transform=`rotateY(${x*18}deg) rotateX(${-y*14}deg)`}});
  st.addEventListener("pointerleave",()=>{$("hero").style.transform=""})}
-chips();renderWallet();renderAll();show(["near","all","credits","wallet","info"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
+chips();renderWallet();renderAll();show(["near","all","online","credits","wallet","info"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
 fetch("benefits.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
  B=(Array.isArray(j.benefits)?j.benefits:[]).filter(b=>b&&typeof b.merchant==="string"&&typeof b.program==="string");
  const s=$("sync");

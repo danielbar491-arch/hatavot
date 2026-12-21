@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07090c">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
-<link rel="stylesheet" href="styles.css" integrity="sha384-TP9h4qCvYQfJP8JltnM01xQALUNRVd3dlcwDoPY1uCqyO7iuoI7H7vEDy0w5diEq">
+<link rel="stylesheet" href="styles.css" integrity="sha384-3uX7o5MYH9Ji3W2KQMPKB1/VfHBAFSIM87UXoZE0acYiSOafPfWPETAh5Y4d1ZTV">
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span><div><h1>ההטבות שלי</h1><p id="sync" class="sync">טוען נתונים...</p></div></div>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><div class="bt"><h1>ההטבות שלי</h1><p id="sync" class="sync">טוען נתונים...</p></div><button type="button" class="secbtn" data-v="info" aria-label="אבטחה ופרטיות"><i class="ic shd"></i></button></div>
   <label class="search"><span class="sr">חיפוש</span><input id="q" type="search" placeholder="חנות, מותג או קטגוריה" autocomplete="off" enterkeyhint="search"></label>
 </header>
 
@@ -48,6 +48,11 @@
   <section id="v-all" class="view" aria-label="כל ההטבות">
     <div id="chips" class="chips"></div>
     <div id="all" class="list"></div>
+  </section>
+
+  <section id="v-online" class="view" aria-label="הטבות אונליין">
+    <div class="ohead"><h2>קניות אונליין</h2><p class="hint">כל האתרים שיש לך בהם הנחה, וכמה נותן כל כרטיס.</p></div>
+    <div id="online" class="list"></div>
   </section>
 
   <section id="v-credits" class="view" aria-label="זיכויים">
@@ -87,9 +92,9 @@
 <nav class="tabs" role="tablist">
   <button role="tab" data-v="near" aria-selected="true"><i class="ic near"></i>לידי</button>
   <button role="tab" data-v="all" aria-selected="false"><i class="ic all"></i>הטבות</button>
+  <button role="tab" data-v="online" aria-selected="false"><i class="ic onl"></i>אונליין</button>
   <button role="tab" data-v="credits" aria-selected="false"><i class="ic crd"></i>זיכויים</button>
   <button role="tab" data-v="wallet" aria-selected="false"><i class="ic wal"></i>ארנק</button>
-  <button role="tab" data-v="info" aria-selected="false"><i class="ic shd"></i>אבטחה</button>
 </nav>
 
 <dialog id="viewer" class="viewer"><button id="vback" class="vback" type="button">‹ חזרה לארנק</button><div class="scene" id="scene"><div class="card3d" id="card3d"><div class="face front3" id="f-front"></div><div class="face back3" id="f-back"></div></div></div><p class="hint center">גרור כדי לסובב · הקש כדי להפוך · הטה את הטלפון</p><div id="vbody" class="vbody"></div><button id="vclose" class="close" type="button">סגור</button></dialog>
@@ -97,6 +102,6 @@
 <dialog id="sheet" class="sheet"><div id="sheetBody"></div><button id="close" class="close" type="button">סגור</button></dialog>
 
 <script src="vendor/leaflet/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
-<script src="app.js" integrity="sha384-q23ACcqzGEJfZSNcMRrxVbG3UzSVjOgUIiVczt5UwZQ5aaKh6v3B59xi7KAANoMr"></script>
+<script src="app.js" integrity="sha384-c2O//wurcQApT+0Rf/imLWPDlTJilCVp1oOS9yaBi6nal6+neo4pkun+QVf767No"></script>
 </body>
 </html>
