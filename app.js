@@ -199,7 +199,7 @@ $("fbSend")?.addEventListener("click",()=>{const t=$("fbType").value,txt=$("fbTe
  const u=FB_URL+"?labels=feedback&title="+encodeURIComponent(`[${t}] ${txt.slice(0,60)}`)+"&body="+encodeURIComponent(txt+info);
  const w=window.open(u,"_blank","noopener,noreferrer");$("fbMsg").textContent=w===null?"":"נפתח דף השליחה. לוחצים שם Submit, וזה מגיע אליי.";});
 $("fbCopy")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(`[${$("fbType").value}] ${$("fbText").value}`);$("fbMsg").textContent="הועתק. אפשר להדביק בוואטסאפ או במייל."}catch{$("fbMsg").textContent="לא הצלחתי להעתיק"}});
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.fb&&$("fbType"))$("fbType").value=b.dataset.fb;else if(b.dataset.go==="feedback"&&$("fbType"))$("fbType").value="באג";show(b.dataset.go)}));
 function locate(){
  if(!navigator.geolocation){$("nstat").textContent="המכשיר לא תומך באיתור מיקום.";return}
  $("nstat").textContent="מאתר מיקום...";$("loc").disabled=true;document.body.classList.add("scanning");
@@ -223,7 +223,7 @@ function chips(){$("chips").innerHTML=CATS.map(c=>`<button type="button" aria-pr
 function show(v){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));if(v==="near"&&map)setTimeout(()=>map.invalidateSize(),0);store.set("tab",v)}
 document.querySelector(".tabs").addEventListener("click",e=>{const v=e.target.closest("button")?.dataset.v;if(v)show(v)});
 document.querySelector(".secbtn").addEventListener("click",()=>show("info"));
-$("guideBtn").addEventListener("click",()=>show("guide"));
+$("guideBtn").addEventListener("click",()=>show("help"));
 const otherLang=()=>({he:"en",en:"ru",ru:"he"})[window.LANG]||"en";
 $("langBtn").textContent=({he:"EN",en:"RU",ru:"עב"})[window.LANG]||"EN";$("pickLang").textContent=({he:"English",en:"Русский",ru:"עברית"})[window.LANG]||"English";
 $("langBtn").addEventListener("click",()=>window.setLang?.(otherLang()));$("pickLang").addEventListener("click",()=>window.setLang?.(otherLang()));
@@ -373,7 +373,7 @@ $("lockT").addEventListener("change",e=>lockToggle(e.target.checked));
 $("lockBtn").addEventListener("click",unlock);
 if(store.get("lockId",null)){document.body.classList.add("locked");$("lockscr").hidden=false;unlock()}
 let hiddenAt=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)hiddenAt=Date.now();else if(store.get("lockId",null)&&Date.now()-hiddenAt>120000){document.body.classList.add("locked");$("lockscr").hidden=false;$("lockMsg").textContent="";unlock()}});
-chips();renderWallet();renderAll();renderSaved();renderHello();if(!store.get("mine",null))openPicker();show(["near","all","online","credits","wallet","info","guide","feedback"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
+chips();renderWallet();renderAll();renderSaved();renderHello();if(!store.get("mine",null))openPicker();show(["near","all","online","credits","wallet","info","guide","feedback","help"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
 fetch("benefits.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
  CARDS=j.cards&&typeof j.cards==="object"?j.cards:{};
  B=(Array.isArray(j.benefits)?j.benefits:[]).filter(b=>b&&typeof b.merchant==="string"&&typeof b.program==="string");

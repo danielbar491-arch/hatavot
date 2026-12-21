@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07090c">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
-<link rel="stylesheet" href="styles.css?v=7c0c79dcc4">
+<link rel="stylesheet" href="styles.css?v=7c74c459ec">
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span><div class="bt"><h1>ההטבות שלי</h1><p id="sync" class="sync">טוען נתונים...</p></div><button type="button" class="hbtn" id="langBtn" aria-label="English">EN</button><button type="button" class="hbtn" id="guideBtn" aria-label="מדריך">?</button><button type="button" class="secbtn" data-v="info" aria-label="אבטחה ופרטיות"><i class="ic shd"></i></button></div>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><div class="bt"><h1>ההטבות שלי</h1><p id="sync" class="sync">טוען נתונים...</p></div><button type="button" class="hbtn" id="langBtn" aria-label="English">EN</button><button type="button" class="hbtn" id="guideBtn" aria-label="עזרה ותמיכה">?</button><button type="button" class="secbtn" data-v="info" aria-label="אבטחה ופרטיות"><i class="ic shd"></i></button></div>
   <label class="search"><span class="sr">חיפוש</span><input id="q" type="search" placeholder="חנות, מותג או קטגוריה" autocomplete="off" enterkeyhint="search"></label>
 </header>
 
@@ -93,10 +93,19 @@
       <li><b>התקנה כאפליקציה</b><span>באנדרואיד: בכרום, תפריט שלוש הנקודות > התקנת אפליקציה. באייפון: בספארי, כפתור השיתוף > הוספה למסך הבית.</span></li>
       <li><b>פרטיות</b><span>אין הרשמה, אין סיסמאות ואין מספרי כרטיס. הבחירות, הזיכויים והמיקום נשארים בטלפון שלך.</span></li>
     </ol>
-    <button type="button" class="ghost" data-go="feedback">שלח הערה או דווח על באג</button>
     <button type="button" id="replayPick" class="ghost">לבחור כרטיסים מחדש</button>
   </section>
 
+  <section id="v-help" class="view" aria-label="עזרה ותמיכה">
+    <h2>עזרה ותמיכה</h2>
+    <p class="hint">כל מה שצריך במקום אחד.</p>
+    <div class="hub">
+      <button type="button" class="hubi" data-go="feedback"><span class="hic hic-alert" aria-hidden="true"></span><span><b>נתקלת בבעיה? השאר פנייה</b><small>תקלה, באג, הטבה חסרה או שגויה</small></span></button>
+      <button type="button" class="hubi" data-go="feedback" data-fb="הצעה"><span class="hic hic-idea" aria-hidden="true"></span><span><b>הצעה לשיפור</b><small>רעיון שיהפוך את האפליקציה לטובה יותר</small></span></button>
+      <button type="button" class="hubi" data-go="guide"><span class="hic hic-book" aria-hidden="true"></span><span><b>מדריך למשתמש</b><small>איך משתמשים בכל מסך</small></span></button>
+      <button type="button" class="hubi" data-go="info"><span class="hic hic-lock" aria-hidden="true"></span><span><b>אבטחה ופרטיות</b><small>נעילת אפליקציה ואיך המידע שלך מוגן</small></span></button>
+    </div>
+  </section>
   <section id="v-feedback" class="view" aria-label="הערות ושיפורים">
     <h2>הערות, באגים והצעות</h2>
     <p class="hint">משהו לא עובד? רעיון לשיפור? כתוב כאן ואני אטפל בזה.</p>
@@ -114,7 +123,6 @@
     <h2>אבטחה ופרטיות</h2>
     <div class="lockrow"><div><b>נעילת אפליקציה</b><p class="hint">טביעת אצבע, זיהוי פנים או נעילת המסך של הטלפון. ננעלת שוב אחרי 2 דקות ברקע.</p></div><label class="sw"><input id="lockT" type="checkbox"><span></span></label></div>
     <p class="hint">מצב: <b id="lockSt">כבויה</b></p>
-    <button type="button" class="ghost fbtop" data-go="feedback">שלח הערה או דווח על באג</button>
     <ul class="sec">
       <li><b>אין כאן שום מידע רגיש.</b> האפליקציה לא שומרת ולא מבקשת מספרי כרטיס, סיסמאות או פרטים אישיים. היא מכילה רק את קטלוג ההטבות.</li>
       <li><b>המיקום שלך נשאר אצלך.</b> הוא משמש רק לחיפוש עסקים קרובים במפה הפתוחה (OpenStreetMap) ולא נשמר בשום מקום.</li>
@@ -125,7 +133,6 @@
     </ul>
     <p class="hint" id="meta"></p>
   </section>
-  <button type="button" class="helpbar" data-go="feedback"><span class="hbi" aria-hidden="true">!</span><span><b>נתקלת בבעיה?</b> השאר פנייה ונטפל בה</span></button>
 </main>
 
 <nav class="tabs" role="tablist">
@@ -143,7 +150,7 @@
 <dialog id="sheet" class="sheet"><div id="sheetBody"></div><button id="close" class="close" type="button">סגור</button></dialog>
 
 <script src="vendor/leaflet/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
-<script src="i18n.js?v=37c2252ba5"></script>
-<script src="app.js?v=bf83618edb"></script>
+<script src="i18n.js?v=9e2a39acd4"></script>
+<script src="app.js?v=3a48223deb"></script>
 </body>
 </html>
