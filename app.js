@@ -261,14 +261,30 @@ const navLinks=(y,x)=>`<div class="navl"><a class="nbtn" href="https://waze.com/
 function infoHtml(f){if(!f)return"";const t=telUrl(f.phone),w=safeUrl(f.web);
  return `<div class="sinfo"><h4>פרטי הסניף</h4>${f.addr?`<p><b>כתובת</b> ${esc(f.addr)}</p>`:""}${f.hours?`<p><b>שעות</b> <span data-raw>${esc(hoursHe(f.hours))}</span></p>`:"<p class=\"m\">אין שעות פתיחה במפה לסניף הזה.</p>"}
  <div class="srow">${t?`<a class="nbtn" href="${esc(t)}">חייג</a>`:""}${w?`<a class="nbtn" href="${esc(w)}" target="_blank" rel="noopener noreferrer">אתר החנות</a>`:""}</div>${f.lat?navLinks(f.lat,f.lon):""}</div>`}
+// ---- places: server-built malls.json / branches.json first, live map server as backup ----
+let PLACES=null,curMallDir=null;
+async function places(){if(PLACES)return PLACES;
+ const g=async f=>{try{const r=await fetch(f,{cache:"no-cache"});return r.ok?await r.json():null}catch{return null}};
+ const [m,b]=await Promise.all([g("malls.json"),g("branches.json")]);
+ PLACES={malls:m?.malls||[],br:b?.branches||{}};return PLACES}
+const brInfo=r=>({phone:r[4]||"",hours:r[5]||"",web:r[6]||"",addr:r[3]||"",lat:r[0],lon:r[1]});
+async function cachedBranches(names){const P=await places();const ns=names.map(norm).filter(n=>n.length>1);const out=[];
+ for(const k in P.br){const m=norm(k);if(m.length>1&&ns.some(n=>n===m||(m.length>=4&&n.includes(m))||(n.length>=4&&m.includes(n))))for(const r of P.br[k])out.push({n:r[2]||k,k,f:brInfo(r)})}
+ return out}
+async function overpass(q,ms=12000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
+ try{const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:new URLSearchParams({data:q}),referrerPolicy:"no-referrer",signal:c.signal});if(!r.ok)throw 0;return (await r.json()).elements||[]}finally{clearTimeout(t)}}
+const distTxt=d=>d<1000?Math.round(d)+" מ'":(d/1000).toFixed(1)+" ק\"מ";
 async function findBranches(name,el){el.textContent="מחפש סניפים...";
  const here=lastLL||await new Promise(ok=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>ok([p.coords.latitude,p.coords.longitude]),()=>ok(null),{timeout:8000,maximumAge:300000}):ok(null));
- const [la,lo]=here||[32.08,34.78];const rx=String(name).replace(/[\\^$.*+?()[\]{}|"]/g,".").slice(0,40);
- const q=`[out:json][timeout:25];nwr(around:30000,${la.toFixed(4)},${lo.toFixed(4)})["name"~"${rx}",i];out center tags 40;`;
- try{const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:new URLSearchParams({data:q}),referrerPolicy:"no-referrer"});if(!r.ok)throw 0;const j=await r.json();
-  const s=(j.elements||[]).map(e=>{const t=e.tags||{},y=e.lat??e.center?.lat,x=e.lon??e.center?.lon;return{n:t.name||name,d:dist(la,lo,y,x),f:osmInfo(t,y,x)}}).filter(b=>b.f.lat).sort((p,q)=>p.d-q.d).slice(0,12);
-  el.innerHTML=s.length?`<p class="m">${here?"הסניפים הקרובים אליך":"סניפים באזור המרכז (לא אישרת מיקום)"}:</p>`+s.map(b=>`<details class="br"><summary><span>${esc(b.n)}${b.f.addr?" · "+esc(b.f.addr):""}</span><b>${b.d<1000?Math.round(b.d)+" מ'":(b.d/1000).toFixed(1)+" ק\"מ"}</b></summary>${infoHtml(b.f)}</details>`).join(""):"לא מצאתי סניפים במרחק 30 ק\"מ."}
- catch{el.textContent="שירות המפה לא זמין כרגע. נסה שוב עוד רגע."}}
+ const [la,lo]=here||[32.08,34.78];
+ let s=(await cachedBranches([name])).map(b=>({...b,d:dist(la,lo,b.f.lat,b.f.lon)}));
+ if(!s.length){const rx=String(name).replace(/[\\^$.*+?()[\]{}|"]/g,".").slice(0,40);
+  try{const els=await overpass(`[out:json][timeout:15];nwr(around:20000,${la.toFixed(4)},${lo.toFixed(4)})["name"~"${rx}",i];out center tags 30;`);
+   s=els.map(e=>{const t=e.tags||{},y=e.lat??e.center?.lat,x=e.lon??e.center?.lon;return{n:t.name||name,d:dist(la,lo,y,x),f:osmInfo(t,y,x)}}).filter(b=>b.f.lat)}catch{}}
+ s=s.sort((p,q)=>p.d-q.d).slice(0,12);
+ const g=encodeURIComponent(name);
+ el.innerHTML=(s.length?`<p class="m">${here?"הסניפים הקרובים אליך":"סניפים באזור המרכז (לא אישרת מיקום)"}:</p>`+s.map(b=>`<details class="br"><summary><span>${esc(b.n)}${b.f.addr?" · "+esc(b.f.addr):""}</span><b>${distTxt(b.d)}</b></summary>${infoHtml(b.f)}</details>`).join(""):`<p class="m">לא מצאתי סניפים במפה הפתוחה.</p>`)
+  +`<div class="navl"><a class="nbtn" href="https://www.google.com/maps/search/${g}/@${la.toFixed(4)},${lo.toFixed(4)},13z" target="_blank" rel="noopener noreferrer">כל הסניפים ב-Google Maps</a></div>`}
 
 // ---- club cards wallet with barcode (numbers stay only on this device) ----
 const C128=["11011001100", "11001101100", "11001100110", "10010011000", "10010001100", "10001001100", "10011001000", "10011000100", "10001100100", "11001001000", "11001000100", "11000100100", "10110011100", "10011011100", "10011001110", "10111001100", "10011101100", "10011100110", "11001110010", "11001011100", "11001001110", "11011100100", "11001110100", "11101101110", "11101001100", "11100101100", "11100100110", "11101100100", "11100110100", "11100110010", "11011011000", "11011000110", "11000110110", "10100011000", "10001011000", "10001000110", "10110001000", "10001101000", "10001100010", "11010001000", "11000101000", "11000100010", "10110111000", "10110001110", "10001101110", "10111011000", "10111000110", "10001110110", "11101110110", "11010001110", "11000101110", "11011101000", "11011100010", "11011101110", "11101011000", "11101000110", "11100010110", "11101101000", "11101100010", "11100011010", "11101111010", "11001000010", "11110001010", "10100110000", "10100001100", "10010110000", "10010000110", "10000101100", "10000100110", "10110010000", "10110000100", "10011010000", "10011000010", "10000110100", "10000110010", "11000010010", "11001010000", "11110111010", "11000010100", "10001111010", "10100111100", "10010111100", "10010011110", "10111100100", "10011110100", "10011110010", "11110100100", "11110010100", "11110010010", "11011011110", "11011110110", "11110110110", "10101111000", "10100011110", "10001011110", "10111101000", "10111100010", "11110101000", "11110100010", "10111011110", "10111101110", "11101011110", "11110101110", "11010000100", "11010010000", "11010011100"];const C128STOP="11000111010";
@@ -299,31 +315,60 @@ $("privClear")?.addEventListener("click",()=>{store.set("privB",null);location.r
 function locate(){
  if(!navigator.geolocation){$("nstat").textContent="המכשיר לא תומך באיתור מיקום.";return}
  $("nstat").textContent="מאתר מיקום...";$("loc").disabled=true;document.body.classList.add("scanning");
- navigator.geolocation.getCurrentPosition(p=>nearAt(p.coords.latitude,p.coords.longitude),()=>{document.body.classList.remove("scanning");$("loc").disabled=false;$("nstat").textContent="אין הרשאת מיקום. לחץ על סמל המנעול בשורת הכתובת > הרשאות > מיקום > אפשר. אפשר גם לבחור קניון."},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
-async function nearAt(la,lo,label){
+ curMallDir=null;if($("mallInfo"))$("mallInfo").hidden=true;navigator.geolocation.getCurrentPosition(p=>nearAt(p.coords.latitude,p.coords.longitude),()=>{document.body.classList.remove("scanning");$("loc").disabled=false;$("nstat").textContent="אין הרשאת מיקום. לחץ על סמל המנעול בשורת הכתובת > הרשאות > מיקום > אפשר. אפשר גם לבחור קניון."},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
+async function nearAt(la,lo,label,rad){
   document.body.classList.add("scanning");$("loc").disabled=true;
   lastLL=[la,lo];renderAbroad(!inIsrael(la,lo));
   if(!map){map=L.map("map",{zoomControl:false,dragging:false,touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false}).setView([la,lo],16);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);layer=L.layerGroup().addTo(map)}else map.setView([la,lo],16);
   if(me)me.remove();me=L.marker([la,lo],{icon:L.divIcon({className:"me",iconSize:[16,16]})}).addTo(map);
   $("nstat").textContent="מחפש עסקים בסביבה...";
-  const q=`[out:json][timeout:20];(nwr(around:1000,${la.toFixed(5)},${lo.toFixed(5)})[name][shop];nwr(around:1000,${la.toFixed(5)},${lo.toFixed(5)})[name][amenity~"^(restaurant|cafe|fast_food|fuel|cinema|pharmacy|bar|ice_cream)$"];nwr(around:1000,${la.toFixed(5)},${lo.toFixed(5)})[name][leisure~"^(fitness_centre|bowling_alley)$"];);out center 500;`;
-  try{const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:new URLSearchParams({data:q}),referrerPolicy:"no-referrer"});
-   if(!r.ok)throw 0;const j=await r.json();
-   stores=(j.elements||[]).map(e=>{const t=e.tags||{},y=e.lat??e.center?.lat,x=e.lon??e.center?.lon;return{name:String(t["name:he"]||t.name||t.brand||""),names:[t.name,t["name:he"],t["name:en"],t.brand,t["brand:he"]].filter(Boolean).map(String),lat:y,lon:x,dist:dist(la,lo,y,x),info:osmInfo(t,y,x)}}).filter(s=>s.lat&&s.name);
+  const R=rad||1000;const q=`[out:json][timeout:20];(nwr(around:${R},${la.toFixed(5)},${lo.toFixed(5)})[name][shop];nwr(around:${R},${la.toFixed(5)},${lo.toFixed(5)})[name][amenity~"^(restaurant|cafe|fast_food|fuel|cinema|pharmacy|bar|ice_cream)$"];nwr(around:${R},${la.toFixed(5)},${lo.toFixed(5)})[name][leisure~"^(fitness_centre|bowling_alley)$"];);out center 500;`;
+  try{let els=null;try{els=await overpass(q,14000)}catch{}
+   if(!els&&rad&&curMallDir&&curMallDir.length){stores=curMallDir.map(r=>({name:r[0],names:[r[0]],lat:r[1],lon:r[2],dist:dist(la,lo,r[1],r[2]),info:{phone:r[3]||"",hours:r[4]||"",web:"",addr:"",lat:r[1],lon:r[2]}}));
+    const n=stores.filter(s=>dealsFor(s.names).length).length;$("nstat").textContent=`${stores.length} חנויות במתחם. ב-${n} מהן יש לך הטבה.`;renderNear();checkCreditAlerts();return}
+   if(!els){const P=await places();const R=rad||1000;stores=[];for(const k in P.br)for(const r of P.br[k]){const d=dist(la,lo,r[0],r[1]);if(d<=R)stores.push({name:r[2]||k,names:[r[2],k].filter(Boolean),lat:r[0],lon:r[1],dist:d,info:brInfo(r)})}
+    $("nstat").textContent=`${stores.length} עסקים עם הטבה ${rad?"במתחם":"ברדיוס קילומטר"}.`;renderNear();checkCreditAlerts();return}
+   stores=els.map(e=>{const t=e.tags||{},y=e.lat??e.center?.lat,x=e.lon??e.center?.lon;return{name:String(t["name:he"]||t.name||t.brand||""),names:[t.name,t["name:he"],t["name:en"],t.brand,t["brand:he"]].filter(Boolean).map(String),lat:y,lon:x,dist:dist(la,lo,y,x),info:osmInfo(t,y,x)}}).filter(s=>s.lat&&s.name);
    const n=stores.filter(s=>dealsFor(s.names).length).length;
-   $("nstat").textContent=`${stores.length} עסקים ברדיוס קילומטר. ב-${n} מהם יש לך הטבה.`;renderNear();checkCreditAlerts()}
+   $("nstat").textContent=`${stores.length} עסקים ${rad?"במתחם":"ברדיוס קילומטר"}. ב-${n} מהם יש לך הטבה.`;renderNear();checkCreditAlerts()}
   catch{$("nstat").textContent="שירות המפות לא זמין כרגע. נסה שוב בעוד רגע."}
   finally{document.body.classList.remove("scanning");$("loc").disabled=false;$("loc").lastChild.textContent="רענן מיקום";if(label)$("nstat").textContent=label+" · "+$("nstat").textContent}
 }
 const MALLS=["עזריאלי תל אביב","דיזנגוף סנטר","רמת אביב","קניון איילון","ביג פאשן גלילות","שרונה מרקט","גינדי TLV","קניון מלחה","ממילא","גרנד קניון חיפה","קניון חוצות המפרץ","גרנד קניון באר שבע","עזריאלי ראשונים","קניון הזהב","קניון רננים","שבעת הכוכבים","ארנה הרצליה","קניון עופר גרנד","קניון סביונים","קניון הדר","עזריאלי חולון","קניון הקריון","קניון נתניה","עזריאלי מודיעין","ביג אילת","קניון סירקין","קניון הנגב"];
-async function findMall(name){const st=$("mallMsg");st.textContent="מחפש את "+name+"...";
+function mallCard(m){const el=$("mallInfo");if(!el)return;const y=+m.y,x=+m.x,n=encodeURIComponent(m.n),t=telUrl(m.p),w=safeUrl(m.w);
+ el.hidden=false;el.innerHTML=`<div class="mi-h"><span class="mi-ic" aria-hidden="true">🏬</span><div><h3>${esc(m.n)}</h3>${m.a||m.c?`<p>${esc(m.a||m.c)}</p>`:""}</div><button type="button" class="ghost mi-x" id="mallX" aria-label="סגור">✕</button></div>
+ ${m.h?`<p class="mi-row"><b>שעות</b> <span data-raw>${esc(hoursHe(m.h))}</span></p>`:""}
+ <p class="mi-l">דרכי הגעה</p><div class="mi-go">
+ <a class="nbtn" href="https://waze.com/ul?ll=${y},${x}&navigate=yes" target="_blank" rel="noopener noreferrer">🚗 Waze</a>
+ <a class="nbtn" href="https://www.google.com/maps/dir/?api=1&destination=${y},${x}&travelmode=driving" target="_blank" rel="noopener noreferrer">🗺️ נסיעה ברכב</a>
+ <a class="nbtn" href="https://www.google.com/maps/dir/?api=1&destination=${y},${x}&travelmode=transit" target="_blank" rel="noopener noreferrer">🚌 תחבורה ציבורית</a>
+ <a class="nbtn" href="https://moovitapp.com/?to=${n}&tll=${y}_${x}&lang=he" target="_blank" rel="noopener noreferrer">🚍 Moovit</a>
+ <a class="nbtn" href="https://www.google.com/maps/dir/?api=1&destination=${y},${x}&travelmode=walking" target="_blank" rel="noopener noreferrer">🚶 ברגל</a>
+ </div>${t||w?`<div class="mi-go">${t?`<a class="nbtn" href="${esc(t)}">📞 חייג לקניון</a>`:""}${w?`<a class="nbtn" href="${esc(w)}" target="_blank" rel="noopener noreferrer">🌐 אתר הקניון</a>`:""}</div>`:""}
+ <p class="hint">החנויות עם הטבה בתוך המתחם מסומנות במפה וברשימה למטה.</p>`}
+$("mallInfo")?.addEventListener("click",e=>{if(e.target.closest("#mallX")){$("mallInfo").hidden=true}});
+let MALLSHOPS=null;
+async function mallDir(m){try{if(!MALLSHOPS){const r=await fetch("mallshops.json",{cache:"no-cache"});MALLSHOPS=r.ok?(await r.json()).shops:[]}}catch{MALLSHOPS=[]}
+ const P=await places();const k=P.malls.indexOf(m);return k>=0?(MALLSHOPS[k]||[]):[]}
+function openMall(m){$("malldlg").close();$("mallMsg").textContent="";show("near");mallCard(m);mallDir(m).then(d=>{curMallDir=d;return nearAt(+m.y,+m.x,m.n,250)}).then(()=>{if(map){map.setView([+m.y,+m.x],17)}})}
+async function findMall(name){const st=$("mallMsg");const P=await places();const q=norm(name);
+ const hit=P.malls.find(m=>norm(m.n)===q)||P.malls.find(m=>norm(m.n).includes(q)||norm(m.en).includes(q));
+ if(hit){openMall(hit);return}
+ st.textContent="מחפש את "+name+"...";
  const rx=name.replace(/[^\p{L}\p{N} ]/gu,"").split(" ").filter(w=>w.length>1&&!/^(קניון|מתחם)$/.test(w)).join(".*");if(!rx){st.textContent="";return}
- const q=`[out:json][timeout:20];nwr["shop"="mall"]["name"~"${rx}",i](29.4,34.2,33.4,35.95);out center 5;`;
- try{const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:new URLSearchParams({data:q}),referrerPolicy:"no-referrer"});if(!r.ok)throw 0;const e=((await r.json()).elements||[])[0];
-  if(!e){st.textContent="לא מצאתי קניון בשם הזה. נסה שם אחר.";return}const y=e.lat??e.center?.lat,x=e.lon??e.center?.lon;$("malldlg").close();st.textContent="";show("near");nearAt(y,x,(e.tags?.name||name))}
- catch{st.textContent="שירות המפות לא זמין כרגע. נסה שוב בעוד רגע."}}
-$("mallBtn").addEventListener("click",()=>{$("mallList").innerHTML=MALLS.map(m=>`<button type="button" data-mall="${esc(m)}">${esc(m)}</button>`).join("");$("malldlg").showModal()});
-$("malldlg").addEventListener("click",e=>{const b=e.target.closest("[data-mall]");if(b)findMall(b.dataset.mall);if(e.target.closest("#mallClose"))$("malldlg").close()});
+ try{const e=(await overpass(`[out:json][timeout:15];nwr["shop"="mall"]["name"~"${rx}",i](29.4,34.2,33.4,35.95);out center tags 5;`))[0];
+  if(!e){st.textContent="לא מצאתי קניון בשם הזה. נסה שם אחר.";return}const t=e.tags||{};
+  openMall({n:t.name||name,y:e.lat??e.center?.lat,x:e.lon??e.center?.lon,a:osmInfo(t).addr,p:t.phone||"",h:t.opening_hours||"",w:t.website||""})}
+ catch{st.textContent="שירות המפות עמוס כרגע. נסה שוב בעוד רגע."}}
+async function listMalls(){const P=await places();const q=norm($("mallQ").value);
+ if(!P.malls.length){$("mallList").innerHTML=MALLS.filter(m=>!q||norm(m).includes(q)).map(m=>`<button type="button" data-mall="${esc(m)}">${esc(m)}</button>`).join("");return}
+ let L2=P.malls.filter(m=>!q||norm(m.n).includes(q)||norm(m.en).includes(q)||norm(m.c).includes(q));
+ if(lastLL)L2=L2.map(m=>({...m,d:dist(lastLL[0],lastLL[1],m.y,m.x)})).sort((p,r)=>p.d-r.d);
+ $("mallList").innerHTML=L2.slice(0,60).map(m=>`<button type="button" data-mallk="${P.malls.indexOf(P.malls.find(z=>z.n===m.n&&z.y===m.y))}"><b>${esc(m.n)}</b>${m.c?`<small>${esc(m.c)}</small>`:""}${m.d!=null?`<small>${distTxt(m.d)}</small>`:""}</button>`).join("")||`<p class="hint">לא נמצא. לחץ חפש כדי לחפש במפה.</p>`}
+$("mallBtn").addEventListener("click",()=>{$("mallQ").value="";listMalls();$("malldlg").showModal()});
+$("mallQ").addEventListener("input",listMalls);
+$("malldlg").addEventListener("click",async e=>{const k=e.target.closest("[data-mallk]");if(k){openMall((await places()).malls[+k.dataset.mallk]);return}
+ const b=e.target.closest("[data-mall]");if(b)findMall(b.dataset.mall);if(e.target.closest("#mallClose"))$("malldlg").close()});
 $("mallGo").addEventListener("click",()=>{const v=$("mallQ").value.trim().slice(0,40);if(v)findMall(v)});
 function payChips(){$("paychips").innerHTML=PAYS.map(p=>`<button type="button" aria-pressed="${p[0]===pay}" data-p="${esc(p[0])}">${esc(p[0])}</button>`).join("")}
 function chips(){payChips();$("chips").innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}

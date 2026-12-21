@@ -20,10 +20,10 @@ jobs:
       - run: node scripts/sync-places.mjs
       - name: Commit if changed
         run: |
-          git add -N malls.json branches.json 2>/dev/null || true
-          if git diff --quiet -- malls.json branches.json; then echo "no changes"; exit 0; fi
+          git add -N malls.json branches.json mallshops.json 2>/dev/null || true
+          if git diff --quiet -- malls.json branches.json mallshops.json; then echo "no changes"; exit 0; fi
           git config user.name "kardio-sync"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add malls.json branches.json
+          git add malls.json branches.json mallshops.json
           git commit -m "Auto refresh malls and branches ($(date -u +%F) UTC)"
           git pull --rebase -X theirs origin main && git push

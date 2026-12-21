@@ -33,6 +33,7 @@ async function overpass(q) {
 }
 
 const norm = s => String(s || "").toLowerCase().replace(/[\u0591-\u05C7'"׳״\-\s.()|,&]/g, "");
+const soft = s => String(s || "").toLowerCase().replace(/[\u0591-\u05C7'"׳״.()|,&]/g, "").replace(/[\s\-–]+/g, " ").trim();
 const addr = t => [t["addr:street"] && (t["addr:street"] + (t["addr:housenumber"] ? " " + t["addr:housenumber"] : "")), t["addr:city"]].filter(Boolean).join(", ");
 const ll = e => [e.lat ?? e.center?.lat, e.lon ?? e.center?.lon].map(v => Math.round(v * 1e5) / 1e5);
 const info = (e) => { const t = e.tags || {}; const [y, x] = ll(e);
@@ -49,24 +50,39 @@ const keys = new Map(); // normalized key -> merchant
 for (const b of deals) for (const k of [b.merchant, ...(b.keywords || [])]) {
   const n = norm(k); if (n.length >= 3 && !keys.has(n)) keys.set(n, b.merchant);
 }
+const softKeys = new Map();
+for (const b of deals) for (const k of [b.merchant, ...(b.keywords || [])]) { const n = soft(k); if (n.length >= 4 && !softKeys.has(n)) softKeys.set(n, b.merchant); }
 const shopEls = await overpass(`[out:json][timeout:230];(nwr["shop"]["name"](${BBOX});nwr["amenity"~"^(restaurant|cafe|fast_food|fuel|cinema|pharmacy|bar|ice_cream|car_rental|theatre)$"]["name"](${BBOX});nwr["leisure"~"^(fitness_centre|bowling_alley|water_park|amusement_arcade)$"]["name"](${BBOX});nwr["tourism"~"^(hotel|attraction|theme_park|museum|zoo)$"]["name"](${BBOX}););out center tags;`);
 const branches = {};
 for (const e of shopEls) {
   const t = e.tags || {};
-  const names = [t.name, t["name:he"], t["name:en"], t.brand, t["brand:he"], t["brand:en"]].filter(Boolean).map(norm);
+  const raw = [t.name, t["name:he"], t["name:en"], t.brand, t["brand:he"], t["brand:en"]].filter(Boolean);
   let hit = null;
-  for (const n of names) {
+  for (const r of raw) {
+    const n = norm(r), sn = soft(r);
     if (keys.has(n)) { hit = keys.get(n); break; }
-    for (const [k, m] of keys) if (k.length >= 4 && n.startsWith(k) && n.length - k.length <= 12) { hit = m; break; }
+    for (const [k, m] of softKeys) if (k.length >= 4 && sn.startsWith(k + " ") && sn.length - k.length <= 14) { hit = m; break; }
     if (hit) break;
   }
   if (!hit) continue;
   const f = info(e); if (!f.y) continue;
   (branches[hit] ||= []).push([f.y, f.x, f.n, f.a, f.p, f.h, f.w]);
 }
+// 3) Directory of every named place inside each mall (within 220 m of its center)
+const R = 220, toRad = d => d * Math.PI / 180;
+const dist = (a, b, c, d) => { const x = toRad(d - b) * Math.cos(toRad((a + c) / 2)), y = toRad(c - a); return Math.sqrt(x * x + y * y) * 6371000; };
+const grid = new Map(); const cell = (y, x) => Math.floor(y * 200) + ":" + Math.floor(x * 200);
+const pts = shopEls.map(info).filter(f => f.y && f.n);
+for (const f of pts) { const k = cell(f.y, f.x); (grid.get(k) || grid.set(k, []).get(k)).push(f); }
+const mallshops = malls.map(m => { const out = [], cy = Math.floor(m.y * 200), cx = Math.floor(m.x * 200);
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const f of grid.get((cy + i) + ":" + (cx + j)) || [])
+    if (dist(m.y, m.x, f.y, f.x) <= R && norm(f.n) !== norm(m.n)) out.push([f.n, f.y, f.x, f.p, f.h]);
+  return out.slice(0, 250); });
+console.log("mall directory entries", mallshops.reduce((s, a) => s + a.length, 0));
 const nb = Object.values(branches).reduce((s, a) => s + a.length, 0);
 console.log("malls", malls.length, "merchants", Object.keys(branches).length, "branches", nb);
 if (malls.length < 50 || nb < 300) { console.log("too few results, keeping old files"); process.exit(0); }
 const stamp = new Date().toISOString().slice(0, 10);
 fs.writeFileSync("malls.json", JSON.stringify({ updated: stamp, malls }));
+fs.writeFileSync("mallshops.json", JSON.stringify({ updated: stamp, cols: ["name", "lat", "lon", "phone", "hours"], shops: mallshops }));
 fs.writeFileSync("branches.json", JSON.stringify({ updated: stamp, cols: ["lat", "lon", "name", "addr", "phone", "hours", "web"], branches }));

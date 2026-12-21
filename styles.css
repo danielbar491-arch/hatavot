@@ -589,3 +589,17 @@ html[dir=ltr] .install{padding:14px 44px 14px 16px}
 .vcat[hidden],.it[hidden]{display:none}
 
 .pc-visa{--c:#1a1f71}.pc-mastercard{--c:#eb001b}.pc-poalimwonder{--c:#d71920}.pc-leumi{--c:#0067b1}.pc-discount{--c:#00843d}.pc-mizrahi{--c:#f47b20}.pc-pepper{--c:#e31e52}.pc-onezero{--c:#111111}.pc-bit{--c:#00b2a9}.pc-histadrut{--c:#1b4f9c}.pc-teachers{--c:#3a7bd5}.pc-irgunmorim{--c:#2f5fa8}.pc-naamat{--c:#c2185b}.pc-bezeqtov{--c:#00a3e0}.pc-partner{--c:#00b3b3}.pc-cellcom{--c:#7a2bbf}.pc-yes{--c:#00a0df}.pc-pelephone{--c:#0056b3}.pc-yellowpaz{--c:#f5c400}.pc-delek{--c:#e30613}.pc-sonol{--c:#0055a5}.pc-doralon{--c:#00843d}.pc-ramilevy{--c:#e2001a}.pc-yochananof{--c:#e30613}.pc-osherad{--c:#0a6cb3}.pc-yeinotbitan{--c:#004e9f}.pc-castroclub{--c:#111111}.pc-golfclub{--c:#d3001f}.pc-renuar{--c:#6b6b6b}.pc-ikea{--c:#0058a3}.pc-aceclub{--c:#e31837}.pc-homecenter{--c:#f58220}.pc-steimatzky{--c:#1f8a3a}.pc-goodpharm{--c:#1aa04a}.pc-israir{--c:#e2001a}.pc-arkia{--c:#00a5e3}.pc-matmid{--c:#0b2265}.pc-hilan{--c:#5a6b8c}.pc-kupat_cholim{--c:#00a0b0}.pc-gimlaim{--c:#8c6a3a}
+
+.mallinfo{margin:12px 0;padding:14px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(214,190,140,.28)}
+.mallinfo .mi-h{display:flex;gap:10px;align-items:center}
+.mallinfo .mi-h>div{flex:1;min-width:0}
+.mallinfo h3{margin:0;font-size:17px}
+.mallinfo .mi-h p{margin:2px 0 0;font-size:13px;opacity:.75}
+.mi-ic{font-size:26px}
+.mi-x{padding:4px 10px}
+.mi-row{font-size:13px;margin:10px 0 0}
+.mi-l{font-size:12px;letter-spacing:.04em;opacity:.7;margin:12px 0 6px}
+.mi-go{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mi-go .nbtn{flex:1 1 30%;text-align:center;white-space:nowrap}
+.malllist button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border-radius:14px}
+.malllist button small{opacity:.65;font-size:11px}
