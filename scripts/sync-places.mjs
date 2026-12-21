@@ -42,7 +42,7 @@ const info = (e) => { const t = e.tags || {}; const [y, x] = ll(e);
 // 1) Malls
 const mallEls = await overpass(`[out:json][timeout:200];nwr["shop"="mall"]["name"](${BBOX});out center tags;`);
 const malls = mallEls.map(e => { const t = e.tags || {}; return { ...info(e), en: t["name:en"] || "", c: t["addr:city"] || "" }; })
-  .filter(m => m.y && m.n).sort((a, b) => a.n.localeCompare(b.n, "he"));
+  .filter(m => m.y && m.n && !(m.x > 35.57 && m.y < 32.70)).sort((a, b) => a.n.localeCompare(b.n, "he"));
 
 // 2) Branches of merchants that have deals
 const deals = JSON.parse(fs.readFileSync("benefits.json", "utf8")).benefits || [];

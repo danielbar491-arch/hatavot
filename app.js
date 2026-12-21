@@ -345,7 +345,7 @@ function mallCard(m){const el=$("mallInfo");if(!el)return;const y=+m.y,x=+m.x,n=
  <a class="nbtn" href="https://moovitapp.com/?to=${n}&tll=${y}_${x}&lang=he" target="_blank" rel="noopener noreferrer">🚍 Moovit</a>
  <a class="nbtn" href="https://www.google.com/maps/dir/?api=1&destination=${y},${x}&travelmode=walking" target="_blank" rel="noopener noreferrer">🚶 ברגל</a>
  </div>${t||w?`<div class="mi-go">${t?`<a class="nbtn" href="${esc(t)}">📞 חייג לקניון</a>`:""}${w?`<a class="nbtn" href="${esc(w)}" target="_blank" rel="noopener noreferrer">🌐 אתר הקניון</a>`:""}</div>`:""}
- <p class="hint">החנויות עם הטבה בתוך המתחם מסומנות במפה וברשימה למטה.</p>`}
+ <p class="hint">החנויות עם הטבה בתוך המתחם מסומנות במפה וברשימה למטה.</p><div class="mi-go"><a class="nbtn" href="https://www.google.com/maps/search/${n}/@${y},${x},17z" target="_blank" rel="noopener noreferrer">🔎 הקניון ב-Google Maps</a></div>`}
 $("mallInfo")?.addEventListener("click",e=>{if(e.target.closest("#mallX")){$("mallInfo").hidden=true}});
 let MALLSHOPS=null;
 async function mallDir(m){try{if(!MALLSHOPS){const r=await fetch("mallshops.json",{cache:"no-cache"});MALLSHOPS=r.ok?(await r.json()).shops:[]}}catch{MALLSHOPS=[]}
