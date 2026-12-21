@@ -1,5 +1,5 @@
 {
-const PROGRAMS=[["isracard","ישראכרט"],["cal","כאל"],["max","מקס"],["hot","מועדון הוט"],["kranot","קרנות השוטרים"],["hever","חבר"],["istudent","iStudent"],["aguda","אגודת הסטודנטים"],["iai","תעשייה אווירית"]];
+const PROGRAMS=[["isracard","ישראכרט"],["cal","כאל"],["max","מקס"],["hot","מועדון הוט"],["kranot","קרנות השוטרים"],["hever","חבר"],["istudent","iStudent"],["aguda","אגודת הסטודנטים (המכללה למנהל)"],["iai","תעשייה אווירית"]];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s||"").toLowerCase().replace(/[\u0591-\u05C7'"׳״\-\s.]/g,"");
@@ -8,7 +8,7 @@ let B=[],off=new Set(JSON.parse(localStorage.getItem("off")||"[]")),map,layer,st
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const active=()=>B.filter(b=>!off.has(b.program)&&(!b.validUntil||b.validUntil>=today()));
 function dealsFor(name){const n=norm(name);if(n.length<2)return[];return active().filter(b=>[b.merchant,...(b.keywords||[])].some(k=>{const m=norm(k);return m.length>1&&(n.includes(m)||m.includes(n))})).sort((a,b)=>(b.value||0)-(a.value||0))}
-function card(title,sub,deals){const d=deals[0];return `<article class="it"><div><h3>${esc(title)}</h3><div class="m">${sub}</div></div>${d?`<div class="best"><b>${esc(d.discount)}</b><span>${esc(pname(d.program))}</span></div>`:""}${deals.length?`<details><summary>${deals.length>1?deals.length+" הטבות, איך מממשים":"איך מממשים"}</summary>${deals.map(x=>`<p><span class="tag">${esc(pname(x.program))}</span><b>${esc(x.discount)}</b> ${esc(x.details)}${x.validUntil?" · עד "+esc(x.validUntil.split("-").reverse().join("/")):""}${/^https:\/\//.test(x.url||"")?` <a href="${esc(x.url)}">לפרטים</a>`:""}</p>`).join("")}</details>`:""}</article>`}
+function card(title,sub,deals){const d=deals[0];return `<article class="it"><div><h3>${esc(title)}</h3><div class="m">${sub}</div></div>${d?`<div class="best"><b>${esc(d.discount)}</b><span>${esc(pname(d.program))}</span></div>`:""}${deals.length?`<details><summary>${deals.length>1?deals.length+" הטבות, איך מממשים":"איך מממשים"}</summary>${deals.map(x=>`<p><span class="tag">${esc(pname(x.program))}</span><b>${esc(x.discount)}</b> ${esc(x.details)}${x.validUntil?" · עד "+esc(x.validUntil.split("-").reverse().join("/")):""}${x.stacking?`<br><b>כפל מבצעים:</b> ${esc(x.stacking)}`:""}${x.limits?`<br><b>מגבלות:</b> ${esc(x.limits)}`:""}${x.howToRedeem?`<br><b>איך מממשים:</b> ${esc(x.howToRedeem)}`:""}${x.online!=null?`<br><span class="tag">${x.online?"גם אונליין":"בחנות בלבד"}</span>`:""}${/^https:\/\//.test(x.url||"")?` <a href="${esc(x.url)}">לפרטים</a>`:""}</p>`).join("")}</details>`:""}</article>`}
 function renderAll(){const q=norm($("q").value);let r=active();if(q)r=r.filter(b=>norm([b.merchant,b.title,b.category,b.details,(b.keywords||[]).join(" ")].join(" ")).includes(q));
  const by={};r.forEach(b=>(by[b.merchant]=by[b.merchant]||[]).push(b));
  const keys=Object.keys(by).sort((a,b)=>(by[b][0].value||0)-(by[a][0].value||0));
