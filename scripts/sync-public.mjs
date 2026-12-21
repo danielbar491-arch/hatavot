@@ -76,14 +76,16 @@ const browser = await chromium.launch();
 const page = await (await browser.newContext({ locale: "he-IL", userAgent: undefined })).newPage();
 let changed = false; const report = [];
 for (const [prog, fn] of Object.entries(sources)) {
-  const before = data.benefits.filter(b => b.program === prog);
+  const SRC = { corporate: "מועדון Corporate", behatzdaa: "בהצדעה - Be-Plus" }[prog];
+  const mine = b => b.program === prog && b.source === SRC;
+  const before = data.benefits.filter(mine);
   let got = [];
   try { got = await fn(page); } catch (e) { report.push(`${prog}: error ${e.message.slice(0, 100)}`); continue; }
   const uniq = new Map(); got.forEach(b => uniq.set(b.merchant + "|" + b.title, b)); got = [...uniq.values()];
   if (got.length < Math.max(5, Math.floor(before.length * 0.6))) { report.push(`${prog}: skipped, got ${got.length} vs ${before.length} before`); continue; }
   const keep = new Map(before.map(b => [b.merchant + "|" + b.title, b]));
   got = got.map(b => { const old = keep.get(b.merchant + "|" + b.title) || {}; return { ...old, ...b, keywords: old.keywords || [b.merchant], validUntil: old.validUntil || "", seen: today }; });
-  data.benefits = data.benefits.filter(b => b.program !== prog).concat(got);
+  data.benefits = data.benefits.filter(b => !mine(b)).concat(got);
   changed = true; report.push(`${prog}: ${before.length} -> ${got.length}`);
 }
 await browser.close();
