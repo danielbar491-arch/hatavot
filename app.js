@@ -153,8 +153,8 @@ function show(v){document.querySelectorAll(".tabs button").forEach(b=>b.setAttri
 document.querySelector(".tabs").addEventListener("click",e=>{const v=e.target.closest("button")?.dataset.v;if(v)show(v)});
 document.querySelector(".secbtn").addEventListener("click",()=>show("info"));
 $("guideBtn").addEventListener("click",()=>show("guide"));
-const otherLang=()=>window.LANG==="en"?"he":"en";
-$("langBtn").textContent=window.LANG==="en"?"עב":"EN";$("pickLang").textContent=window.LANG==="en"?"עברית":"English";
+const otherLang=()=>({he:"en",en:"ru",ru:"he"})[window.LANG]||"en";
+$("langBtn").textContent=({he:"EN",en:"RU",ru:"עב"})[window.LANG]||"EN";$("pickLang").textContent=({he:"English",en:"Русский",ru:"עברית"})[window.LANG]||"English";
 $("langBtn").addEventListener("click",()=>window.setLang?.(otherLang()));$("pickLang").addEventListener("click",()=>window.setLang?.(otherLang()));
 $("replayPick").addEventListener("click",()=>openPicker());
 $("chips").addEventListener("click",e=>{const c=e.target.closest("button")?.dataset.c;if(c){cat=c;chips();renderAll()}});
