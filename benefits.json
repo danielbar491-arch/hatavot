@@ -1,5 +1,5 @@
 {
- "lastSync": "2026-12-21T18:54:26+00:00",
+ "lastSync": "2026-12-21T19:03:08+00:00",
  "benefits": [
   {
    "program": "isracard",
@@ -1295,6 +1295,786 @@
    "keywords": [
     "Lenovo"
    ]
+  },
+  {
+   "program": "paisplus",
+   "merchant": "דינמיקה סלולר",
+   "title": "תו קנייה, כולל כפל מבצעים והנחות",
+   "discount": "13% (שובר 750 ₪ ב-655 ₪)",
+   "value": 13,
+   "type": "voucher",
+   "category": "אלקטרוניקה",
+   "details": "תו קנייה, כולל כפל מבצעים והנחות",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "דינמיקה סלולר"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "54 OUTLET",
+   "title": "תו קנייה, פריסה ארצית",
+   "discount": "25% (שובר 200 ₪ ב-150 ₪)",
+   "value": 25,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "תו קנייה, פריסה ארצית",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "54 OUTLET"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "FOOD APPEAL",
+   "title": "תו קנייה, כולל כפל מבצעים והנחות",
+   "discount": "31% (שובר 600 ₪ ב-415 ₪)",
+   "value": 31,
+   "type": "voucher",
+   "category": "בית",
+   "details": "תו קנייה, כולל כפל מבצעים והנחות",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "FOOD APPEAL"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "פתאל",
+   "title": "שובר כספי לחופשה ברשת מלונות פתאל, כולל כפל מבצעים",
+   "discount": "10% (שובר 2000 ₪ ב-1790 ₪)",
+   "value": 10,
+   "type": "voucher",
+   "category": "חופשות וטיסות",
+   "details": "שובר כספי לחופשה ברשת מלונות פתאל, כולל כפל מבצעים",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "פתאל"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "ישרוטל",
+   "title": "שובר כספי ב-50% הנחה, כולל כפל מבצעים",
+   "discount": "50% (שובר 500 ₪ ב-250 ₪)",
+   "value": 50,
+   "type": "voucher",
+   "category": "חופשות וטיסות",
+   "details": "שובר כספי ב-50% הנחה, כולל כפל מבצעים",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "ישרוטל"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "lululemon",
+   "title": "תו קנייה, כולל כפל מבצעים והנחות",
+   "discount": "24% (שובר 250 ₪ ב-189 ₪)",
+   "value": 24,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "תו קנייה, כולל כפל מבצעים והנחות",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "lululemon"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "צומת ספרים",
+   "title": "תו קנייה לספרים וצעצועים, כולל כפל מבצעים",
+   "discount": "50% (שובר 100 ₪ ב-50 ₪)",
+   "value": 50,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "details": "תו קנייה לספרים וצעצועים, כולל כפל מבצעים",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "צומת ספרים"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "DREAM CARD",
+   "title": "תו קנייה רב-רשתי, כולל כפל מבצעים והנחות",
+   "discount": "20% (שובר 400 ₪ ב-319 ₪)",
+   "value": 20,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "תו קנייה רב-רשתי, כולל כפל מבצעים והנחות",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "DREAM CARD"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "DREAM CARD",
+   "title": "הטבת פלוס, כולל כפל מבצעים והנחות",
+   "discount": "20% (שובר 1000 ₪ ב-799 ₪)",
+   "value": 20,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "הטבת פלוס, כולל כפל מבצעים והנחות",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "DREAM CARD"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "גולף",
+   "title": "תו קנייה למגוון חנויות קבוצת גולף, כולל כפל מבצעים",
+   "discount": "20% (שובר 250 ₪ ב-199 ₪)",
+   "value": 20,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "תו קנייה למגוון חנויות קבוצת גולף, כולל כפל מבצעים",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "גולף"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "גולף",
+   "title": "הטבת פלוס, תו קנייה לקבוצת חנויות גולף, כולל כפל מבצעים",
+   "discount": "20% (שובר 500 ₪ ב-399 ₪)",
+   "value": 20,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "הטבת פלוס, תו קנייה לקבוצת חנויות גולף, כולל כפל מבצעים",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "גולף"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "פקטורי 54",
+   "title": "תו קנייה, כולל כפל מבצעים והנחות",
+   "discount": "40% (שובר 200 ₪ ב-120 ₪)",
+   "value": 40,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "תו קנייה, כולל כפל מבצעים והנחות",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "פקטורי 54"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "ZER4U",
+   "title": "תווי קנייה עד 300 ₪, כולל כפל מבצעים",
+   "discount": "תווי קנייה בהנחה (החל מ-150 ₪)",
+   "value": 10,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "תווי קנייה עד 300 ₪, כולל כפל מבצעים",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "ZER4U"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "אדידס",
+   "title": "תו קנייה, כולל כפל מבצעים והנחות",
+   "discount": "26% (שובר 200 ₪ ב-149 ₪)",
+   "value": 26,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "תו קנייה, כולל כפל מבצעים והנחות",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "אדידס"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "אצה",
+   "title": "שובר, פריסה ארצית",
+   "discount": "50% (שובר 100 ₪ ב-50 ₪)",
+   "value": 50,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "שובר, פריסה ארצית",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "אצה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "מיננה",
+   "title": "תו קנייה לצעצועים, כולל כפל מבצעים",
+   "discount": "50% (שובר 100 ₪ ב-50 ₪)",
+   "value": 50,
+   "type": "voucher",
+   "category": "בית",
+   "details": "תו קנייה לצעצועים, כולל כפל מבצעים",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "מיננה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "NV GIFT CARD",
+   "title": "תווי קנייה עד 800 ₪ לורדינון, נעמן, אפרודיטה, הום סטייל, בוניטה דה מאס (החל מ-149 ₪, לפי סכום)",
+   "discount": "תווי קנייה בהנחה (החל מ-149 ₪)",
+   "value": 10,
+   "type": "voucher",
+   "category": "בית",
+   "details": "תווי קנייה עד 800 ₪ לורדינון, נעמן, אפרודיטה, הום סטייל, בוניטה דה מאס (החל מ-149 ₪, לפי סכום)",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "NV GIFT CARD"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "המשביר לצרכן",
+   "title": "תו קנייה לדרמוקוסמטיקה באתר המשביר אונליין, כולל כפל מבצעים",
+   "discount": "26% (שובר 200 ₪ ב-149 ₪)",
+   "value": 26,
+   "type": "voucher",
+   "category": "בריאות ויופי",
+   "details": "תו קנייה לדרמוקוסמטיקה באתר המשביר אונליין, כולל כפל מבצעים",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": true,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "המשביר לצרכן"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "משלוחה",
+   "title": "תו קנייה לאפליקציית משלוחה",
+   "discount": "20% (שובר 200 ₪ ב-160 ₪)",
+   "value": 20,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "תו קנייה לאפליקציית משלוחה",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "משלוחה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "משלוחה",
+   "title": "תו קנייה לאפליקציית משלוחה",
+   "discount": "28% (שובר 100 ₪ ב-72 ₪)",
+   "value": 28,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "תו קנייה לאפליקציית משלוחה",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "משלוחה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "H&O",
+   "title": "תווי קנייה עד 500 ₪ (החל מ-150 ₪, לפי סכום), כולל כפל מבצעים",
+   "discount": "תווי קנייה בהנחה (החל מ-150 ₪)",
+   "value": 10,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "תווי קנייה עד 500 ₪ (החל מ-150 ₪, לפי סכום), כולל כפל מבצעים",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "H&O"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "S.WEAR",
+   "title": "תווי קנייה עד 400 ₪ (החל מ-153 ₪, לפי סכום), כולל כפל מבצעים",
+   "discount": "תווי קנייה בהנחה (החל מ-153 ₪)",
+   "value": 10,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "תווי קנייה עד 400 ₪ (החל מ-153 ₪, לפי סכום), כולל כפל מבצעים",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "S.WEAR"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "אייס",
+   "title": "תווי קנייה עד 2,000 ₪ (החל מ-155 ₪, לפי סכום)",
+   "discount": "תווי קנייה בהנחה (החל מ-155 ₪)",
+   "value": 10,
+   "type": "voucher",
+   "category": "בית",
+   "details": "תווי קנייה עד 2,000 ₪ (החל מ-155 ₪, לפי סכום)",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "אייס"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "טרקלין חשמל",
+   "title": "תו קנייה, כולל כפל מבצעים",
+   "discount": "11% (שובר 750 ₪ ב-665 ₪)",
+   "value": 11,
+   "type": "voucher",
+   "category": "אלקטרוניקה",
+   "details": "תו קנייה, כולל כפל מבצעים",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "טרקלין חשמל"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "סליפי",
+   "title": "תו קנייה, כולל כפל מבצעים והנחות",
+   "discount": "25% (שובר 1000 ₪ ב-749 ₪)",
+   "value": 25,
+   "type": "voucher",
+   "category": "בית",
+   "details": "תו קנייה, כולל כפל מבצעים והנחות",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "סליפי"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "Lenovo",
+   "title": "תו קנייה למחשבים, טאבלטים ומסכים באתר, כולל כפל מבצעים",
+   "discount": "החל מ-430 ₪",
+   "value": 5,
+   "type": "voucher",
+   "category": "אלקטרוניקה",
+   "details": "תו קנייה למחשבים, טאבלטים ומסכים באתר, כולל כפל מבצעים",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": true,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "Lenovo"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "בבילון פארק",
+   "title": "תו קנייה, פריסה ארצית",
+   "discount": "50% (שובר 100 ₪ ב-50 ₪)",
+   "value": 50,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "details": "תו קנייה, פריסה ארצית",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "בבילון פארק"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "דומינו'ס פיצה",
+   "title": "תו קנייה בפריקה חד פעמית",
+   "discount": "41% (שובר 150 ₪ ב-89 ₪)",
+   "value": 41,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "תו קנייה בפריקה חד פעמית",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "דומינו'ס פיצה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "דומינו'ס פיצה",
+   "title": "תו קנייה בפריקה חד פעמית",
+   "discount": "40% (שובר 100 ₪ ב-60 ₪)",
+   "value": 40,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "תו קנייה בפריקה חד פעמית",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "דומינו'ס פיצה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "ברגר קינג",
+   "title": "תו קנייה, בסניפים, באתר ובאפליקציה",
+   "discount": "40% (שובר 100 ₪ ב-60 ₪)",
+   "value": 40,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "תו קנייה, בסניפים, באתר ובאפליקציה",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": true,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "ברגר קינג"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "מקדונלד'ס",
+   "title": "ארוחת רויאל ענקית",
+   "discount": "43% (שובר 63 ₪ ב-36 ₪)",
+   "value": 43,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "ארוחת רויאל ענקית",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "מקדונלד'ס"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "מקדונלד'ס",
+   "title": "ארוחת 12 מק נאגטס",
+   "discount": "43% (שובר 68 ₪ ב-39 ₪)",
+   "value": 43,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "ארוחת 12 מק נאגטס",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "מקדונלד'ס"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "הפריקסה של חיימיקו",
+   "title": "ארוחה בשווי 50 ₪, כולל כפל מבצעים",
+   "discount": "50% (שובר 50 ₪ ב-25 ₪)",
+   "value": 50,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "ארוחה בשווי 50 ₪, כולל כפל מבצעים",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "הפריקסה של חיימיקו"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "סינמה סיטי",
+   "title": "כרטיס זוגי כולל פופקורן ו-2 שתייה",
+   "discount": "החל מ-106 ₪",
+   "value": 5,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "details": "כרטיס זוגי כולל פופקורן ו-2 שתייה",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "סינמה סיטי"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "גולדה",
+   "title": "מארז קילו גלידה",
+   "discount": "החל מ-95 ₪",
+   "value": 5,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "מארז קילו גלידה",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "גולדה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "גוד פארם",
+   "title": "4 מארזי מגבוני פרימיום",
+   "discount": "החל מ-39 ₪",
+   "value": 5,
+   "type": "voucher",
+   "category": "בריאות ויופי",
+   "details": "4 מארזי מגבוני פרימיום",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "גוד פארם"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "REBAR",
+   "title": "משקה בגודל L",
+   "discount": "החל מ-22 ₪",
+   "value": 5,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "משקה בגודל L",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "REBAR"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "פיצה האט",
+   "title": "2 פיצות משפחתיות, באתר/אפליקציה",
+   "discount": "החל מ-95 ₪",
+   "value": 5,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "2 פיצות משפחתיות, באתר/אפליקציה",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": true,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "פיצה האט"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "paisplus",
+   "merchant": "BBB",
+   "title": "ארוחה זוגית",
+   "discount": "החל מ-169 ₪",
+   "value": 5,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "ארוחה זוגית",
+   "howToRedeem": "רוכשים באתר פיס פלוס (למנויי מפעל הפיס) ומציגים את השובר בקופה או באתר.",
+   "stacking": "",
+   "limits": "למנויי מפעל הפיס בלבד. מלאי מוגבל.",
+   "online": false,
+   "url": "https://www.paisplus.co.il/",
+   "source": "פיס פלוס",
+   "keywords": [
+    "BBB"
+   ],
+   "validUntil": ""
   }
  ],
  "cards": {
