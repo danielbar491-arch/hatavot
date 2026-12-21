@@ -44,6 +44,20 @@ const mallEls = await overpass(`[out:json][timeout:200];nwr["shop"="mall"]["name
 const malls = mallEls.map(e => { const t = e.tags || {}; return { ...info(e), en: t["name:en"] || "", c: t["addr:city"] || "" }; })
   .filter(m => m.y && m.n && !(m.x > 35.57 && m.y < 32.70)).sort((a, b) => a.n.localeCompare(b.n, "he"));
 
+// 1b) City for every mall (nearest town when the mall has no addr:city) and parking nearby
+const placeEls = await overpass(`[out:json][timeout:120];node["place"~"^(city|town|village)$"]["name"](${BBOX});out tags;`);
+const towns = placeEls.map(e => ({ n: (e.tags || {})["name:he"] || (e.tags || {}).name, y: e.lat, x: e.lon, big: /city|town/.test((e.tags || {}).place) })).filter(t => t.n && t.y);
+const parkEls = await overpass(`[out:json][timeout:200];nwr["amenity"="parking"](${BBOX});out center tags;`);
+const parks = parkEls.map(e => { const t = e.tags || {}; const [y, x] = ll(e);
+  return [y, x, t["name:he"] || t.name || "", t.fee === "yes" ? 1 : t.fee === "no" ? 0 : -1, +t.capacity || 0, t.parking || ""]; }).filter(p => p[0]);
+{
+  const R2 = d => d * Math.PI / 180;
+  const dd = (a, b, c, d) => { const x = R2(d - b) * Math.cos(R2((a + c) / 2)), y = R2(c - a); return Math.sqrt(x * x + y * y) * 6371000; };
+  for (const m of malls) {
+    if (!m.c) { let best = null, bd = 1e9; for (const t of towns) { const d = dd(m.y, m.x, t.y, t.x) * (t.big ? 0.6 : 1); if (d < bd) { bd = d; best = t; } } if (best && bd < 12000) m.c = best.n; }
+    m.pk = parks.map(p => [...p, Math.round(dd(m.y, m.x, p[0], p[1]))]).filter(p => p[6] <= 400).sort((a, b) => a[6] - b[6]).slice(0, 6);
+  }
+}
 // 2) Branches of merchants that have deals
 const deals = JSON.parse(fs.readFileSync("benefits.json", "utf8")).benefits || [];
 const keys = new Map(); // normalized key -> merchant
