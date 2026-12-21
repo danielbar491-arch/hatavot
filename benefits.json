@@ -1,6 +1,1302 @@
 {
- "lastSync": null,
- "benefits": [],
+ "lastSync": "2026-12-21T18:54:26+00:00",
+ "benefits": [
+  {
+   "program": "isracard",
+   "title": "50 ₪ הנחה על מארזי השוקולד של דה קרינה",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "דה קרינה",
+   "type": "credit",
+   "discount": "50 ₪ הנחה",
+   "value": 5,
+   "details": "50 ₪ הנחה על מארזי השוקולד של דה קרינה",
+   "howToRedeem": "פרטים ומימוש באתר ההטבות של ישראכרט.",
+   "category": "מסעדות",
+   "keywords": [
+    "דה קרינה"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "15% הנחה באתר לובלינסקי",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "לובלינסקי",
+   "type": "credit",
+   "discount": "15%",
+   "value": 15.0,
+   "details": "15% הנחה באתר לובלינסקי",
+   "howToRedeem": "פרטים ומימוש באתר ההטבות של ישראכרט.",
+   "category": "אונליין",
+   "keywords": [
+    "לובלינסקי"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "100 ₪ הנחה לרוכשים ביטוח בע\"ח באתר Bfriend",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "Bfriend",
+   "type": "credit",
+   "discount": "100 ₪ הנחה",
+   "value": 5,
+   "details": "100 ₪ הנחה לרוכשים ביטוח בע\"ח באתר Bfriend",
+   "howToRedeem": "פרטים ומימוש באתר ההטבות של ישראכרט.",
+   "category": "סופר",
+   "keywords": [
+    "Bfriend"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר בשווי 100 ₪ ב-19 ₪ לופה",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "לופה",
+   "type": "voucher",
+   "discount": "81% (שובר 100 ₪ ב-19 ₪)",
+   "value": 81,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר בשווי 100 ₪ ב-19 ₪ לופה",
+   "category": "בילוי ותרבות",
+   "keywords": [
+    "לופה"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שוברים החל מ-88 ₪ לרשת LEONIDAS",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "LEONIDAS",
+   "type": "voucher",
+   "discount": "שוברים בהנחה",
+   "value": 8,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט.",
+   "details": "שוברים החל מ-88 ₪ לרשת LEONIDAS",
+   "category": "מסעדות",
+   "keywords": [
+    "LEONIDAS"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "temu-עד 25% קאשבק דרך אתר TOPCASH",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "temu",
+   "type": "cashback",
+   "discount": "עד 25% קאשבק",
+   "value": 25.0,
+   "howToRedeem": "נכנסים לאתר TOPCASH של ישראכרט, עוברים משם לאתר החנות ומשלמים בכרטיס ישראכרט. הקאשבק נצבר בחשבון TOPCASH.",
+   "details": "קאשבק על קנייה באתר החנות דרך TOPCASH",
+   "limits": "רק בקנייה דרך הקישור של TOPCASH. אחוז הקאשבק משתנה לפי קטגוריית מוצר.",
+   "category": "אונליין",
+   "keywords": [
+    "temu"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 100 ₪ ב-39 ₪ ל-Picabook",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "Picabook",
+   "type": "voucher",
+   "discount": "61% (שובר 100 ₪ ב-39 ₪)",
+   "value": 61,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 100 ₪ ב-39 ₪ ל-Picabook",
+   "category": "בילוי ותרבות",
+   "keywords": [
+    "Picabook"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 200 ₪ ב-170 ₪ ל-Yves Rocher",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "Yves Rocher",
+   "type": "voucher",
+   "discount": "15% (שובר 200 ₪ ב-170 ₪)",
+   "value": 15,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 200 ₪ ב-170 ₪ ל-Yves Rocher",
+   "category": "בריאות ויופי",
+   "keywords": [
+    "Yves Rocher"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שוברים החל מ-170 ₪ ל- INCENSE",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "INCENSE",
+   "type": "voucher",
+   "discount": "שוברים בהנחה",
+   "value": 8,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט.",
+   "details": "שוברים החל מ-170 ₪ ל- INCENSE",
+   "category": "בריאות ויופי",
+   "keywords": [
+    "INCENSE"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שוברים החל מ-85 ₪ לרשת מקס ברנר",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "מקס ברנר",
+   "type": "voucher",
+   "discount": "שוברים בהנחה",
+   "value": 8,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט.",
+   "details": "שוברים החל מ-85 ₪ לרשת מקס ברנר",
+   "category": "מסעדות",
+   "keywords": [
+    "מקס ברנר"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר בשווי 118 ₪ ב-104 ₪ לרשת וניליה",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "וניליה",
+   "type": "voucher",
+   "discount": "12% (שובר 118 ₪ ב-104 ₪)",
+   "value": 12,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר בשווי 118 ₪ ב-104 ₪ לרשת וניליה",
+   "category": "מסעדות",
+   "keywords": [
+    "וניליה"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר בשווי 250 ₪ ב-235 ₪ לרשת מחסני חשמל",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "מחסני חשמל",
+   "type": "voucher",
+   "discount": "6% (שובר 250 ₪ ב-235 ₪)",
+   "value": 6,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר בשווי 250 ₪ ב-235 ₪ לרשת מחסני חשמל",
+   "category": "אלקטרוניקה",
+   "keywords": [
+    "מחסני חשמל"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר בשווי 100 ₪ ב-85 ₪ לרשת טרקלין חשמל",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "טרקלין חשמל",
+   "type": "voucher",
+   "discount": "15% (שובר 100 ₪ ב-85 ₪)",
+   "value": 15,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר בשווי 100 ₪ ב-85 ₪ לרשת טרקלין חשמל",
+   "category": "אלקטרוניקה",
+   "keywords": [
+    "טרקלין חשמל"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר בשווי 150 ₪ ב-141 ₪ לרשת הסטוק",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "הסטוק",
+   "type": "voucher",
+   "discount": "6% (שובר 150 ₪ ב-141 ₪)",
+   "value": 6,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר בשווי 150 ₪ ב-141 ₪ לרשת הסטוק",
+   "category": "סופר",
+   "keywords": [
+    "הסטוק"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר בשווי 100 ₪ ב-87 ₪ לרשת מוצצים",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "מוצצים",
+   "type": "voucher",
+   "discount": "13% (שובר 100 ₪ ב-87 ₪)",
+   "value": 13,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר בשווי 100 ₪ ב-87 ₪ לרשת מוצצים",
+   "category": "בית",
+   "keywords": [
+    "מוצצים"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר בשווי 100 ₪ ב-85 ₪ לרשת Papaya",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "Papaya",
+   "type": "voucher",
+   "discount": "15% (שובר 100 ₪ ב-85 ₪)",
+   "value": 15,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר בשווי 100 ₪ ב-85 ₪ לרשת Papaya",
+   "category": "בית",
+   "keywords": [
+    "Papaya"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר בשווי 116 ₪ ב-95 ₪ לספארי רמת-גן",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "ספארי רמת-גן",
+   "type": "voucher",
+   "discount": "18% (שובר 116 ₪ ב-95 ₪)",
+   "value": 18,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר בשווי 116 ₪ ב-95 ₪ לספארי רמת-גן",
+   "category": "בילוי ותרבות",
+   "keywords": [
+    "ספארי רמת-גן"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שוברים החל מ-85 ₪ לרשת עגליס",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "עגליס",
+   "type": "voucher",
+   "discount": "שוברים בהנחה",
+   "value": 8,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט.",
+   "details": "שוברים החל מ-85 ₪ לרשת עגליס",
+   "category": "בית",
+   "keywords": [
+    "עגליס"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 98 ₪ ב-63 ₪ לסטימצקי",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "סטימצקי",
+   "type": "voucher",
+   "discount": "36% (שובר 98 ₪ ב-63 ₪)",
+   "value": 36,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 98 ₪ ב-63 ₪ לסטימצקי",
+   "category": "בילוי ותרבות",
+   "keywords": [
+    "סטימצקי"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שוברים החל מ-87 ₪ לרשת CRAZY LINE",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "CRAZY LINE",
+   "type": "voucher",
+   "discount": "שוברים בהנחה",
+   "value": 8,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט.",
+   "details": "שוברים החל מ-87 ₪ לרשת CRAZY LINE",
+   "category": "אופנה",
+   "keywords": [
+    "CRAZY LINE"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר בשווי 100 ₪ ב-80 ₪ לאתר 417",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "אתר 417",
+   "type": "voucher",
+   "discount": "20% (שובר 100 ₪ ב-80 ₪)",
+   "value": 20,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר בשווי 100 ₪ ב-80 ₪ לאתר 417",
+   "category": "בילוי ותרבות",
+   "keywords": [
+    "אתר 417"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 300 ₪ ב-275 ₪ לרשת למטייל",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "למטייל",
+   "type": "voucher",
+   "discount": "8% (שובר 300 ₪ ב-275 ₪)",
+   "value": 8,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 300 ₪ ב-275 ₪ לרשת למטייל",
+   "category": "אופנה",
+   "keywords": [
+    "למטייל"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר בשווי 200 ₪ ב- 170 ₪ לרשת עמנואל",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "עמנואל",
+   "type": "voucher",
+   "discount": "15% (שובר 200 ₪ ב-170 ₪)",
+   "value": 15,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר בשווי 200 ₪ ב- 170 ₪ לרשת עמנואל",
+   "category": "אופנה",
+   "keywords": [
+    "עמנואל"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "4% קאשבק בשיאומי דרך אתר TOPCASH",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "שיאומי",
+   "type": "cashback",
+   "discount": "4% קאשבק",
+   "value": 4.0,
+   "howToRedeem": "נכנסים לאתר TOPCASH של ישראכרט, עוברים משם לאתר החנות ומשלמים בכרטיס ישראכרט. הקאשבק נצבר בחשבון TOPCASH.",
+   "details": "קאשבק על קנייה באתר החנות דרך TOPCASH",
+   "limits": "רק בקנייה דרך הקישור של TOPCASH. אחוז הקאשבק משתנה לפי קטגוריית מוצר.",
+   "category": "אלקטרוניקה",
+   "keywords": [
+    "שיאומי"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "איירלו - 9% קאשבק דרך אתר TOPCASH",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "איירלו",
+   "type": "cashback",
+   "discount": "9% קאשבק",
+   "value": 9.0,
+   "howToRedeem": "נכנסים לאתר TOPCASH של ישראכרט, עוברים משם לאתר החנות ומשלמים בכרטיס ישראכרט. הקאשבק נצבר בחשבון TOPCASH.",
+   "details": "קאשבק על קנייה באתר החנות דרך TOPCASH",
+   "limits": "רק בקנייה דרך הקישור של TOPCASH. אחוז הקאשבק משתנה לפי קטגוריית מוצר.",
+   "category": "אונליין",
+   "keywords": [
+    "איירלו"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 250 ₪ ב-235 ₪ לרשת קרפור ורשתות נוספות",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "קרפור ורשתות נוספות",
+   "type": "voucher",
+   "discount": "6% (שובר 250 ₪ ב-235 ₪)",
+   "value": 6,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 250 ₪ ב-235 ₪ לרשת קרפור ורשתות נוספות",
+   "category": "סופר",
+   "keywords": [
+    "קרפור ורשתות נוספות"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 200 ₪ ב-170 ₪ לרשת אורבניקה",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "אורבניקה",
+   "type": "voucher",
+   "discount": "15% (שובר 200 ₪ ב-170 ₪)",
+   "value": 15,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 200 ₪ ב-170 ₪ לרשת אורבניקה",
+   "category": "בית",
+   "keywords": [
+    "אורבניקה"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 150 ₪ ב-113 ₪ לפיצה האט",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "פיצה האט",
+   "type": "voucher",
+   "discount": "25% (שובר 150 ₪ ב-113 ₪)",
+   "value": 25,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 150 ₪ ב-113 ₪ לפיצה האט",
+   "category": "מסעדות",
+   "keywords": [
+    "פיצה האט"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 165 ₪ ב-135 ₪ לבורגראנץ'",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "בורגראנץ'",
+   "type": "voucher",
+   "discount": "18% (שובר 165 ₪ ב-135 ₪)",
+   "value": 18,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 165 ₪ ב-135 ₪ לבורגראנץ'",
+   "category": "מסעדות",
+   "keywords": [
+    "בורגראנץ'"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 100 ₪ ב-85 ₪ לרשת JAPAN-JAPAN",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "JAPAN-JAPAN",
+   "type": "voucher",
+   "discount": "15% (שובר 100 ₪ ב-85 ₪)",
+   "value": 15,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 100 ₪ ב-85 ₪ לרשת JAPAN-JAPAN",
+   "category": "מסעדות",
+   "keywords": [
+    "JAPAN-JAPAN"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שוברים ב-15% הנחה ברשת \"קפה קפה\"",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "קפה קפה",
+   "type": "voucher",
+   "discount": "15%",
+   "value": 15.0,
+   "details": "שוברים ב-15% הנחה ברשת \"קפה קפה\"",
+   "howToRedeem": "פרטים ומימוש באתר ההטבות של ישראכרט.",
+   "category": "מסעדות",
+   "keywords": [
+    "קפה קפה"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "15% הנחה על שובר לרשת ביסקוטי",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "ביסקוטי",
+   "type": "voucher",
+   "discount": "15%",
+   "value": 15.0,
+   "details": "15% הנחה על שובר לרשת ביסקוטי",
+   "howToRedeem": "פרטים ומימוש באתר ההטבות של ישראכרט.",
+   "category": "מסעדות",
+   "keywords": [
+    "ביסקוטי"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "משלוחה - 2.5% קאשבק דרך אתר TOPCASH",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "משלוחה",
+   "type": "cashback",
+   "discount": "2.5% קאשבק",
+   "value": 2.5,
+   "howToRedeem": "נכנסים לאתר TOPCASH של ישראכרט, עוברים משם לאתר החנות ומשלמים בכרטיס ישראכרט. הקאשבק נצבר בחשבון TOPCASH.",
+   "details": "קאשבק על קנייה באתר החנות דרך TOPCASH",
+   "limits": "רק בקנייה דרך הקישור של TOPCASH. אחוז הקאשבק משתנה לפי קטגוריית מוצר.",
+   "category": "מסעדות",
+   "keywords": [
+    "משלוחה"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "סופר פארם-3% קאשבק דרך אתר TOPCASH",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "סופר פארם",
+   "type": "cashback",
+   "discount": "3% קאשבק",
+   "value": 3.0,
+   "howToRedeem": "נכנסים לאתר TOPCASH של ישראכרט, עוברים משם לאתר החנות ומשלמים בכרטיס ישראכרט. הקאשבק נצבר בחשבון TOPCASH.",
+   "details": "קאשבק על קנייה באתר החנות דרך TOPCASH",
+   "limits": "רק בקנייה דרך הקישור של TOPCASH. אחוז הקאשבק משתנה לפי קטגוריית מוצר.",
+   "category": "בריאות ויופי",
+   "keywords": [
+    "סופר פארם"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שוברים החל מ-88 ₪ לרשת מילגה",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "מילגה",
+   "type": "voucher",
+   "discount": "שוברים בהנחה",
+   "value": 8,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט.",
+   "details": "שוברים החל מ-88 ₪ לרשת מילגה",
+   "category": "מסעדות",
+   "keywords": [
+    "מילגה"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "אייס - 2% קאשבק דרך אתר TOPCASH",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "אייס",
+   "type": "cashback",
+   "discount": "2% קאשבק",
+   "value": 2.0,
+   "howToRedeem": "נכנסים לאתר TOPCASH של ישראכרט, עוברים משם לאתר החנות ומשלמים בכרטיס ישראכרט. הקאשבק נצבר בחשבון TOPCASH.",
+   "details": "קאשבק על קנייה באתר החנות דרך TOPCASH",
+   "limits": "רק בקנייה דרך הקישור של TOPCASH. אחוז הקאשבק משתנה לפי קטגוריית מוצר.",
+   "category": "אלקטרוניקה",
+   "keywords": [
+    "אייס"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "הום סנטר-2% קאשבק דרך אתר TOPCASH",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "הום סנטר",
+   "type": "cashback",
+   "discount": "2% קאשבק",
+   "value": 2.0,
+   "howToRedeem": "נכנסים לאתר TOPCASH של ישראכרט, עוברים משם לאתר החנות ומשלמים בכרטיס ישראכרט. הקאשבק נצבר בחשבון TOPCASH.",
+   "details": "קאשבק על קנייה באתר החנות דרך TOPCASH",
+   "limits": "רק בקנייה דרך הקישור של TOPCASH. אחוז הקאשבק משתנה לפי קטגוריית מוצר.",
+   "category": "בית",
+   "keywords": [
+    "הום סנטר"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "LastPrice - עד 5% קאשבק דרך אתר TOPCASH",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "LastPrice",
+   "type": "cashback",
+   "discount": "עד 5% קאשבק",
+   "value": 5.0,
+   "howToRedeem": "נכנסים לאתר TOPCASH של ישראכרט, עוברים משם לאתר החנות ומשלמים בכרטיס ישראכרט. הקאשבק נצבר בחשבון TOPCASH.",
+   "details": "קאשבק על קנייה באתר החנות דרך TOPCASH",
+   "limits": "רק בקנייה דרך הקישור של TOPCASH. אחוז הקאשבק משתנה לפי קטגוריית מוצר.",
+   "category": "אלקטרוניקה",
+   "keywords": [
+    "LastPrice"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "asos-עד 4% קאשבק דרך אתר TOPCASH",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "asos",
+   "type": "cashback",
+   "discount": "עד 4% קאשבק",
+   "value": 4.0,
+   "howToRedeem": "נכנסים לאתר TOPCASH של ישראכרט, עוברים משם לאתר החנות ומשלמים בכרטיס ישראכרט. הקאשבק נצבר בחשבון TOPCASH.",
+   "details": "קאשבק על קנייה באתר החנות דרך TOPCASH",
+   "limits": "רק בקנייה דרך הקישור של TOPCASH. אחוז הקאשבק משתנה לפי קטגוריית מוצר.",
+   "category": "אופנה",
+   "keywords": [
+    "asos"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "Aliexpress-עד 9% קאשבק דרך אתר TOPCASH",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "Aliexpress",
+   "type": "cashback",
+   "discount": "עד 9% קאשבק",
+   "value": 9.0,
+   "howToRedeem": "נכנסים לאתר TOPCASH של ישראכרט, עוברים משם לאתר החנות ומשלמים בכרטיס ישראכרט. הקאשבק נצבר בחשבון TOPCASH.",
+   "details": "קאשבק על קנייה באתר החנות דרך TOPCASH",
+   "limits": "רק בקנייה דרך הקישור של TOPCASH. אחוז הקאשבק משתנה לפי קטגוריית מוצר.",
+   "category": "אונליין",
+   "keywords": [
+    "Aliexpress"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "אייבורי-1.5% קאשבק דרך אתר TOPCASH",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "אייבורי",
+   "type": "cashback",
+   "discount": "1.5% קאשבק",
+   "value": 1.5,
+   "howToRedeem": "נכנסים לאתר TOPCASH של ישראכרט, עוברים משם לאתר החנות ומשלמים בכרטיס ישראכרט. הקאשבק נצבר בחשבון TOPCASH.",
+   "details": "קאשבק על קנייה באתר החנות דרך TOPCASH",
+   "limits": "רק בקנייה דרך הקישור של TOPCASH. אחוז הקאשבק משתנה לפי קטגוריית מוצר.",
+   "category": "אופנה",
+   "keywords": [
+    "אייבורי"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 100 ₪ ב-85 ₪ לרשת INTIMA",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "INTIMA",
+   "type": "voucher",
+   "discount": "15% (שובר 100 ₪ ב-85 ₪)",
+   "value": 15,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 100 ₪ ב-85 ₪ לרשת INTIMA",
+   "category": "אופנה",
+   "keywords": [
+    "INTIMA"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "פוקס הום-2.5% קאשבק דרך אתר TOPCASH",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "פוקס הום",
+   "type": "cashback",
+   "discount": "2.5% קאשבק",
+   "value": 2.5,
+   "howToRedeem": "נכנסים לאתר TOPCASH של ישראכרט, עוברים משם לאתר החנות ומשלמים בכרטיס ישראכרט. הקאשבק נצבר בחשבון TOPCASH.",
+   "details": "קאשבק על קנייה באתר החנות דרך TOPCASH",
+   "limits": "רק בקנייה דרך הקישור של TOPCASH. אחוז הקאשבק משתנה לפי קטגוריית מוצר.",
+   "category": "בית",
+   "keywords": [
+    "פוקס הום"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "GOLF & CO-קאשבק-3% דרך אתר TOPCASH",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "GOLF & CO",
+   "type": "cashback",
+   "discount": "3% קאשבק",
+   "value": 3.0,
+   "howToRedeem": "נכנסים לאתר TOPCASH של ישראכרט, עוברים משם לאתר החנות ומשלמים בכרטיס ישראכרט. הקאשבק נצבר בחשבון TOPCASH.",
+   "details": "קאשבק על קנייה באתר החנות דרך TOPCASH",
+   "limits": "רק בקנייה דרך הקישור של TOPCASH. אחוז הקאשבק משתנה לפי קטגוריית מוצר.",
+   "category": "אופנה",
+   "keywords": [
+    "GOLF & CO"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "ד\"ר גב - 4% קאשבק דרך אתר TOPCASH",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "ד\"ר גב",
+   "type": "cashback",
+   "discount": "4% קאשבק",
+   "value": 4.0,
+   "howToRedeem": "נכנסים לאתר TOPCASH של ישראכרט, עוברים משם לאתר החנות ומשלמים בכרטיס ישראכרט. הקאשבק נצבר בחשבון TOPCASH.",
+   "details": "קאשבק על קנייה באתר החנות דרך TOPCASH",
+   "limits": "רק בקנייה דרך הקישור של TOPCASH. אחוז הקאשבק משתנה לפי קטגוריית מוצר.",
+   "category": "בית",
+   "keywords": [
+    "ד\"ר גב"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "פולגת-3% קאשבק דרך אתר TOPCASH",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "פולגת",
+   "type": "cashback",
+   "discount": "3% קאשבק",
+   "value": 3.0,
+   "howToRedeem": "נכנסים לאתר TOPCASH של ישראכרט, עוברים משם לאתר החנות ומשלמים בכרטיס ישראכרט. הקאשבק נצבר בחשבון TOPCASH.",
+   "details": "קאשבק על קנייה באתר החנות דרך TOPCASH",
+   "limits": "רק בקנייה דרך הקישור של TOPCASH. אחוז הקאשבק משתנה לפי קטגוריית מוצר.",
+   "category": "אופנה",
+   "keywords": [
+    "פולגת"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "אופטיקנה-3% קאשבק דרך אתר TOPCASH",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "אופטיקנה",
+   "type": "cashback",
+   "discount": "3% קאשבק",
+   "value": 3.0,
+   "howToRedeem": "נכנסים לאתר TOPCASH של ישראכרט, עוברים משם לאתר החנות ומשלמים בכרטיס ישראכרט. הקאשבק נצבר בחשבון TOPCASH.",
+   "details": "קאשבק על קנייה באתר החנות דרך TOPCASH",
+   "limits": "רק בקנייה דרך הקישור של TOPCASH. אחוז הקאשבק משתנה לפי קטגוריית מוצר.",
+   "category": "בריאות ויופי",
+   "keywords": [
+    "אופטיקנה"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר בשווי 100 ₪ ב-85 ₪ לאופטיקה הלפרין",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "אופטיקה הלפרין",
+   "type": "voucher",
+   "discount": "15% (שובר 100 ₪ ב-85 ₪)",
+   "value": 15,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר בשווי 100 ₪ ב-85 ₪ לאופטיקה הלפרין",
+   "category": "בריאות ויופי",
+   "keywords": [
+    "אופטיקה הלפרין"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 200 ₪ ב-170 ₪ לרשת קרולינה למקה",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "קרולינה למקה",
+   "type": "voucher",
+   "discount": "15% (שובר 200 ₪ ב-170 ₪)",
+   "value": 15,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 200 ₪ ב-170 ₪ לרשת קרולינה למקה",
+   "category": "אופנה",
+   "keywords": [
+    "קרולינה למקה"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר בשווי 200 ₪ ב-160 ₪ לרשת מגנוליה",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "מגנוליה",
+   "type": "voucher",
+   "discount": "20% (שובר 200 ₪ ב-160 ₪)",
+   "value": 20,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר בשווי 200 ₪ ב-160 ₪ לרשת מגנוליה",
+   "category": "אופנה",
+   "keywords": [
+    "מגנוליה"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שוברים החל מ-87 ₪ לרשת המשביר לצרכן",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "המשביר לצרכן",
+   "type": "voucher",
+   "discount": "שוברים בהנחה",
+   "value": 8,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט.",
+   "details": "שוברים החל מ-87 ₪ לרשת המשביר לצרכן",
+   "category": "אופנה",
+   "keywords": [
+    "המשביר לצרכן"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 200 ₪ ב-170 ₪ לרשת קסטרו",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "קסטרו",
+   "type": "voucher",
+   "discount": "15% (שובר 200 ₪ ב-170 ₪)",
+   "value": 15,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 200 ₪ ב-170 ₪ לרשת קסטרו",
+   "category": "אופנה",
+   "keywords": [
+    "קסטרו"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר בשווי 200 ₪ ב-170 ₪ ל-Colombia",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "Colombia",
+   "type": "voucher",
+   "discount": "15% (שובר 200 ₪ ב-170 ₪)",
+   "value": 15,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר בשווי 200 ₪ ב-170 ₪ ל-Colombia",
+   "category": "אופנה",
+   "keywords": [
+    "Colombia"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 200 ₪ ב-162 ₪ לרשת הודיס",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "הודיס",
+   "type": "voucher",
+   "discount": "19% (שובר 200 ₪ ב-162 ₪)",
+   "value": 19,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 200 ₪ ב-162 ₪ לרשת הודיס",
+   "category": "אופנה",
+   "keywords": [
+    "הודיס"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 200 ₪ ב-165 ₪ ל-GOLF KIDS",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "GOLF KIDS",
+   "type": "voucher",
+   "discount": "18% (שובר 200 ₪ ב-165 ₪)",
+   "value": 18,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 200 ₪ ב-165 ₪ ל-GOLF KIDS",
+   "category": "אופנה",
+   "keywords": [
+    "GOLF KIDS"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 100 ₪ ב-85 ₪ לרשת גולף",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "גולף",
+   "type": "voucher",
+   "discount": "15% (שובר 100 ₪ ב-85 ₪)",
+   "value": 15,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 100 ₪ ב-85 ₪ לרשת גולף",
+   "category": "אופנה",
+   "keywords": [
+    "גולף"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 100 ₪ ב-85 ₪ לרשת גולברי",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "גולברי",
+   "type": "voucher",
+   "discount": "15% (שובר 100 ₪ ב-85 ₪)",
+   "value": 15,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 100 ₪ ב-85 ₪ לרשת גולברי",
+   "category": "אופנה",
+   "keywords": [
+    "גולברי"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 100 ₪ ב-85 ₪ לרשת POLGAT",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "POLGAT",
+   "type": "voucher",
+   "discount": "15% (שובר 100 ₪ ב-85 ₪)",
+   "value": 15,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 100 ₪ ב-85 ₪ לרשת POLGAT",
+   "category": "אופנה",
+   "keywords": [
+    "POLGAT"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 550 ₪ בעלות של 440 ₪ לשטיחי כרמל",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "שטיחי כרמל",
+   "type": "voucher",
+   "discount": "20% (שובר 550 ₪ ב-440 ₪)",
+   "value": 20,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 550 ₪ בעלות של 440 ₪ לשטיחי כרמל",
+   "category": "בית",
+   "keywords": [
+    "שטיחי כרמל"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 100 ₪ ב-70 ₪ לרשת פוד אפיל",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "פוד אפיל",
+   "type": "voucher",
+   "discount": "30% (שובר 100 ₪ ב-70 ₪)",
+   "value": 30,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 100 ₪ ב-70 ₪ לרשת פוד אפיל",
+   "category": "בית",
+   "keywords": [
+    "פוד אפיל"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 200 ₪ ב-162 ₪ לרשת קסטרו הום",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "קסטרו הום",
+   "type": "voucher",
+   "discount": "19% (שובר 200 ₪ ב-162 ₪)",
+   "value": 19,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 200 ₪ ב-162 ₪ לרשת קסטרו הום",
+   "category": "בית",
+   "keywords": [
+    "קסטרו הום"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 200 ₪ ב-90 ₪ לרשת נעמן",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "נעמן",
+   "type": "voucher",
+   "discount": "55% (שובר 200 ₪ ב-90 ₪)",
+   "value": 55,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 200 ₪ ב-90 ₪ לרשת נעמן",
+   "category": "בית",
+   "keywords": [
+    "נעמן"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "פנדה-4% קאשבק דרך אתר TOPCASH",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "פנדה",
+   "type": "cashback",
+   "discount": "4% קאשבק",
+   "value": 4.0,
+   "howToRedeem": "נכנסים לאתר TOPCASH של ישראכרט, עוברים משם לאתר החנות ומשלמים בכרטיס ישראכרט. הקאשבק נצבר בחשבון TOPCASH.",
+   "details": "קאשבק על קנייה באתר החנות דרך TOPCASH",
+   "limits": "רק בקנייה דרך הקישור של TOPCASH. אחוז הקאשבק משתנה לפי קטגוריית מוצר.",
+   "category": "אונליין",
+   "keywords": [
+    "פנדה"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר בשווי 100 ₪ ב-85 ₪ לרשת ערד טקסטיל",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "ערד טקסטיל",
+   "type": "voucher",
+   "discount": "15% (שובר 100 ₪ ב-85 ₪)",
+   "value": 15,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר בשווי 100 ₪ ב-85 ₪ לרשת ערד טקסטיל",
+   "category": "אופנה",
+   "keywords": [
+    "ערד טקסטיל"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 200 ₪ ב-90 ₪ לרשת ורדינון",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "ורדינון",
+   "type": "voucher",
+   "discount": "55% (שובר 200 ₪ ב-90 ₪)",
+   "value": 55,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 200 ₪ ב-90 ₪ לרשת ורדינון",
+   "category": "בית",
+   "keywords": [
+    "ורדינון"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 100 ₪ ב-85 ₪ לרשת כיתן",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "כיתן",
+   "type": "voucher",
+   "discount": "15% (שובר 100 ₪ ב-85 ₪)",
+   "value": 15,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 100 ₪ ב-85 ₪ לרשת כיתן",
+   "category": "אופנה",
+   "keywords": [
+    "כיתן"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 250 ₪ ב-215 ₪ ל-TAKEANAP",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "TAKEANAP",
+   "type": "voucher",
+   "discount": "14% (שובר 250 ₪ ב-215 ₪)",
+   "value": 14,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 250 ₪ ב-215 ₪ ל-TAKEANAP",
+   "category": "בית",
+   "keywords": [
+    "TAKEANAP"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 100 ₪ ב-85 ₪ לרשת מגה ספורט",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "מגה ספורט",
+   "type": "voucher",
+   "discount": "15% (שובר 100 ₪ ב-85 ₪)",
+   "value": 15,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 100 ₪ ב-85 ₪ לרשת מגה ספורט",
+   "category": "אופנה",
+   "keywords": [
+    "מגה ספורט"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 200 ₪ ב-130 ₪ לרשת נעלי ברוקס",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "נעלי ברוקס",
+   "type": "voucher",
+   "discount": "35% (שובר 200 ₪ ב-130 ₪)",
+   "value": 35,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 200 ₪ ב-130 ₪ לרשת נעלי ברוקס",
+   "category": "אופנה",
+   "keywords": [
+    "נעלי ברוקס"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "שובר של 200 ₪ ב-184 ₪ לרשת אניפט",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "אניפט",
+   "type": "voucher",
+   "discount": "8% (שובר 200 ₪ ב-184 ₪)",
+   "value": 8,
+   "howToRedeem": "רוכשים את השובר באתר ההטבות של ישראכרט ומציגים אותו בקופה או באתר.",
+   "details": "שובר של 200 ₪ ב-184 ₪ לרשת אניפט",
+   "category": "סופר",
+   "keywords": [
+    "אניפט"
+   ]
+  },
+  {
+   "program": "isracard",
+   "title": "10% הנחה באתר Lenovo",
+   "online": true,
+   "source": "ישראכרט - הטבות אונליין",
+   "url": "https://www.isracard.co.il/benefits/online-benefits",
+   "validUntil": "",
+   "merchant": "Lenovo",
+   "type": "credit",
+   "discount": "10%",
+   "value": 10.0,
+   "details": "10% הנחה באתר Lenovo",
+   "howToRedeem": "פרטים ומימוש באתר ההטבות של ישראכרט.",
+   "category": "אלקטרוניקה",
+   "keywords": [
+    "Lenovo"
+   ]
+  }
+ ],
  "cards": {
   "kranot": {
    "cardName": "כרטיס מקס קרנות השוטרים",
