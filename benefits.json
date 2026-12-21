@@ -11881,6 +11881,566 @@
    "online": false,
    "type": "member",
    "source": "חוזר שב\"ס \"הקצאת נקודות אישיות ווירטואליות לסגל שב\"ס לשנת 2027\", נספח א'"
+  },
+  {
+   "program": "max",
+   "merchant": "ASOS",
+   "title": "עד 3% החזר כספי לכרטיס האשראי",
+   "discount": "3%",
+   "value": 3,
+   "type": "cashback",
+   "category": "קניות אונליין",
+   "details": "עד 3% החזר כספי לכרטיס האשראי",
+   "howToRedeem": "נכנסים לאתר דרך הקישור בעמוד \"כסף בחזרה\" של MAX ומשלמים בכרטיס MAX. ההחזר מגיע לכרטיס האשראי.",
+   "limits": "למחזיקי כרטיסי MAX. בכפוף לתקנון באתר MAX.",
+   "stacking": "",
+   "online": true,
+   "url": "https://www.max.co.il/benefits/paybacksites",
+   "source": "MAX הטבות",
+   "keywords": [
+    "ASOS"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "Hoodies הודיס",
+   "title": "4% החזר כספי לכרטיס האשראי",
+   "discount": "4%",
+   "value": 4,
+   "type": "cashback",
+   "category": "קניות אונליין",
+   "details": "4% החזר כספי לכרטיס האשראי",
+   "howToRedeem": "נכנסים לאתר דרך הקישור בעמוד \"כסף בחזרה\" של MAX ומשלמים בכרטיס MAX. ההחזר מגיע לכרטיס האשראי.",
+   "limits": "למחזיקי כרטיסי MAX. בכפוף לתקנון באתר MAX.",
+   "stacking": "",
+   "online": true,
+   "url": "https://www.max.co.il/benefits/paybacksites",
+   "source": "MAX הטבות",
+   "keywords": [
+    "Hoodies הודיס"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "Agoda אגודה",
+   "title": "4% החזר כספי לכרטיס האשראי",
+   "discount": "4%",
+   "value": 4,
+   "type": "cashback",
+   "category": "קניות אונליין",
+   "details": "4% החזר כספי לכרטיס האשראי",
+   "howToRedeem": "נכנסים לאתר דרך הקישור בעמוד \"כסף בחזרה\" של MAX ומשלמים בכרטיס MAX. ההחזר מגיע לכרטיס האשראי.",
+   "limits": "למחזיקי כרטיסי MAX. בכפוף לתקנון באתר MAX.",
+   "stacking": "",
+   "online": true,
+   "url": "https://www.max.co.il/benefits/paybacksites",
+   "source": "MAX הטבות",
+   "keywords": [
+    "Agoda אגודה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "AliExpress",
+   "title": "עד 9% החזר כספי לכרטיס האשראי",
+   "discount": "9%",
+   "value": 9,
+   "type": "cashback",
+   "category": "קניות אונליין",
+   "details": "עד 9% החזר כספי לכרטיס האשראי",
+   "howToRedeem": "נכנסים לאתר דרך הקישור בעמוד \"כסף בחזרה\" של MAX ומשלמים בכרטיס MAX. ההחזר מגיע לכרטיס האשראי.",
+   "limits": "למחזיקי כרטיסי MAX. בכפוף לתקנון באתר MAX.",
+   "stacking": "",
+   "online": true,
+   "url": "https://www.max.co.il/benefits/paybacksites",
+   "source": "MAX הטבות",
+   "keywords": [
+    "AliExpress"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "LastPrice לאסטפרייס",
+   "title": "עד 5% החזר כספי לכרטיס האשראי",
+   "discount": "5%",
+   "value": 5,
+   "type": "cashback",
+   "category": "קניות אונליין",
+   "details": "עד 5% החזר כספי לכרטיס האשראי",
+   "howToRedeem": "נכנסים לאתר דרך הקישור בעמוד \"כסף בחזרה\" של MAX ומשלמים בכרטיס MAX. ההחזר מגיע לכרטיס האשראי.",
+   "limits": "למחזיקי כרטיסי MAX. בכפוף לתקנון באתר MAX.",
+   "stacking": "",
+   "online": true,
+   "url": "https://www.max.co.il/benefits/paybacksites",
+   "source": "MAX הטבות",
+   "keywords": [
+    "LastPrice לאסטפרייס"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "סופר-פארם אונליין",
+   "title": "3% החזר כספי לכרטיס האשראי",
+   "discount": "3%",
+   "value": 3,
+   "type": "cashback",
+   "category": "קניות אונליין",
+   "details": "3% החזר כספי לכרטיס האשראי",
+   "howToRedeem": "נכנסים לאתר דרך הקישור בעמוד \"כסף בחזרה\" של MAX ומשלמים בכרטיס MAX. ההחזר מגיע לכרטיס האשראי.",
+   "limits": "למחזיקי כרטיסי MAX. בכפוף לתקנון באתר MAX.",
+   "stacking": "",
+   "online": true,
+   "url": "https://www.max.co.il/benefits/paybacksites",
+   "source": "MAX הטבות",
+   "keywords": [
+    "סופר-פארם אונליין"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "Urbanica אורבניקה",
+   "title": "4% החזר כספי לכרטיס האשראי",
+   "discount": "4%",
+   "value": 4,
+   "type": "cashback",
+   "category": "קניות אונליין",
+   "details": "4% החזר כספי לכרטיס האשראי",
+   "howToRedeem": "נכנסים לאתר דרך הקישור בעמוד \"כסף בחזרה\" של MAX ומשלמים בכרטיס MAX. ההחזר מגיע לכרטיס האשראי.",
+   "limits": "למחזיקי כרטיסי MAX. בכפוף לתקנון באתר MAX.",
+   "stacking": "",
+   "online": true,
+   "url": "https://www.max.co.il/benefits/paybacksites",
+   "source": "MAX הטבות",
+   "keywords": [
+    "Urbanica אורבניקה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "Terminal X טרמינל איקס",
+   "title": "2% החזר כספי לכרטיס האשראי",
+   "discount": "2%",
+   "value": 2,
+   "type": "cashback",
+   "category": "קניות אונליין",
+   "details": "2% החזר כספי לכרטיס האשראי",
+   "howToRedeem": "נכנסים לאתר דרך הקישור בעמוד \"כסף בחזרה\" של MAX ומשלמים בכרטיס MAX. ההחזר מגיע לכרטיס האשראי.",
+   "limits": "למחזיקי כרטיסי MAX. בכפוף לתקנון באתר MAX.",
+   "stacking": "",
+   "online": true,
+   "url": "https://www.max.co.il/benefits/paybacksites",
+   "source": "MAX הטבות",
+   "keywords": [
+    "Terminal X טרמינל איקס"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "Hotels.com",
+   "title": "עד 3% החזר כספי לכרטיס האשראי",
+   "discount": "3%",
+   "value": 3,
+   "type": "cashback",
+   "category": "קניות אונליין",
+   "details": "עד 3% החזר כספי לכרטיס האשראי",
+   "howToRedeem": "נכנסים לאתר דרך הקישור בעמוד \"כסף בחזרה\" של MAX ומשלמים בכרטיס MAX. ההחזר מגיע לכרטיס האשראי.",
+   "limits": "למחזיקי כרטיסי MAX. בכפוף לתקנון באתר MAX.",
+   "stacking": "",
+   "online": true,
+   "url": "https://www.max.co.il/benefits/paybacksites",
+   "source": "MAX הטבות",
+   "keywords": [
+    "Hotels.com"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "iHerb",
+   "title": "עד 5% החזר כספי לכרטיס האשראי",
+   "discount": "5%",
+   "value": 5,
+   "type": "cashback",
+   "category": "קניות אונליין",
+   "details": "עד 5% החזר כספי לכרטיס האשראי",
+   "howToRedeem": "נכנסים לאתר דרך הקישור בעמוד \"כסף בחזרה\" של MAX ומשלמים בכרטיס MAX. ההחזר מגיע לכרטיס האשראי.",
+   "limits": "למחזיקי כרטיסי MAX. בכפוף לתקנון באתר MAX.",
+   "stacking": "",
+   "online": true,
+   "url": "https://www.max.co.il/benefits/paybacksites",
+   "source": "MAX הטבות",
+   "keywords": [
+    "iHerb"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "eBay",
+   "title": "עד 5% החזר כספי לכרטיס האשראי",
+   "discount": "5%",
+   "value": 5,
+   "type": "cashback",
+   "category": "קניות אונליין",
+   "details": "עד 5% החזר כספי לכרטיס האשראי",
+   "howToRedeem": "נכנסים לאתר דרך הקישור בעמוד \"כסף בחזרה\" של MAX ומשלמים בכרטיס MAX. ההחזר מגיע לכרטיס האשראי.",
+   "limits": "למחזיקי כרטיסי MAX. בכפוף לתקנון באתר MAX.",
+   "stacking": "",
+   "online": true,
+   "url": "https://www.max.co.il/benefits/paybacksites",
+   "source": "MAX הטבות",
+   "keywords": [
+    "eBay"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "Banggood",
+   "title": "עד 10% החזר כספי לכרטיס האשראי",
+   "discount": "10%",
+   "value": 10,
+   "type": "cashback",
+   "category": "קניות אונליין",
+   "details": "עד 10% החזר כספי לכרטיס האשראי",
+   "howToRedeem": "נכנסים לאתר דרך הקישור בעמוד \"כסף בחזרה\" של MAX ומשלמים בכרטיס MAX. ההחזר מגיע לכרטיס האשראי.",
+   "limits": "למחזיקי כרטיסי MAX. בכפוף לתקנון באתר MAX.",
+   "stacking": "",
+   "online": true,
+   "url": "https://www.max.co.il/benefits/paybacksites",
+   "source": "MAX הטבות",
+   "keywords": [
+    "Banggood"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "לצלם עם יאיר פוטולסקי",
+   "title": "28.5% הנחה במעמד החיוב",
+   "discount": "28.5%",
+   "value": 28.5,
+   "type": "credit",
+   "category": "צילום",
+   "details": "28.5% הנחה במעמד החיוב",
+   "howToRedeem": "משלמים עם הנייד (ארנק דיגיטלי) בכרטיס MAX, וההנחה ניתנת מיד בחיוב.",
+   "limits": "חלק מ\"הטבות פלוס\": עד 20% באלפי בתי עסק. הרשימה המלאה באפליקציית MAX.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.max.co.il/benefits/bizplus",
+   "source": "MAX הטבות",
+   "keywords": [
+    "לצלם עם יאיר פוטולסקי"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "zip top אבן יהודה",
+   "title": "25% הנחה במעמד החיוב",
+   "discount": "25%",
+   "value": 25,
+   "type": "credit",
+   "category": "פנאי",
+   "details": "25% הנחה במעמד החיוב",
+   "howToRedeem": "משלמים עם הנייד (ארנק דיגיטלי) בכרטיס MAX, וההנחה ניתנת מיד בחיוב.",
+   "limits": "חלק מ\"הטבות פלוס\": עד 20% באלפי בתי עסק. הרשימה המלאה באפליקציית MAX.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.max.co.il/benefits/bizplus",
+   "source": "MAX הטבות",
+   "keywords": [
+    "zip top אבן יהודה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "VOAR קפוארה חריש",
+   "title": "21% הנחה במעמד החיוב",
+   "discount": "21%",
+   "value": 21,
+   "type": "credit",
+   "category": "ספורט",
+   "details": "21% הנחה במעמד החיוב",
+   "howToRedeem": "משלמים עם הנייד (ארנק דיגיטלי) בכרטיס MAX, וההנחה ניתנת מיד בחיוב.",
+   "limits": "חלק מ\"הטבות פלוס\": עד 20% באלפי בתי עסק. הרשימה המלאה באפליקציית MAX.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.max.co.il/benefits/bizplus",
+   "source": "MAX הטבות",
+   "keywords": [
+    "VOAR קפוארה חריש"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "YARDIS jewelry",
+   "title": "20% הנחה במעמד החיוב",
+   "discount": "20%",
+   "value": 20,
+   "type": "credit",
+   "category": "אופנה וקניות",
+   "details": "20% הנחה במעמד החיוב",
+   "howToRedeem": "משלמים עם הנייד (ארנק דיגיטלי) בכרטיס MAX, וההנחה ניתנת מיד בחיוב.",
+   "limits": "חלק מ\"הטבות פלוס\": עד 20% באלפי בתי עסק. הרשימה המלאה באפליקציית MAX.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.max.co.il/benefits/bizplus",
+   "source": "MAX הטבות",
+   "keywords": [
+    "YARDIS jewelry"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "English AI",
+   "title": "10% הנחה במעמד החיוב",
+   "discount": "10%",
+   "value": 10,
+   "type": "credit",
+   "category": "לימודים",
+   "details": "10% הנחה במעמד החיוב",
+   "howToRedeem": "משלמים עם הנייד (ארנק דיגיטלי) בכרטיס MAX, וההנחה ניתנת מיד בחיוב.",
+   "limits": "חלק מ\"הטבות פלוס\": עד 20% באלפי בתי עסק. הרשימה המלאה באפליקציית MAX.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.max.co.il/benefits/bizplus",
+   "source": "MAX הטבות",
+   "keywords": [
+    "English AI"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "מרכז החימום והמיזוג",
+   "title": "3% הנחה במעמד החיוב",
+   "discount": "3%",
+   "value": 3,
+   "type": "credit",
+   "category": "בית",
+   "details": "3% הנחה במעמד החיוב",
+   "howToRedeem": "משלמים עם הנייד (ארנק דיגיטלי) בכרטיס MAX, וההנחה ניתנת מיד בחיוב.",
+   "limits": "חלק מ\"הטבות פלוס\": עד 20% באלפי בתי עסק. הרשימה המלאה באפליקציית MAX.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.max.co.il/benefits/bizplus",
+   "source": "MAX הטבות",
+   "keywords": [
+    "מרכז החימום והמיזוג"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "הנסיך הקטן יבנה",
+   "title": "5% הנחה במעמד החיוב",
+   "discount": "5%",
+   "value": 5,
+   "type": "credit",
+   "category": "אופנה וקניות",
+   "details": "5% הנחה במעמד החיוב",
+   "howToRedeem": "משלמים עם הנייד (ארנק דיגיטלי) בכרטיס MAX, וההנחה ניתנת מיד בחיוב.",
+   "limits": "חלק מ\"הטבות פלוס\": עד 20% באלפי בתי עסק. הרשימה המלאה באפליקציית MAX.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.max.co.il/benefits/bizplus",
+   "source": "MAX הטבות",
+   "keywords": [
+    "הנסיך הקטן יבנה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "טי אס אלקטריק חדרה",
+   "title": "5% הנחה במעמד החיוב",
+   "discount": "5%",
+   "value": 5,
+   "type": "credit",
+   "category": "בית",
+   "details": "5% הנחה במעמד החיוב",
+   "howToRedeem": "משלמים עם הנייד (ארנק דיגיטלי) בכרטיס MAX, וההנחה ניתנת מיד בחיוב.",
+   "limits": "חלק מ\"הטבות פלוס\": עד 20% באלפי בתי עסק. הרשימה המלאה באפליקציית MAX.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.max.co.il/benefits/bizplus",
+   "source": "MAX הטבות",
+   "keywords": [
+    "טי אס אלקטריק חדרה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "SKY COM אירפורט סיטי",
+   "title": "3.5% הנחה במעמד החיוב",
+   "discount": "3.5%",
+   "value": 3.5,
+   "type": "credit",
+   "category": "אלקטרוניקה",
+   "details": "3.5% הנחה במעמד החיוב",
+   "howToRedeem": "משלמים עם הנייד (ארנק דיגיטלי) בכרטיס MAX, וההנחה ניתנת מיד בחיוב.",
+   "limits": "חלק מ\"הטבות פלוס\": עד 20% באלפי בתי עסק. הרשימה המלאה באפליקציית MAX.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.max.co.il/benefits/bizplus",
+   "source": "MAX הטבות",
+   "keywords": [
+    "SKY COM אירפורט סיטי"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "הבוצ'ריה מחניים",
+   "title": "3% הנחה במעמד החיוב",
+   "discount": "3%",
+   "value": 3,
+   "type": "credit",
+   "category": "סופר",
+   "details": "3% הנחה במעמד החיוב",
+   "howToRedeem": "משלמים עם הנייד (ארנק דיגיטלי) בכרטיס MAX, וההנחה ניתנת מיד בחיוב.",
+   "limits": "חלק מ\"הטבות פלוס\": עד 20% באלפי בתי עסק. הרשימה המלאה באפליקציית MAX.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.max.co.il/benefits/bizplus",
+   "source": "MAX הטבות",
+   "keywords": [
+    "הבוצ'ריה מחניים"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "המרכז לנוחות ואורטופדיה תל אביב",
+   "title": "5% הנחה במעמד החיוב",
+   "discount": "5%",
+   "value": 5,
+   "type": "credit",
+   "category": "בריאות",
+   "details": "5% הנחה במעמד החיוב",
+   "howToRedeem": "משלמים עם הנייד (ארנק דיגיטלי) בכרטיס MAX, וההנחה ניתנת מיד בחיוב.",
+   "limits": "חלק מ\"הטבות פלוס\": עד 20% באלפי בתי עסק. הרשימה המלאה באפליקציית MAX.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.max.co.il/benefits/bizplus",
+   "source": "MAX הטבות",
+   "keywords": [
+    "המרכז לנוחות ואורטופדיה תל אביב"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "בית הפלפל",
+   "title": "15% הנחה במעמד החיוב",
+   "discount": "15%",
+   "value": 15,
+   "type": "credit",
+   "category": "מסעדות ואוכל",
+   "details": "15% הנחה במעמד החיוב",
+   "howToRedeem": "משלמים עם הנייד (ארנק דיגיטלי) בכרטיס MAX, וההנחה ניתנת מיד בחיוב.",
+   "limits": "חלק מ\"הטבות פלוס\": עד 20% באלפי בתי עסק. הרשימה המלאה באפליקציית MAX.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.max.co.il/benefits/bizplus",
+   "source": "MAX הטבות",
+   "keywords": [
+    "בית הפלפל"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "Brilli רמת גן",
+   "title": "3.5% הנחה במעמד החיוב",
+   "discount": "3.5%",
+   "value": 3.5,
+   "type": "credit",
+   "category": "אופנה וקניות",
+   "details": "3.5% הנחה במעמד החיוב",
+   "howToRedeem": "משלמים עם הנייד (ארנק דיגיטלי) בכרטיס MAX, וההנחה ניתנת מיד בחיוב.",
+   "limits": "חלק מ\"הטבות פלוס\": עד 20% באלפי בתי עסק. הרשימה המלאה באפליקציית MAX.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.max.co.il/benefits/bizplus",
+   "source": "MAX הטבות",
+   "keywords": [
+    "Brilli רמת גן"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "נירה ליאור סטודיו לפילאטיס גדרה",
+   "title": "6.5% הנחה במעמד החיוב",
+   "discount": "6.5%",
+   "value": 6.5,
+   "type": "credit",
+   "category": "ספורט",
+   "details": "6.5% הנחה במעמד החיוב",
+   "howToRedeem": "משלמים עם הנייד (ארנק דיגיטלי) בכרטיס MAX, וההנחה ניתנת מיד בחיוב.",
+   "limits": "חלק מ\"הטבות פלוס\": עד 20% באלפי בתי עסק. הרשימה המלאה באפליקציית MAX.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.max.co.il/benefits/bizplus",
+   "source": "MAX הטבות",
+   "keywords": [
+    "נירה ליאור סטודיו לפילאטיס גדרה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "פאפא ג'ונס",
+   "title": "2 פיצות משפחתיות קלאסיות ב-110 ₪",
+   "discount": "",
+   "value": 0,
+   "type": "coupon",
+   "category": "מסעדות ואוכל",
+   "details": "2 פיצות משפחתיות קלאסיות ב-110 ₪",
+   "howToRedeem": "רוכשים את ההטבה באתר MAX ומממשים בסניף",
+   "limits": "למחזיקי כרטיסי MAX. בכפוף לתקנון באתר MAX.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.max.co.il/benefits/tastytreat",
+   "source": "MAX הטבות",
+   "keywords": [
+    "פאפא ג'ונס"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "max",
+   "merchant": "מקדונלד'ס נתב\"ג",
+   "title": "שובר 100 ₪ ב-80 ₪ (סניף נתב\"ג בלבד)",
+   "discount": "20%",
+   "value": 20,
+   "type": "voucher",
+   "category": "מסעדות ואוכל",
+   "details": "שובר 100 ₪ ב-80 ₪ (סניף נתב\"ג בלבד)",
+   "howToRedeem": "רוכשים באתר MAX (תמורת פינוק) ומממשים בסניף נתב\"ג",
+   "limits": "למימוש חד פעמי, בסניף נתב\"ג בלבד.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.max.co.il/benefits/tastytreat",
+   "source": "MAX הטבות",
+   "keywords": [
+    "מקדונלד'ס נתב\"ג"
+   ],
+   "validUntil": ""
   }
  ],
  "cards": {
