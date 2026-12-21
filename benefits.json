@@ -1,5 +1,5 @@
 {
- "lastSync": "2026-12-21T19:03:08+00:00",
+ "lastSync": "2026-12-21T19:04:07+00:00",
  "benefits": [
   {
    "program": "isracard",
@@ -2073,6 +2073,546 @@
    "source": "פיס פלוס",
    "keywords": [
     "BBB"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "גולף",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-159 ₪",
+   "discount": "20% (שובר 200 ₪ ב-159 ₪)",
+   "value": 20,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 159 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "גולף"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "טרמינל X",
+   "title": "שובר דיגיטלי בשווי 300 ₪ ב-265 ₪",
+   "discount": "12% (שובר 300 ₪ ב-265 ₪)",
+   "value": 12,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 300 ₪ במחיר 265 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "טרמינל X"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "IL MAKIAGE",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-159 ₪",
+   "discount": "20% (שובר 200 ₪ ב-159 ₪)",
+   "value": 20,
+   "type": "voucher",
+   "category": "בריאות ויופי",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 159 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "IL MAKIAGE"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "פוד אפיל",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-139 ₪",
+   "discount": "30% (שובר 200 ₪ ב-139 ₪)",
+   "value": 30,
+   "type": "voucher",
+   "category": "בית",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 139 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "פוד אפיל"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "סולוג",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-165 ₪",
+   "discount": "18% (שובר 200 ₪ ב-165 ₪)",
+   "value": 18,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 165 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "סולוג"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "Papaya",
+   "title": "שובר דיגיטלי בשווי 150 ₪ ב-125 ₪",
+   "discount": "17% (שובר 150 ₪ ב-125 ₪)",
+   "value": 17,
+   "type": "voucher",
+   "category": "בית",
+   "details": "שובר דיגיטלי בשווי 150 ₪ במחיר 125 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "Papaya"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "DREAM CARD",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-159 ₪",
+   "discount": "20% (שובר 200 ₪ ב-159 ₪)",
+   "value": 20,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 159 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "DREAM CARD"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "המשביר לצרכן",
+   "title": "שובר דיגיטלי בשווי 180 ₪ ב-139 ₪",
+   "discount": "23% (שובר 180 ₪ ב-139 ₪)",
+   "value": 23,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 180 ₪ במחיר 139 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "המשביר לצרכן"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "YOLO",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-165 ₪",
+   "discount": "18% (שובר 200 ₪ ב-165 ₪)",
+   "value": 18,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 165 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "YOLO"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "סינמה סיטי",
+   "title": "שובר דיגיטלי בשווי 149.8 ₪ ב-109 ₪",
+   "discount": "27% (שובר 149.8 ₪ ב-109 ₪)",
+   "value": 27,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "details": "שובר דיגיטלי בשווי 149.8 ₪ במחיר 109 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "סינמה סיטי"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "הולמס פלייס",
+   "title": "שובר דיגיטלי בשווי 290 ₪ ב-195 ₪",
+   "discount": "33% (שובר 290 ₪ ב-195 ₪)",
+   "value": 33,
+   "type": "voucher",
+   "category": "בריאות ויופי",
+   "details": "שובר דיגיטלי בשווי 290 ₪ במחיר 195 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "הולמס פלייס"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "אדידס",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-175 ₪",
+   "discount": "12% (שובר 200 ₪ ב-175 ₪)",
+   "value": 12,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 175 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "אדידס"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "Nine West",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-165 ₪",
+   "discount": "18% (שובר 200 ₪ ב-165 ₪)",
+   "value": 18,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 165 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "Nine West"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "מגה ספורט",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-165 ₪",
+   "discount": "18% (שובר 200 ₪ ב-165 ₪)",
+   "value": 18,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 165 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "מגה ספורט"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "ריקושט",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-165 ₪",
+   "discount": "18% (שובר 200 ₪ ב-165 ₪)",
+   "value": 18,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 165 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "ריקושט"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "טבע נאות",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-160 ₪",
+   "discount": "20% (שובר 200 ₪ ב-160 ₪)",
+   "value": 20,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 160 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "טבע נאות"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "גלי",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-169 ₪",
+   "discount": "16% (שובר 200 ₪ ב-169 ₪)",
+   "value": 16,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 169 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "גלי"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "בייבי סטאר",
+   "title": "שובר דיגיטלי בשווי 400 ₪ ב-325 ₪",
+   "discount": "19% (שובר 400 ₪ ב-325 ₪)",
+   "value": 19,
+   "type": "voucher",
+   "category": "בית",
+   "details": "שובר דיגיטלי בשווי 400 ₪ במחיר 325 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "בייבי סטאר"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "אושי אושי",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-174 ₪",
+   "discount": "13% (שובר 200 ₪ ב-174 ₪)",
+   "value": 13,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 174 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "אושי אושי"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "פמינה",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-155 ₪",
+   "discount": "22% (שובר 200 ₪ ב-155 ₪)",
+   "value": 22,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 155 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "פמינה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "תו פלוס",
+   "title": "שובר דיגיטלי בשווי 500 ₪ ב-475 ₪",
+   "discount": "5% (שובר 500 ₪ ב-475 ₪)",
+   "value": 5,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 500 ₪ במחיר 475 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "תו פלוס"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "INFINITY",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-159 ₪",
+   "discount": "20% (שובר 200 ₪ ב-159 ₪)",
+   "value": 20,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 159 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "INFINITY"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "H&O",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-165 ₪",
+   "discount": "18% (שובר 200 ₪ ב-165 ₪)",
+   "value": 18,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 165 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "H&O"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "VANS",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-169 ₪",
+   "discount": "16% (שובר 200 ₪ ב-169 ₪)",
+   "value": 16,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 169 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "VANS"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "The North Face",
+   "title": "שובר דיגיטלי בשווי 200 ₪ ב-169 ₪",
+   "discount": "16% (שובר 200 ₪ ב-169 ₪)",
+   "value": 16,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר דיגיטלי בשווי 200 ₪ במחיר 169 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "The North Face"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "אפרודיטה",
+   "title": "שובר דיגיטלי בשווי 150 ₪ ב-110 ₪",
+   "discount": "27% (שובר 150 ₪ ב-110 ₪)",
+   "value": 27,
+   "type": "voucher",
+   "category": "בית",
+   "details": "שובר דיגיטלי בשווי 150 ₪ במחיר 110 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "אפרודיטה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "cal",
+   "merchant": "ספא פלוס",
+   "title": "שובר דיגיטלי בשווי 250 ₪ ב-209 ₪",
+   "discount": "16% (שובר 250 ₪ ב-209 ₪)",
+   "value": 16,
+   "type": "voucher",
+   "category": "בריאות ויופי",
+   "details": "שובר דיגיטלי בשווי 250 ₪ במחיר 209 ₪, באפליקציית כאל",
+   "howToRedeem": "רוכשים את השובר באפליקציית כאל ומציגים אותו בקופה.",
+   "stacking": "כולל כפל מבצעים",
+   "limits": "מלאי מוגבל ומתחדש מעת לעת. ייתכנו שינויים מול האפליקציה.",
+   "online": false,
+   "url": "https://www.cal-online.co.il/service-and-support/cal4u/digital-vouchers/",
+   "source": "כאל - שוברים דיגיטליים",
+   "keywords": [
+    "ספא פלוס"
    ],
    "validUntil": ""
   }
