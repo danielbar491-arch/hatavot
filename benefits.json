@@ -1,1 +1,24 @@
-{"lastSync":null,"benefits":[]}
+{
+ "lastSync": null,
+ "benefits": [],
+ "cards": {
+  "kranot": {
+   "cardName": "כרטיס מקס קרנות השוטרים",
+   "fxFee": 2.25,
+   "monthlyFee": "0 ₪ (פטור עד הודעה חדשה)",
+   "otherFees": "",
+   "abroad": [],
+   "source": "financa.co.il",
+   "checked": "2026-11-29"
+  },
+  "hot": {
+   "cardName": "כרטיס ישראכרט HOT",
+   "fxFee": 1,
+   "monthlyFee": "0 ₪",
+   "otherFees": "",
+   "abroad": [],
+   "source": "financa.co.il",
+   "checked": "2026-11-29"
+  }
+ }
+}

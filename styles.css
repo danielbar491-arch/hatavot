@@ -295,3 +295,24 @@ h1{background:linear-gradient(90deg,#fff,#c9c2ff 60%,#8ff0ff);-webkit-background
 .leaflet-tooltip.mtip{background:rgba(14,15,42,.92);color:#fff;border:1px solid rgba(34,211,238,.6);border-radius:10px;font:700 12px Heebo;padding:3px 8px;box-shadow:0 0 12px rgba(34,211,238,.4)}
 .leaflet-tooltip.mtip::before{border-top-color:rgba(34,211,238,.6)}
 .leaflet-tooltip.mtip.dim{border-color:var(--line);font-weight:500;box-shadow:none}
+/* FX + fees */
+.fx{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin:12px 0 18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.fxr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fxr div{background:rgba(255,255,255,.04);border-radius:14px;padding:10px 12px}
+.fxr span{display:block;font-size:12px;color:var(--mute)}
+.fxr b{font-size:26px;font-weight:800;background:var(--acc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fxs{margin:8px 0 0;font-size:12px;color:var(--mute)}
+.fx h3{font-size:16px;margin:14px 0 8px}
+.fxlist{display:grid;gap:6px}
+.fxrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.fxrow i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c);grid-row:span 2}
+.fxrow span{font-size:12px;color:var(--mute);grid-column:2}
+.fxrow em{font-style:normal;font-weight:800;grid-row:1/3;grid-column:3}
+.fxrow.win{box-shadow:0 0 14px color-mix(in srgb,var(--c) 50%,transparent)}
+.feebox{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px}
+.feebox dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0;font-size:15px}
+.feebox dt{color:var(--mute)}.feebox dd{margin:0}
+.feebox b{color:#a5f3fc}
+.feebox ul{margin:0;padding-inline-start:18px}
+.feebox .m,.feebox p.m{font-size:12px;color:var(--mute);margin:10px 0 0}
+.vsub{font-size:22px;margin-top:22px}

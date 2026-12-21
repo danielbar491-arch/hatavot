@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://overpass-api.de; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://overpass-api.de https://api.frankfurter.dev; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07090c">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
-<link rel="stylesheet" href="styles.css?v=dacf69573f">
+<link rel="stylesheet" href="styles.css?v=f2cbcc919b">
 </head>
 <body>
 <header class="top">
@@ -71,6 +71,7 @@
 
   <section id="v-wallet" class="view" aria-label="הארנק">
     <h2>הארנק שלי</h2>
+    <div id="fx" class="fx"></div>
     <p class="hint">כבה כרטיס או מועדון כדי להסתיר את ההטבות שלו.</p>
     <div id="wallet" class="wallet"></div>
   </section>
@@ -102,6 +103,6 @@
 <dialog id="sheet" class="sheet"><div id="sheetBody"></div><button id="close" class="close" type="button">סגור</button></dialog>
 
 <script src="vendor/leaflet/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
-<script src="app.js?v=f08eb126aa"></script>
+<script src="app.js?v=ea362af822"></script>
 </body>
 </html>

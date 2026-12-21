@@ -19,7 +19,7 @@ const norm=s=>String(s||"").toLowerCase().replace(/[\u0591-\u05C7'"׳״\-\s.()]/
 const prog=id=>PROGRAMS.find(p=>p.id===id)||{id,name:id,c:"#888"};
 const pill=id=>{const p=prog(id);return `<span class="pill pc-${esc(p.id)}"><i></i>${esc(p.name)}</span>`};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let B=[],cat="הכל",off=new Set(store.get("off",[])),map,layer,me,stores=[];
+let CARDS={},B=[],cat="הכל",off=new Set(store.get("off",[])),map,layer,me,stores=[];
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const fmtDate=s=>s?s.split("-").reverse().join("/"):"";
 const active=()=>B.filter(b=>!off.has(b.program)&&(!b.validUntil||b.validUntil>=today()));
@@ -166,7 +166,7 @@ function openViewer(id){const p=prog(id),mine=B.filter(b=>b.program===id&&(!b.va
  $("f-back").innerHTML=`<div class="stripe" aria-hidden="true"></div><h3>${esc(p.name)}</h3>${mine.length?`<ol>${mine.slice(0,4).map(b=>`<li><b>${esc(b.discount)}</b> ${esc(b.merchant)}</li>`).join("")}</ol><p>${esc(types.join(" · "))}</p>`:`<p>ההטבות יופיעו אחרי הסנכרון.</p>`}`;
  const cats={};mine.forEach(b=>(cats[b.category||"כללי"]=cats[b.category||"כללי"]||[]).push(b));
  vList=mine;
- $("vbody").innerHTML=`<div class="vhead"><h2>${esc(p.name)}</h2><p class="hint">${mine.length?`${mine.length} הטבות פעילות · ${esc(types.join(" · "))}`:"עוד אין הטבות. הן יופיעו כאן אחרי הסנכרון."}</p></div>`+Object.keys(cats).map(c=>`<h3 class="vcat">${esc(c)} <span>${cats[c].length}</span></h3><div class="list flush">${cats[c].map(b=>`<button type="button" class="it pc-${esc(b.program)}" data-v3="${mine.indexOf(b)}"><div><h3>${esc(b.merchant)}</h3><div class="m">${esc(b.title||b.details||"")}</div><div class="tps">${tpill(b.type)}${b.validUntil?`<span class="more">עד ${esc(fmtDate(b.validUntil))}</span>`:""}</div></div><div class="best"><b>${esc(b.discount)}</b></div></button>`).join("")}</div>`).join("");
+ $("vbody").innerHTML=`<div class="vhead"><h2>${esc(p.name)}</h2><p class="hint">${mine.length?`${mine.length} הטבות פעילות · ${esc(types.join(" · "))}`:"עוד אין הטבות. הן יופיעו כאן אחרי הסנכרון."}</p></div>`+feeHtml(id)+(mine.length?`<h2 class="vsub">ההטבות של הכרטיס</h2>`:"")+Object.keys(cats).map(c=>`<h3 class="vcat">${esc(c)} <span>${cats[c].length}</span></h3><div class="list flush">${cats[c].map(b=>`<button type="button" class="it pc-${esc(b.program)}" data-v3="${mine.indexOf(b)}"><div><h3>${esc(b.merchant)}</h3><div class="m">${esc(b.title||b.details||"")}</div><div class="tps">${tpill(b.type)}${b.validUntil?`<span class="more">עד ${esc(fmtDate(b.validUntil))}</span>`:""}</div></div><div class="best"><b>${esc(b.discount)}</b></div></button>`).join("")}</div>`).join("");
  v3.rx=-8;v3.ry=-18;v3.flip=0;apply3d();$("viewer").showModal();$("viewer").scrollTop=0}
 let vList=[];
 $("wallet").addEventListener("click",e=>{if(e.target.closest(".tog"))return;const c=e.target.closest("[data-open]");if(c)openViewer(c.dataset.open)});
@@ -182,12 +182,40 @@ $("vbody").addEventListener("click",e=>{const b=e.target.closest("[data-v3]");if
 // hero card tilt
 {const st=$("stack");st.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||e.buttons){const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$("hero").style.transform=`rotateY(${x*18}deg) rotateX(${-y*14}deg)`}});
  st.addEventListener("pointerleave",()=>{$("hero").style.transform=""})}
+
+// ---- FX rates + card fees ----
+let FX=store.get("fx",null);
+async function getRate(base){const tries=[`https://api.frankfurter.dev/v2/rate/${base}/ILS?providers=boi`,`https://api.frankfurter.dev/v2/rate/${base}/ILS`,`https://api.frankfurter.dev/v1/latest?base=${base}&symbols=ILS`];
+ for(const u of tries){try{const r=await fetch(u,{referrerPolicy:"no-referrer"});if(!r.ok)continue;const j=await r.json();const v=+(j.rate??j.rates?.ILS);if(v>0&&v<20)return{v,date:String(j.date||"").slice(0,10),boi:u.includes("boi")}}catch{}}return null}
+async function loadFx(){if(FX&&Date.now()-FX.t<3*36e5){renderFx();return}
+ const[u,e]=await Promise.all([getRate("USD"),getRate("EUR")]);if(u&&e){FX={usd:u.v,eur:e.v,date:u.date,boi:u.boi,t:Date.now()};store.set("fx",FX)}renderFx()}
+const r2=n=>n.toLocaleString("he-IL",{minimumFractionDigits:2,maximumFractionDigits:3});
+function feeInfo(id){const c=CARDS[id];return c&&typeof c==="object"?c:null}
+function renderFx(){const el=$("fx");if(!el)return;
+ const rows=PROGRAMS.map(p=>[p,feeInfo(p.id)]).filter(([,c])=>c&&typeof c.fxFee==="number").sort((a,b)=>a[1].fxFee-b[1].fxFee);
+ el.innerHTML=(FX?`<div class="fxr"><div><span>דולר</span><b>₪${esc(r2(FX.usd))}</b></div><div><span>יורו</span><b>₪${esc(r2(FX.eur))}</b></div></div><p class="fxs">${FX.boi?"שער יציג, בנק ישראל":"שער בינלאומי (ECB)"}${FX.date?" · "+esc(fmtDate(FX.date)):""}</p>`:`<p class="fxs">לא הצלחתי לטעון שערי מטבע כרגע.</p>`)+
+ (rows.length?`<h3>הכי משתלם בחו"ל</h3><div class="fxlist">${rows.map(([p,c],k)=>`<div class="fxrow pc-${p.id}${k===0?" win":""}"><i></i><b>${esc(p.name)}</b><span>עמלת המרה ${esc(c.fxFee)}%</span>${FX?`<em>$100 = ₪${esc(Math.round(FX.usd*100*(1+c.fxFee/100)))}</em>`:""}</div>`).join("")}</div>`:"");
+}
+function feeHtml(id){const c=feeInfo(id);
+ if(!c)return `<h3 class="vcat">עמלות וחו"ל</h3><div class="empty">פרטי העמלות של הכרטיס יתווספו בסנכרון.</div>`;
+ const cost=(cur,rate)=>FX&&typeof c.fxFee==="number"?`<dt>100${cur} יעלו לך</dt><dd><b>₪${esc(Math.round(rate*100*(1+c.fxFee/100)))}</b> <span class="m">(שער ₪${esc(r2(rate))} + ${esc(c.fxFee)}%)</span></dd>`:"";
+ const ab=Array.isArray(c.abroad)?c.abroad:[];
+ return `<h3 class="vcat">עמלות וחו"ל</h3><div class="feebox"><dl>
+ ${c.cardName?`<dt>הכרטיס</dt><dd>${esc(c.cardName)}</dd>`:""}
+ ${typeof c.fxFee==="number"?`<dt>עמלת המרת מט"ח</dt><dd><b>${esc(c.fxFee)}%</b></dd>`:""}
+ ${cost("$",FX?.usd)}${cost("€",FX?.eur)}
+ ${c.monthlyFee?`<dt>דמי כרטיס</dt><dd>${esc(c.monthlyFee)}</dd>`:""}
+ ${c.otherFees?`<dt>עמלות נוספות</dt><dd>${esc(c.otherFees)}</dd>`:""}
+ <dt>הטבות בחו"ל</dt><dd>${ab.length?`<ul>${ab.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"עוד לא ידוע, יתעדכן בסנכרון"}</dd>
+ </dl>${c.source?`<p class="m">מקור: ${esc(c.source)}${c.checked?", נבדק "+esc(fmtDate(c.checked)):""}</p>`:""}</div>`}
+loadFx();
 chips();renderWallet();renderAll();show(["near","all","online","credits","wallet","info"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
 fetch("benefits.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
+ CARDS=j.cards&&typeof j.cards==="object"?j.cards:{};
  B=(Array.isArray(j.benefits)?j.benefits:[]).filter(b=>b&&typeof b.merchant==="string"&&typeof b.program==="string");
  const s=$("sync");
  if(j.lastSync){s.textContent="עודכן "+new Date(j.lastSync).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"})+" · "+B.length+" הטבות";s.classList.add("ok")}else s.textContent="ממתין לסנכרון ראשון";
  $("meta").textContent=j.lastSync?"סנכרון אחרון: "+new Date(j.lastSync).toLocaleString("he-IL"):"";
- renderWallet();renderAll();renderNear()}).catch(()=>{$("sync").textContent="שגיאה בטעינת ההטבות"});
+ renderWallet();renderAll();renderNear();renderFx()}).catch(()=>{$("sync").textContent="שגיאה בטעינת ההטבות"});
 navigator.permissions?.query({name:"geolocation"}).then(p=>{if(p.state==="granted")locate()}).catch(()=>{});
 }
