@@ -543,3 +543,5 @@ html[dir=ltr] .install{padding:14px 44px 14px 16px}
 
 .paylbl{margin:6px 4px 2px;font-size:12px;color:var(--mute)}
 .paychips button[aria-pressed="true"]{border-color:var(--gold,#d9bb7b)}
+
+.pc-lifestyle{--c:#c8102e}
