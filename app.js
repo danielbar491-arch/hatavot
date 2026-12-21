@@ -81,7 +81,7 @@ function locate(){
    $("nstat").textContent=`${stores.length} עסקים ברדיוס קילומטר. ב-${n} מהם יש לך הטבה.`;renderNear()}
   catch{$("nstat").textContent="שירות המפות לא זמין כרגע. נסה שוב בעוד רגע."}
   finally{$("loc").disabled=false;$("loc").lastChild.textContent="רענן מיקום"}
- },()=>{$("loc").disabled=false;$("nstat").textContent="אין הרשאת מיקום. אפשר להפעיל בהגדרות > פרטיות > שירותי מיקום > ספארי."},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+ },()=>{$("loc").disabled=false;$("nstat").textContent="אין הרשאת מיקום. לחץ על סמל המנעול בשורת הכתובת > הרשאות > מיקום > אפשר."},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
 }
 function chips(){$("chips").innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
 function show(v){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));if(v==="near"&&map)setTimeout(()=>map.invalidateSize(),0);store.set("tab",v)}
