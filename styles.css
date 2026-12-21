@@ -434,3 +434,8 @@ body::after{opacity:.35}
 #v-guide [data-go]{width:100%;margin:14px 0 8px}
 #v-feedback .chk input{width:20px;height:20px;flex:none;accent-color:#c8a96a}
 .hello+.stage{padding-top:30px}
+
+.helpbar{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);max-width:560px;margin:6px auto calc(var(--tabh) + 40px);padding:14px 16px;border-radius:16px;border:1px solid #c8a96a55;background:linear-gradient(135deg,#c8a96a14,#7f93b314);color:var(--ink);font:inherit;font-size:15px;text-align:start;cursor:pointer}
+.helpbar .hbi{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#c8a96a;color:#15130f;font-weight:800}
+.helpbar:active{transform:scale(.98)}
+#v-near .hint.center{margin-bottom:8px}

@@ -71,7 +71,7 @@ const byValue=(a,b)=>(b.value||0)-(a.value||0);
 function dealsFor(names){const ns=names.map(norm).filter(n=>n.length>1);if(!ns.length)return[];
  return active().filter(b=>[b.merchant,...(b.keywords||[])].some(k=>{const m=norm(k);return m.length>1&&ns.some(n=>n.includes(m)||m.includes(n))})).sort(byValue)}
 let sheetData=[];
-const TYPES={credit:"הנחת אשראי",club:"חבר מועדון",coupon:"קופון",cashback:"החזר כספי",points:"נקודות / מיילים",installments:"תשלומים ללא ריבית",voucher:"שובר / תו מוזל",gift:"מתנה",member:"הטבת חבר",store:"מבצע של החנות",other:"הטבה"};
+const TYPES={credit:"הנחת אשראי",club:"חבר מועדון",coupon:"קופון",cashback:"החזר כספי",points:"נקודות / מיילים",installments:"תשלומים ללא ריבית",voucher:"שובר / תו מוזל",gift:"מתנה",member:"הטבת חבר",store:"מבצע כללי של החנות",storeclub:"מבצע לחברי מועדון החנות",other:"הטבה"};
 const typeName=t=>TYPES[t]||TYPES.other;
 const tpill=t=>`<span class="pill tp tp-${esc(TYPES[t]?t:"other")}">${esc(typeName(t))}</span>`;
 const srcName=x=>x.program!=="other"&&prog(x.program)?.name||x.source||"";
