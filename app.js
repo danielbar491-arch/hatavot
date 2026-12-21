@@ -8,6 +8,7 @@ const PROGRAMS=[
  {id:"max",name:"מקס",kind:"חברת אשראי",g:"card"},
  {id:"kochavim",name:"כוכבים (צה\"ל)",kind:"תקציב כוכבים לחיילים",g:"idf",stored:true,loadable:true,closed:true},
  {id:"fighter",name:"פייטר (מילואים)",kind:"כרטיס נטען של כאל",g:"idf",issuer:"cal",stored:true,loadable:true,closed:true},
+ {id:"shabas",name:"הכרטיס הכחול של שב\"ס",kind:"כרטיס הטבות לסוהרים",g:"idf",stored:true,loadable:true,closed:true},
  {id:"m1824",name:"מועדון 1824",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
  {id:"ashmoret",name:"אשמורת",kind:"מועדון של ישראכרט",g:"org",issuer:"isracard",closed:true},
  {id:"behatzdaa",loadable:true,name:"בהצדעה",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
@@ -15,7 +16,7 @@ const PROGRAMS=[
  {id:"hever",loadable:true,name:"חבר",kind:"מועדון של ישראכרט",g:"org",issuer:"isracard",closed:true},
  {id:"yoter",name:"יותר",kind:"מועדון של ישראכרט",g:"idf",issuer:"isracard",closed:true},
  {id:"yachad",name:"יחד",kind:"מועדון של ישראכרט",g:"org",issuer:"isracard",closed:true},
- {id:"kranot",loadable:true,name:"קרנות השוטרים",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
+ {id:"kranot",loadable:true,name:"קרנות השוטרים",kind:"מועדון של מקס",g:"idf",issuer:"max",closed:true},
  {id:"clalpay",name:"Clal Pay",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
  {id:"hitechzone",name:"hitech zone",kind:"מועדון של כאל",g:"org",issuer:"cal",closed:true},
  {id:"maxbiz",name:"MAX Business",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
@@ -53,7 +54,7 @@ const PROGRAMS=[
  {id:"top",name:"TOP לאזרח הוותיק",kind:"מועדון של ישראכרט",g:"other",issuer:"isracard"},
  {id:"iai",name:"תעשייה אווירית",kind:"מועדון הטבות",g:"other",closed:true}
 ];
-const GROUPS=[["card", "חברות כרטיסי אשראי"], ["idf", "צה\"ל, מילואים וחיילים"], ["org", "ארגונים ומקומות עבודה"], ["pro", "מקצועיים"], ["retail", "רשתות וסופרמרקטים"], ["travel", "טיסות ונוסע מתמיד"], ["cash", "החזר כספי"], ["student", "סטודנטים"], ["other", "כלליים ואחרים"]];
+const GROUPS=[["card", "חברות כרטיסי אשראי"], ["idf", "צה\"ל, משטרה ושב\"ס"], ["org", "ארגונים ומקומות עבודה"], ["pro", "מקצועיים"], ["retail", "רשתות וסופרמרקטים"], ["travel", "טיסות ונוסע מתמיד"], ["cash", "החזר כספי"], ["student", "סטודנטים"], ["other", "כלליים ואחרים"]];
 const CATS=["הכל","★ מועדפים","נגמר בקרוב","אופנה","מסעדות","סופר","דלק ורכב","בילוי ותרבות","חופשות וטיסות","אלקטרוניקה","בית","בריאות ויופי","אונליין"];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

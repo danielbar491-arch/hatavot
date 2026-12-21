@@ -407,3 +407,4 @@ body.locked main,body.locked nav,body.locked header{visibility:hidden}
 .pc-kochavim{--c:#2f6b3a}.pc-fighter{--c:#1e4fa8}
 
 button,input,select,textarea{font-family:Heebo,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.pc-shabas{--c:#1f4fd1}
