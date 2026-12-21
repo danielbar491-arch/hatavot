@@ -27,22 +27,34 @@ const byValue=(a,b)=>(b.value||0)-(a.value||0);
 function dealsFor(names){const ns=names.map(norm).filter(n=>n.length>1);if(!ns.length)return[];
  return active().filter(b=>[b.merchant,...(b.keywords||[])].some(k=>{const m=norm(k);return m.length>1&&ns.some(n=>n.includes(m)||m.includes(n))})).sort(byValue)}
 let sheetData=[];
+const TYPES={credit:"הנחת אשראי",club:"חבר מועדון",coupon:"קופון",cashback:"החזר כספי",points:"נקודות / מיילים",installments:"תשלומים ללא ריבית",voucher:"שובר / תו מוזל",gift:"מתנה",member:"הטבת חבר",other:"הטבה"};
+const typeName=t=>TYPES[t]||TYPES.other;
+const tpill=t=>`<span class="pill tp tp-${esc(TYPES[t]?t:"other")}">${esc(typeName(t))}</span>`;
+const srcName=x=>x.source||prog(x.program).name;
 function item(i,title,sub,deals){const d=deals[0];
- return `<button type="button" class="it${d?"":" none"}" data-i="${i}" ${d?"":"disabled"}><div><h3>${esc(title)}</h3><div class="m">${sub}</div></div>${d?`<div class="best"><b>${esc(d.discount)}</b>${pill(d.program)}</div>`:""}</button>`}
-function openSheet(title,deals){
- $("sheetBody").innerHTML=`<h3>${esc(title)}</h3>`+deals.map((x,k)=>{const u=safeUrl(x.url);return `<div class="deal"><div>${pill(x.program)} ${k===0&&deals.length>1?'<span class="pill">הכי משתלם</span>':""}</div><div class="v">${esc(x.discount)}</div><div>${esc(x.title||"")}</div><dl>
+ const more=deals.length>1?`<span class="more">+${deals.length-1} הטבות נוספות</span>`:"";
+ return `<button type="button" class="it${d?"":" none"}${d?" pc-"+esc(d.program):""}" data-i="${i}" ${d?"":"disabled"}><div><h3>${esc(title)}</h3><div class="m">${sub}</div>${d?`<div class="tps">${tpill(d.type)}${more}</div>`:""}</div>${d?`<div class="best"><b>${esc(d.discount)}</b><span class="pill pc-${esc(d.program)}"><i></i>${esc(srcName(d))}</span></div>`:""}</button>`}
+function dealHtml(x,best){const u=safeUrl(x.url);
+ return `<div class="deal${best?" top pc-"+esc(x.program):""}">${best?`<div class="crown">ההטבה הכי משתלמת כאן</div>`:""}
+ <div class="dh"><div class="v">${esc(x.discount)}</div><div class="tags">${tpill(x.type)}<span class="pill pc-${esc(x.program)}"><i></i>${esc(srcName(x))}</span></div></div>
+ ${x.title?`<div class="dt">${esc(x.title)}</div>`:""}
+ ${x.code?`<button type="button" class="code" data-code="${esc(x.code)}">קוד קופון: <b>${esc(x.code)}</b> · העתק</button>`:""}
+ <dl>
  ${x.details?`<dt>פרטים</dt><dd>${esc(x.details)}</dd>`:""}
  ${x.howToRedeem?`<dt>איך מממשים</dt><dd>${esc(x.howToRedeem)}</dd>`:""}
  ${x.stacking?`<dt>כפל מבצעים</dt><dd>${esc(x.stacking)}</dd>`:""}
  ${x.limits?`<dt>מגבלות</dt><dd>${esc(x.limits)}</dd>`:""}
  ${x.online!=null?`<dt>איפה</dt><dd>${x.online?"בחנות וגם אונליין":"בחנות בלבד"}</dd>`:""}
  ${x.validUntil?`<dt>בתוקף עד</dt><dd>${esc(fmtDate(x.validUntil))}</dd>`:""}
- </dl>${u?`<p><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">לעמוד ההטבה באתר המקורי</a></p>`:""}</div>`}).join("");
- $("sheet").showModal()}
+ </dl>${u?`<a class="src" href="${esc(u)}" target="_blank" rel="noopener noreferrer">לעמוד ההטבה באתר המקורי</a>`:""}</div>`}
+function openSheet(title,deals){
+ const types=[...new Set(deals.map(d=>typeName(d.type)))];
+ $("sheetBody").innerHTML=`<h3>${esc(title)}</h3><p class="sub">${deals.length===1?"הטבה אחת":deals.length+" הטבות"} בחנות הזו · ${esc(types.join(", "))}</p>`+deals.map((x,k)=>dealHtml(x,k===0)).join("")+(deals.length>1?"":"");
+ $("sheet").showModal();$("sheet").scrollTop=0}
 function renderAll(){const q=norm($("q").value);let r=active();
  if(cat!=="הכל")r=r.filter(b=>b.category===cat);
  if(q)r=r.filter(b=>norm([b.merchant,b.title,b.category,b.details,(b.keywords||[]).join(" ")].join(" ")).includes(q));
- const by={};r.forEach(b=>(by[b.merchant]=by[b.merchant]||[]).push(b));
+ const by={};r.forEach(b=>(by[b.merchant]=by[b.merchant]||[]).push(b));Object.values(by).forEach(g=>g.sort(byValue));
  const keys=Object.keys(by).sort((a,b)=>byValue(by[a].sort(byValue)[0],by[b].sort(byValue)[0]));
  sheetData=keys.map(k=>[k,by[k]]);
  $("all").innerHTML=keys.length?keys.map((k,i)=>item("a"+i,k,`${esc(by[k][0].category||"")}${by[k].length>1?" · "+by[k].length+" הטבות":""}`,by[k])).join(""):`<div class="empty">${B.length?"לא נמצאה הטבה מתאימה":"ההטבות יופיעו כאן אחרי הסנכרון הראשון."}</div>`}
@@ -94,6 +106,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".it[data-i]");if
  if(i[0]==="a"&&sheetData[k])openSheet(sheetData[k][0],sheetData[k][1]);
  if(i[0]==="n"&&nearData[k])openSheet(nearData[k].name,nearData[k].deals)});
 $("hero").addEventListener("click",()=>{const t=nearData.find(x=>x.deals.length);if(t&&$("hero").dataset.n)openSheet(t.name,t.deals)});
+$("sheetBody").addEventListener("click",async e=>{const c=e.target.closest(".code");if(!c)return;try{await navigator.clipboard.writeText(c.dataset.code);c.lastChild.textContent=" · הועתק"}catch{c.lastChild.textContent=" · העתק ידנית"}});
 $("close").addEventListener("click",()=>$("sheet").close());
 $("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))$("sheet").close()});
 chips();renderWallet();renderAll();show(["near","all","wallet","info"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));

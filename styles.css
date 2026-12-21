@@ -132,3 +132,20 @@ body{padding-bottom:calc(var(--tabh) + 30px + env(safe-area-inset-bottom))}
  @keyframes up{from{transform:translateY(40px);opacity:0}}
 }
 .pc-isracard{--c:#1d5fbf}.pc-cal{--c:#00a396}.pc-max{--c:#8a3cc2}.pc-hot{--c:#e01b3c}.pc-kranot{--c:#2c4a86}.pc-hever{--c:#0a84d6}.pc-istudent{--c:#f26b0f}.pc-aguda{--c:#5b5f8a}.pc-iai{--c:#4f7aa3}
+.tps{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.more{font-size:12px;color:var(--mute)}
+.tp{border-color:transparent}
+.tp-credit{background:rgba(61,139,255,.16);color:#9cc4ff}.tp-club,.tp-member{background:rgba(46,204,113,.14);color:#8fe6b4}.tp-coupon{background:rgba(233,196,106,.16);color:#f0d48f}.tp-cashback{background:rgba(255,59,47,.16);color:#ff9a93}.tp-points{background:rgba(170,120,255,.16);color:#cdb2ff}.tp-installments,.tp-voucher,.tp-gift,.tp-other{background:rgba(255,255,255,.08);color:#d5dce2}
+.sub{margin:0 0 6px;color:var(--mute);font-size:14px}
+.deal .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.deal .tags{display:flex;gap:6px;flex-wrap:wrap}
+.deal .dt{font-weight:700;margin-top:4px}
+.deal .v{margin-top:0}
+.deal.top{border:0;border-radius:20px;padding:16px;margin:10px 0 8px;background:radial-gradient(130% 120% at 0% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(135deg,var(--c),#0b0e12 92%);box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08) inset}
+.deal.top .v{font-size:46px;line-height:1}
+.deal.top dd{color:#eef2f5}.deal.top dt{color:rgba(255,255,255,.7)}
+.crown{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px;background:var(--gold);color:#1a1405;margin-bottom:10px}
+.code{display:block;width:100%;margin-top:10px;min-height:46px;border:1px dashed var(--gold);border-radius:12px;background:rgba(233,196,106,.08);color:var(--ink);font-size:15px;cursor:pointer}
+.code b{font-size:17px;letter-spacing:.06em}
+.src{display:inline-block;margin-top:10px;color:var(--red);font-weight:700}
+.deal.top .src{color:#fff;text-decoration:underline}
