@@ -76,12 +76,13 @@ function renderNear(){const q=norm($("q").value);
   f.dataset.n="0";f.tabIndex=0;f.setAttribute("role","button")}
  setPc(b1,withDeals[1]?.deals[0].program);setPc(b2,withDeals[2]?.deals[0].program);
  if(layer){layer.clearLayers();nearData.forEach(x=>L.circleMarker([x.lat,x.lon],{radius:x.deals.length?9:4,color:x.deals.length?"#e8251a":"#6b7680",weight:2,fillOpacity:x.deals.length?.9:.5}).on("click",()=>x.deals.length&&openSheet(x.name,x.deals)).addTo(layer))}}
-function renderWallet(){const cnt={};B.forEach(b=>cnt[b.program]=(cnt[b.program]||0)+1);
+function stats(){const set=(i,v)=>{const e=$(i);if(e)e.textContent=v};set("st-b",active().length);set("st-p",PROGRAMS.length-off.size);set("st-c",typeof liveCredits==="function"?liveCredits().length:0)}
+function renderWallet(){stats();const cnt={};B.forEach(b=>cnt[b.program]=(cnt[b.program]||0)+1);
  $("wallet").innerHTML=PROGRAMS.map(p=>`<label class="cc pc-${p.id}${off.has(p.id)?" off":""}"><input type="checkbox" data-p="${p.id}" ${off.has(p.id)?"":"checked"} aria-label="${esc(p.name)}"><span>${esc(p.kind)}</span><div><div class="n">${cnt[p.id]||0}</div><b>${esc(p.name)}</b></div></label>`).join("")}
 const dist=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*6371e3};
 function locate(){
  if(!navigator.geolocation){$("nstat").textContent="המכשיר לא תומך באיתור מיקום.";return}
- $("nstat").textContent="מאתר מיקום...";$("loc").disabled=true;
+ $("nstat").textContent="מאתר מיקום...";$("loc").disabled=true;document.body.classList.add("scanning");
  navigator.geolocation.getCurrentPosition(async p=>{
   const la=p.coords.latitude,lo=p.coords.longitude;
   if(!map){map=L.map("map",{zoomControl:false}).setView([la,lo],16);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);layer=L.layerGroup().addTo(map)}else map.setView([la,lo],16);
@@ -94,8 +95,8 @@ function locate(){
    const n=stores.filter(s=>dealsFor(s.names).length).length;
    $("nstat").textContent=`${stores.length} עסקים ברדיוס קילומטר. ב-${n} מהם יש לך הטבה.`;renderNear();checkCreditAlerts()}
   catch{$("nstat").textContent="שירות המפות לא זמין כרגע. נסה שוב בעוד רגע."}
-  finally{$("loc").disabled=false;$("loc").lastChild.textContent="רענן מיקום"}
- },()=>{$("loc").disabled=false;$("nstat").textContent="אין הרשאת מיקום. לחץ על סמל המנעול בשורת הכתובת > הרשאות > מיקום > אפשר."},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+  finally{document.body.classList.remove("scanning");$("loc").disabled=false;$("loc").lastChild.textContent="רענן מיקום"}
+ },()=>{document.body.classList.remove("scanning");$("loc").disabled=false;$("nstat").textContent="אין הרשאת מיקום. לחץ על סמל המנעול בשורת הכתובת > הרשאות > מיקום > אפשר."},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
 }
 function chips(){$("chips").innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
 function show(v){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));if(v==="near"&&map)setTimeout(()=>map.invalidateSize(),0);store.set("tab",v)}
@@ -119,7 +120,7 @@ const nis=n=>"₪"+Number(n||0).toLocaleString("he-IL",{maximumFractionDigits:2}
 const daysLeft=d=>d?Math.ceil((new Date(d+"T23:59:59")-new Date())/864e5):null;
 const liveCredits=()=>credits.filter(c=>c.amount>0&&(daysLeft(c.exp)??1)>=0);
 function creditsFor(names){const ns=names.map(norm).filter(n=>n.length>1);return liveCredits().filter(c=>{const m=norm(c.store);return m.length>1&&ns.some(n=>n.includes(m)||m.includes(n))})}
-function renderCredits(){
+function renderCredits(){setTimeout(stats);
  const list=[...credits].sort((a,b)=>(a.exp||"9")<(b.exp||"9")?-1:1);
  $("clist").innerHTML=list.length?list.map(c=>{const d=daysLeft(c.exp);const cls=d!=null&&d<0?" expired":d!=null&&d<=30?" soon":"";
   return `<div class="credit${cls}" data-id="${esc(c.id)}"><div><h3>${esc(c.store)}</h3><div class="m">${c.exp?(d<0?"פג תוקף":"בתוקף עד "+esc(fmtDate(c.exp))+(d<=30?` · נשארו ${d} ימים`:"")):"ללא תאריך תפוגה"}${c.note?" · "+esc(c.note):""}</div></div><div class="amt">${esc(nis(c.amount))}</div><div class="cact"><button type="button" data-a="use">ניצלתי חלק</button><button type="button" data-a="del">מחק</button></div></div>`}).join(""):`<div class="empty">עוד אין זיכויים. הוסף את הראשון למעלה.</div>`;
