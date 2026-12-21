@@ -71,7 +71,7 @@ const byValue=(a,b)=>(b.value||0)-(a.value||0);
 function dealsFor(names){const ns=names.map(norm).filter(n=>n.length>1);if(!ns.length)return[];
  return active().filter(b=>[b.merchant,...(b.keywords||[])].some(k=>{const m=norm(k);return m.length>1&&ns.some(n=>n.includes(m)||m.includes(n))})).sort(byValue)}
 let sheetData=[];
-const TYPES={credit:"הנחת אשראי",club:"חבר מועדון",coupon:"קופון",cashback:"החזר כספי",points:"נקודות / מיילים",installments:"תשלומים ללא ריבית",voucher:"שובר / תו מוזל",gift:"מתנה",member:"הטבת חבר",other:"הטבה"};
+const TYPES={credit:"הנחת אשראי",club:"חבר מועדון",coupon:"קופון",cashback:"החזר כספי",points:"נקודות / מיילים",installments:"תשלומים ללא ריבית",voucher:"שובר / תו מוזל",gift:"מתנה",member:"הטבת חבר",store:"מבצע של החנות",other:"הטבה"};
 const typeName=t=>TYPES[t]||TYPES.other;
 const tpill=t=>`<span class="pill tp tp-${esc(TYPES[t]?t:"other")}">${esc(typeName(t))}</span>`;
 const srcName=x=>x.program!=="other"&&prog(x.program)?.name||x.source||"";
@@ -185,6 +185,21 @@ async function renderAbroad(show){const el=$("abroad");if(!el)return;if(!show){e
   :`<p class="hint">עמלות ההמרה של הכרטיסים שלך יתווספו בסנכרון.</p>`)+
   `<p class="hint">טיפ: אם המסוף שואל, תמיד לבחור לשלם במטבע המקומי (${esc(cur)}) ולא בשקלים. ההמרה של בית העסק כמעט תמיד יקרה יותר.</p>`}
 $("abroad")?.addEventListener("change",e=>{if(e.target.id==="abCur"){abroadCur=e.target.value;store.set("abroadCur",abroadCur);renderAbroad(true)}});
+
+// ---- personal greeting (name stays on this device) ----
+const LINES=["הכרטיס הנכון כבר בכיס שלך.","היום חוסכים בגדול.","כל שקל שנשאר אצלך הוא ניצחון קטן.","בוא נמצא לך את ההנחה הכי שווה.","קניות חכמות מתחילות כאן."];
+function renderHello(){const el=$("hello");if(!el)return;const n=String(store.get("name","")||"").slice(0,30);const hr=new Date().getHours();
+ const g=hr<5?"לילה טוב":hr<12?"בוקר טוב":hr<17?"צהריים טובים":hr<22?"ערב טוב":"לילה טוב";
+ const line=LINES[(new Date().getDate()+hr)%LINES.length];
+ el.innerHTML=`<b><span>${g}</span>${n?", "+esc(n):""}</b><span class="hl">${line}</span>`}
+// ---- feedback: opens a pre-filled report on the app's public issue tracker; nothing is sent without the user ----
+const FB_URL="https://github.com/danielbar491-arch/hatavot/issues/new";
+$("fbSend")?.addEventListener("click",()=>{const t=$("fbType").value,txt=$("fbText").value.trim();if(txt.length<3){$("fbMsg").textContent="כתוב כמה מילים קודם";$("fbText").focus();return}
+ const info=$("fbInfo").checked?`\n\n---\nגרסה: ${document.querySelector('script[src^="app.js"]')?.getAttribute("src")||""}\nשפה: ${window.LANG}\nמסך: ${innerWidth}x${innerHeight}\nדפדפן: ${navigator.userAgent}`:"";
+ const u=FB_URL+"?labels=feedback&title="+encodeURIComponent(`[${t}] ${txt.slice(0,60)}`)+"&body="+encodeURIComponent(txt+info);
+ const w=window.open(u,"_blank","noopener,noreferrer");$("fbMsg").textContent=w===null?"":"נפתח דף השליחה. לוחצים שם Submit, וזה מגיע אליי.";});
+$("fbCopy")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(`[${$("fbType").value}] ${$("fbText").value}`);$("fbMsg").textContent="הועתק. אפשר להדביק בוואטסאפ או במייל."}catch{$("fbMsg").textContent="לא הצלחתי להעתיק"}});
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
 function locate(){
  if(!navigator.geolocation){$("nstat").textContent="המכשיר לא תומך באיתור מיקום.";return}
  $("nstat").textContent="מאתר מיקום...";$("loc").disabled=true;document.body.classList.add("scanning");
@@ -328,11 +343,11 @@ loadFx();
 // ---- onboarding: each user picks their own cards and clubs (stored on device only) ----
 function renderPicker(){const sel=new Set(PROGRAMS.filter(p=>!off.has(p.id)).map(p=>p.id));
  const grp=(g,t)=>`<h3 class="pg">${t}</h3><div class="pick">${PROGRAMS.filter(p=>p.g===g).map(p=>`<button type="button" class="pk pc-${p.id}" aria-pressed="${store.get("mine",null)?sel.has(p.id):false}" data-pk="${p.id}"><span class="pkc" aria-hidden="true"></span><b>${esc(p.name)}</b><span>${esc(p.kind)}${p.closed?" · לחברים":""}</span></button>`).join("")}</div>`;
- $("pickBody").innerHTML=`<input id="pickQ" class="pickq" type="search" placeholder="חפש כרטיס או מועדון" autocomplete="off">`+GROUPS.map(([g,t])=>grp(g,t)).join("");updPick()}
+ $("pickBody").innerHTML=`<label class="pname"><span>איך לקרוא לך?</span><input id="pickName" type="text" maxlength="30" autocomplete="given-name" placeholder="השם שלך (לא חובה)" value="${esc(store.get("name","")||"")}"></label><input id="pickQ" class="pickq" type="search" placeholder="חפש כרטיס או מועדון" autocomplete="off">`+GROUPS.map(([g,t])=>grp(g,t)).join("");updPick()}
 function updPick(){const n=document.querySelectorAll('.pk[aria-pressed="true"]').length;$("pickGo").disabled=!n;$("pickGo").textContent=n?`המשך עם ${n} ${n===1?"כרטיס":"כרטיסים ומועדונים"}`:"בחר לפחות כרטיס אחד"}
 $("pickBody").addEventListener("input",e=>{if(e.target.id!=="pickQ")return;const q=norm(e.target.value);document.querySelectorAll(".pk").forEach(b=>{b.hidden=!!q&&!norm(b.textContent).includes(q)});document.querySelectorAll(".pg").forEach(h=>{h.hidden=!!q&&![...h.nextElementSibling.children].some(b=>!b.hidden)})});
 $("pickBody").addEventListener("click",e=>{const b=e.target.closest(".pk");if(!b)return;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");updPick()});
-$("pickGo").addEventListener("click",()=>{const sel=[...document.querySelectorAll('.pk[aria-pressed="true"]')].map(b=>b.dataset.pk);
+$("pickGo").addEventListener("click",()=>{store.set("name",($("pickName")?.value||"").trim().slice(0,30));renderHello();const sel=[...document.querySelectorAll('.pk[aria-pressed="true"]')].map(b=>b.dataset.pk);
  store.set("mine",sel);const act=new Set(sel);sel.forEach(id=>{const p=prog(id);if(p.issuer)act.add(p.issuer)});off=new Set(PROGRAMS.map(p=>p.id).filter(id=>!act.has(id)));store.set("off",[...off]);$("pick").close();renderWallet();renderAll();renderNear();renderFx()});
 function openPicker(){renderPicker();$("pick").showModal()}
 $("editCards").addEventListener("click",openPicker);
@@ -358,7 +373,7 @@ $("lockT").addEventListener("change",e=>lockToggle(e.target.checked));
 $("lockBtn").addEventListener("click",unlock);
 if(store.get("lockId",null)){document.body.classList.add("locked");$("lockscr").hidden=false;unlock()}
 let hiddenAt=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)hiddenAt=Date.now();else if(store.get("lockId",null)&&Date.now()-hiddenAt>120000){document.body.classList.add("locked");$("lockscr").hidden=false;$("lockMsg").textContent="";unlock()}});
-chips();renderWallet();renderAll();renderSaved();if(!store.get("mine",null))openPicker();show(["near","all","online","credits","wallet","info","guide"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
+chips();renderWallet();renderAll();renderSaved();renderHello();if(!store.get("mine",null))openPicker();show(["near","all","online","credits","wallet","info","guide","feedback"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
 fetch("benefits.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
  CARDS=j.cards&&typeof j.cards==="object"?j.cards:{};
  B=(Array.isArray(j.benefits)?j.benefits:[]).filter(b=>b&&typeof b.merchant==="string"&&typeof b.program==="string");

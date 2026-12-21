@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07090c">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
-<link rel="stylesheet" href="styles.css?v=2d27284cc4">
+<link rel="stylesheet" href="styles.css?v=b73775d487">
 </head>
 <body>
 <header class="top">
@@ -24,6 +24,7 @@
 
 <main>
   <section id="v-near" class="view on" aria-label="לידי">
+    <div id="hello" class="hello"></div>
     <div class="stage">
       <div id="stack" class="stack">
         <div class="cardx back2" aria-hidden="true"></div>
@@ -92,13 +93,28 @@
       <li><b>התקנה כאפליקציה</b><span>באנדרואיד: בכרום, תפריט שלוש הנקודות > התקנת אפליקציה. באייפון: בספארי, כפתור השיתוף > הוספה למסך הבית.</span></li>
       <li><b>פרטיות</b><span>אין הרשמה, אין סיסמאות ואין מספרי כרטיס. הבחירות, הזיכויים והמיקום נשארים בטלפון שלך.</span></li>
     </ol>
+    <button type="button" class="ghost" data-go="feedback">שלח הערה או דווח על באג</button>
     <button type="button" id="replayPick" class="ghost">לבחור כרטיסים מחדש</button>
   </section>
 
+  <section id="v-feedback" class="view" aria-label="הערות ושיפורים">
+    <h2>הערות, באגים והצעות</h2>
+    <p class="hint">משהו לא עובד? רעיון לשיפור? כתוב כאן ואני אטפל בזה.</p>
+    <div class="cform">
+      <label>סוג<select id="fbType"><option value="באג">באג / תקלה</option><option value="הצעה">הצעה לשיפור</option><option value="הערה">הערה כללית</option><option value="הטבה חסרה">הטבה חסרה או שגויה</option></select></label>
+      <label>מה קרה?<textarea id="fbText" rows="5" maxlength="2000" placeholder="תאר בכמה מילים. בלי מספרי כרטיס ובלי פרטים אישיים."></textarea></label>
+      <label class="chk"><input id="fbInfo" type="checkbox" checked> לצרף פרטי מכשיר (גרסה, מסך, דפדפן) שעוזרים לתקן</label>
+      <button id="fbSend" type="button" class="cta">שלח</button>
+      <button id="fbCopy" type="button" class="ghost">העתק את הטקסט במקום</button>
+      <p id="fbMsg" class="hint" aria-live="polite"></p>
+    </div>
+    <p class="hint">השליחה פותחת דף דיווח ב-GitHub (צריך חשבון GitHub חינמי). הדיווח ציבורי, אז לא לכתוב בו מידע אישי.</p>
+  </section>
   <section id="v-info" class="view" aria-label="אבטחה ופרטיות">
     <h2>אבטחה ופרטיות</h2>
     <div class="lockrow"><div><b>נעילת אפליקציה</b><p class="hint">טביעת אצבע, זיהוי פנים או נעילת המסך של הטלפון. ננעלת שוב אחרי 2 דקות ברקע.</p></div><label class="sw"><input id="lockT" type="checkbox"><span></span></label></div>
     <p class="hint">מצב: <b id="lockSt">כבויה</b></p>
+    <button type="button" class="ghost fbtop" data-go="feedback">שלח הערה או דווח על באג</button>
     <ul class="sec">
       <li><b>אין כאן שום מידע רגיש.</b> האפליקציה לא שומרת ולא מבקשת מספרי כרטיס, סיסמאות או פרטים אישיים. היא מכילה רק את קטלוג ההטבות.</li>
       <li><b>המיקום שלך נשאר אצלך.</b> הוא משמש רק לחיפוש עסקים קרובים במפה הפתוחה (OpenStreetMap) ולא נשמר בשום מקום.</li>
@@ -126,7 +142,7 @@
 <dialog id="sheet" class="sheet"><div id="sheetBody"></div><button id="close" class="close" type="button">סגור</button></dialog>
 
 <script src="vendor/leaflet/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
-<script src="i18n.js?v=1e8e0c2b48"></script>
-<script src="app.js?v=5a36a727c9"></script>
+<script src="i18n.js?v=8b9f9a3f98"></script>
+<script src="app.js?v=74c8abc4ba"></script>
 </body>
 </html>

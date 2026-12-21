@@ -418,3 +418,19 @@ body::after{opacity:.35}
 .cta{background:linear-gradient(135deg,#d9bb7b,#b8955a)!important;color:#15130f!important;box-shadow:0 10px 30px #c8a96a33!important}
 .cta .ic{background:#15130f!important}
 .abtag{background:linear-gradient(90deg,#b8955a,#d9bb7b)!important;color:#15130f!important}
+
+/* ===== greeting, name, feedback ===== */
+.hello{padding:20px 18px 0}
+.hello b{display:block;font-size:22px;font-weight:800;color:var(--ink)}
+.hello .hl{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.pname{display:block;margin:0 0 14px}
+.pname span{display:block;font-weight:700;margin-bottom:6px}
+.pname input{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--s1);color:var(--ink)}
+#v-feedback{padding:22px 16px}
+#v-feedback label{display:grid;gap:6px;font-weight:700}
+#v-feedback select,#v-feedback textarea{font:inherit;font-weight:400;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#00000030;color:var(--ink);resize:vertical}
+#v-feedback .chk{display:flex;align-items:center;gap:8px;font-weight:400;color:var(--mute)}
+.fbtop{width:100%;margin:6px 0 14px}
+#v-guide [data-go]{width:100%;margin:14px 0 8px}
+#v-feedback .chk input{width:20px;height:20px;flex:none;accent-color:#c8a96a}
+.hello+.stage{padding-top:30px}
