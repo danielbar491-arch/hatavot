@@ -8,7 +8,7 @@ const PROGRAMS=[
  {id:"max",name:"מקס",kind:"חברת אשראי",g:"card"},
  {id:"kochavim",name:"כוכבים (צה\"ל)",kind:"תקציב כוכבים לחיילים",g:"idf",stored:true,loadable:true,closed:true},
  {id:"fighter",name:"פייטר (מילואים)",kind:"כרטיס נטען של כאל",g:"idf",issuer:"cal",stored:true,loadable:true,closed:true},
- {id:"shabas",name:"הכרטיס הכחול של שב\"ס",kind:"כרטיס הטבות לסוהרים",g:"idf",stored:true,loadable:true,closed:true},
+ {id:"shabas",name:"כרטיס זכאות והנחה (שב\"ס)",kind:"נקודות לציוד אישי וספורט",g:"idf",stored:true,loadable:true,closed:true},
  {id:"m1824",name:"מועדון 1824",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
  {id:"ashmoret",name:"אשמורת",kind:"מועדון של ישראכרט",g:"org",issuer:"isracard",closed:true},
  {id:"behatzdaa",loadable:true,name:"בהצדעה",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
