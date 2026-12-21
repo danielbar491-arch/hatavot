@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07090c">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
-<link rel="stylesheet" href="styles.css" integrity="sha384-IfJNYe8AMvT7n86dOdGpQE9xm9pvXt6ziJNoQkuKmeHkSFVlLmwqatE8HDTBLIoq">
+<link rel="stylesheet" href="styles.css" integrity="sha384-TP9h4qCvYQfJP8JltnM01xQALUNRVd3dlcwDoPY1uCqyO7iuoI7H7vEDy0w5diEq">
 </head>
 <body>
 <header class="top">
@@ -92,10 +92,11 @@
   <button role="tab" data-v="info" aria-selected="false"><i class="ic shd"></i>אבטחה</button>
 </nav>
 
+<dialog id="viewer" class="viewer"><button id="vback" class="vback" type="button">‹ חזרה לארנק</button><div class="scene" id="scene"><div class="card3d" id="card3d"><div class="face front3" id="f-front"></div><div class="face back3" id="f-back"></div></div></div><p class="hint center">גרור כדי לסובב · הקש כדי להפוך · הטה את הטלפון</p><div id="vbody" class="vbody"></div><button id="vclose" class="close" type="button">סגור</button></dialog>
 <dialog id="alert" class="alert"><div class="bell" aria-hidden="true"></div><div id="alertBody"></div><button id="alertOk" class="cta" type="button">הבנתי</button></dialog>
 <dialog id="sheet" class="sheet"><div id="sheetBody"></div><button id="close" class="close" type="button">סגור</button></dialog>
 
 <script src="vendor/leaflet/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
-<script src="app.js" integrity="sha384-ld2fERZ/4a/bH4fEYNfMhjZW/fJ1BKl2kGi/vxMbPJ5Pp+u2MYjki0n7QBi3NMMt"></script>
+<script src="app.js" integrity="sha384-q23ACcqzGEJfZSNcMRrxVbG3UzSVjOgUIiVczt5UwZQ5aaKh6v3B59xi7KAANoMr"></script>
 </body>
 </html>

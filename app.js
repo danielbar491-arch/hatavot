@@ -78,7 +78,7 @@ function renderNear(){const q=norm($("q").value);
  if(layer){layer.clearLayers();nearData.forEach(x=>L.circleMarker([x.lat,x.lon],{radius:x.deals.length?9:4,color:x.deals.length?"#e8251a":"#6b7680",weight:2,fillOpacity:x.deals.length?.9:.5}).on("click",()=>x.deals.length&&openSheet(x.name,x.deals)).addTo(layer))}}
 function stats(){const set=(i,v)=>{const e=$(i);if(e)e.textContent=v};set("st-b",active().length);set("st-p",PROGRAMS.length-off.size);set("st-c",typeof liveCredits==="function"?liveCredits().length:0)}
 function renderWallet(){stats();const cnt={};B.forEach(b=>cnt[b.program]=(cnt[b.program]||0)+1);
- $("wallet").innerHTML=PROGRAMS.map(p=>`<label class="cc pc-${p.id}${off.has(p.id)?" off":""}"><input type="checkbox" data-p="${p.id}" ${off.has(p.id)?"":"checked"} aria-label="${esc(p.name)}"><span>${esc(p.kind)}</span><div><div class="n">${cnt[p.id]||0}</div><b>${esc(p.name)}</b></div></label>`).join("")}
+ $("wallet").innerHTML=PROGRAMS.map(p=>`<div class="cc pc-${p.id}${off.has(p.id)?" off":""}" role="button" tabindex="0" data-open="${p.id}" aria-label="הצג את ${esc(p.name)} בתלת-ממד"><label class="tog" aria-label="הצג הטבות של ${esc(p.name)}"><input type="checkbox" data-p="${p.id}" ${off.has(p.id)?"":"checked"}></label><span>${esc(p.kind)}</span><div><div class="n">${cnt[p.id]||0}</div><b>${esc(p.name)}</b></div></div>`).join("")}
 const dist=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*6371e3};
 function locate(){
  if(!navigator.geolocation){$("nstat").textContent="המכשיר לא תומך באיתור מיקום.";return}
@@ -144,6 +144,33 @@ $("alertOk").addEventListener("click",()=>$("alert").close());
 function checkCreditAlerts(){const hits=[];stores.filter(s=>s.dist<=150).forEach(s=>creditsFor(s.names).forEach(c=>{if(!alerted.has(c.id)){alerted.add(c.id);hits.push([s,c])}}));
  if(hits.length){if(navigator.vibrate)navigator.vibrate([80,60,80]);alertMsg(`<h3>יש לך זיכוי כאן!</h3>`+hits.map(([s,c])=>`<p><b>${esc(nis(c.amount))}</b> ב${esc(c.store)} · ${esc(s.name)}, ${Math.round(s.dist)} מ' ממך${c.exp?`<br><span class="m">בתוקף עד ${esc(fmtDate(c.exp))}</span>`:""}${c.note?`<br><span class="m">${esc(c.note)}</span>`:""}</p>`).join(""))}}
 renderCredits();
+
+// ---- 3D card viewer ----
+const v3={rx:-8,ry:-18,flip:0,drag:null,moved:0,gx:0,gy:0};
+function apply3d(){$("card3d").style.transform=`rotateX(${v3.rx+v3.gx}deg) rotateY(${v3.ry+v3.gy+v3.flip}deg)`}
+function openViewer(id){const p=prog(id),mine=B.filter(b=>b.program===id&&(!b.validUntil||b.validUntil>=today())).sort(byValue);
+ const types=[...new Set(mine.map(b=>typeName(b.type)))];
+ $("card3d").className="card3d pc-"+id;
+ $("f-front").innerHTML=`<div class="chip" aria-hidden="true"></div><div class="nfc" aria-hidden="true"></div><div class="fnum" aria-hidden="true">•••• •••• •••• ••••</div><div class="frow"><div><span>${esc(p.kind)}</span><b>${esc(p.name)}</b></div><div class="fcount"><b>${mine.length}</b><span>הטבות</span></div></div>`;
+ $("f-back").innerHTML=`<div class="stripe" aria-hidden="true"></div><h3>${esc(p.name)}</h3>${mine.length?`<ol>${mine.slice(0,4).map(b=>`<li><b>${esc(b.discount)}</b> ${esc(b.merchant)}</li>`).join("")}</ol><p>${esc(types.join(" · "))}</p>`:`<p>ההטבות יופיעו אחרי הסנכרון.</p>`}`;
+ const cats={};mine.forEach(b=>(cats[b.category||"כללי"]=cats[b.category||"כללי"]||[]).push(b));
+ vList=mine;
+ $("vbody").innerHTML=`<div class="vhead"><h2>${esc(p.name)}</h2><p class="hint">${mine.length?`${mine.length} הטבות פעילות · ${esc(types.join(" · "))}`:"עוד אין הטבות. הן יופיעו כאן אחרי הסנכרון."}</p></div>`+Object.keys(cats).map(c=>`<h3 class="vcat">${esc(c)} <span>${cats[c].length}</span></h3><div class="list flush">${cats[c].map(b=>`<button type="button" class="it pc-${esc(b.program)}" data-v3="${mine.indexOf(b)}"><div><h3>${esc(b.merchant)}</h3><div class="m">${esc(b.title||b.details||"")}</div><div class="tps">${tpill(b.type)}${b.validUntil?`<span class="more">עד ${esc(fmtDate(b.validUntil))}</span>`:""}</div></div><div class="best"><b>${esc(b.discount)}</b></div></button>`).join("")}</div>`).join("");
+ v3.rx=-8;v3.ry=-18;v3.flip=0;apply3d();$("viewer").showModal();$("viewer").scrollTop=0}
+let vList=[];
+$("wallet").addEventListener("click",e=>{if(e.target.closest(".tog"))return;const c=e.target.closest("[data-open]");if(c)openViewer(c.dataset.open)});
+$("wallet").addEventListener("keydown",e=>{const c=e.target.closest("[data-open]");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openViewer(c.dataset.open)}});
+const sc=$("scene");
+sc.addEventListener("pointerdown",e=>{v3.drag=[e.clientX,e.clientY,v3.rx,v3.ry];v3.moved=0;sc.setPointerCapture(e.pointerId);$("card3d").classList.add("live")});
+sc.addEventListener("pointermove",e=>{if(!v3.drag)return;const dx=e.clientX-v3.drag[0],dy=e.clientY-v3.drag[1];v3.moved=Math.max(v3.moved,Math.abs(dx)+Math.abs(dy));v3.ry=v3.drag[3]+dx*.6;v3.rx=Math.max(-60,Math.min(60,v3.drag[2]-dy*.5));apply3d()});
+const end=()=>{if(!v3.drag)return;$("card3d").classList.remove("live");if(v3.moved<6){v3.flip+=180}else{v3.ry=Math.round(v3.ry/180)*180===0?v3.ry:v3.ry}v3.drag=null;apply3d()};
+sc.addEventListener("pointerup",end);sc.addEventListener("pointercancel",end);
+addEventListener("deviceorientation",e=>{if(!$("viewer").open||v3.drag||e.beta==null)return;v3.gx=Math.max(-20,Math.min(20,(e.beta-45)*.5));v3.gy=Math.max(-25,Math.min(25,e.gamma*.6));apply3d()});
+$("vclose").addEventListener("click",()=>$("viewer").close());$("vback").addEventListener("click",()=>$("viewer").close());
+$("vbody").addEventListener("click",e=>{const b=e.target.closest("[data-v3]");if(b){const x=vList[+b.dataset.v3];if(x)openSheet(x.merchant,[x])}});
+// hero card tilt
+{const st=$("stack");st.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||e.buttons){const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$("hero").style.transform=`rotateY(${x*18}deg) rotateX(${-y*14}deg)`}});
+ st.addEventListener("pointerleave",()=>{$("hero").style.transform=""})}
 chips();renderWallet();renderAll();show(["near","all","credits","wallet","info"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
 fetch("benefits.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
  B=(Array.isArray(j.benefits)?j.benefits:[]).filter(b=>b&&typeof b.merchant==="string"&&typeof b.program==="string");
