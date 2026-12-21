@@ -224,9 +224,12 @@ function show(v){document.querySelectorAll(".tabs button").forEach(b=>b.setAttri
 document.querySelector(".tabs").addEventListener("click",e=>{const v=e.target.closest("button")?.dataset.v;if(v)show(v)});
 document.querySelector(".secbtn").addEventListener("click",()=>show("info"));
 $("guideBtn").addEventListener("click",()=>show("help"));
-const otherLang=()=>({he:"en",en:"ru",ru:"he"})[window.LANG]||"en";
-$("langBtn").textContent=({he:"EN",en:"RU",ru:"עב"})[window.LANG]||"EN";$("pickLang").textContent=({he:"English",en:"Русский",ru:"עברית"})[window.LANG]||"English";
-$("langBtn").addEventListener("click",()=>window.setLang?.(otherLang()));$("pickLang").addEventListener("click",()=>window.setLang?.(otherLang()));
+const LBL={he:"עב",en:"EN",ru:"RU"};
+$("langBtn").textContent="🌐 "+(LBL[window.LANG]||"עב");$("langBtn").setAttribute("aria-label","Language / שפה / Язык");$("pickLang").textContent="🌐 "+({he:"עברית",en:"English",ru:"Русский"}[window.LANG]||"עברית");
+document.querySelectorAll("#langdlg [data-l]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.l===window.LANG);b.addEventListener("click",()=>{$("langdlg").close();if(b.dataset.l!==window.LANG)window.setLang?.(b.dataset.l)})});
+const openLang=()=>$("langdlg").showModal();
+$("langBtn").addEventListener("click",openLang);$("pickLang").addEventListener("click",openLang);
+$("langClose").addEventListener("click",()=>$("langdlg").close());
 $("replayPick").addEventListener("click",()=>openPicker());
 $("chips").addEventListener("click",e=>{const c=e.target.closest("button")?.dataset.c;if(c){cat=c;chips();renderAll()}});
 $("loc").addEventListener("click",locate);

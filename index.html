@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07090c">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
-<link rel="stylesheet" href="styles.css?v=7c74c459ec">
+<link rel="stylesheet" href="styles.css?v=569abef05b">
 </head>
 <body>
 <header class="top">
@@ -146,11 +146,16 @@
 <dialog id="pick" class="pickdlg"><div class="pickhead"><button type="button" class="hbtn plang" id="pickLang">English</button><span class="logo big" aria-hidden="true"></span><h2>אילו כרטיסים יש לך?</h2><p class="hint">בחר את כרטיסי האשראי והמועדונים שלך, ונראה לך רק את ההטבות שלך. הבחירה נשמרת רק בטלפון שלך, בלי הרשמה ובלי סיסמאות.</p></div><div id="pickBody"></div><button id="pickGo" class="cta" type="button" disabled>בחר לפחות כרטיס אחד</button></dialog>
 <dialog id="viewer" class="viewer"><button id="vback" class="vback" type="button">‹ חזרה לארנק</button><div class="scene" id="scene"><div class="card3d" id="card3d"><div class="face front3" id="f-front"></div><div class="face back3" id="f-back"></div></div></div><p class="hint center">גרור כדי לסובב · הקש כדי להפוך · הטה את הטלפון</p><div id="vbody" class="vbody"></div><button id="vclose" class="close" type="button">סגור</button></dialog>
 <div id="lockscr" class="lockscr" hidden><div class="lk"><div class="lkicon"></div><h2>האפליקציה נעולה</h2><p id="lockMsg" class="hint"></p><button id="lockBtn" type="button" class="cta">פתח בטביעת אצבע</button></div></div>
+<dialog id="langdlg" class="langdlg" aria-label="Language"><div data-raw><h2>שפה · Language · Язык</h2>
+<button type="button" class="lopt" data-l="he"><b>עברית</b><span>Hebrew</span></button>
+<button type="button" class="lopt" data-l="en"><b>English</b><span>אנגלית</span></button>
+<button type="button" class="lopt" data-l="ru"><b>Русский</b><span>רוסית · Russian</span></button>
+<button type="button" id="langClose" class="ghost">✕</button></div></dialog>
 <dialog id="alert" class="alert"><div class="bell" aria-hidden="true"></div><div id="alertBody"></div><button id="alertOk" class="cta" type="button">הבנתי</button></dialog>
 <dialog id="sheet" class="sheet"><div id="sheetBody"></div><button id="close" class="close" type="button">סגור</button></dialog>
 
 <script src="vendor/leaflet/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
 <script src="i18n.js?v=9e2a39acd4"></script>
-<script src="app.js?v=3a48223deb"></script>
+<script src="app.js?v=57f352ac4e"></script>
 </body>
 </html>
