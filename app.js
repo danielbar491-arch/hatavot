@@ -262,7 +262,10 @@ function infoHtml(f){if(!f)return"";const t=telUrl(f.phone),w=safeUrl(f.web);
  return `<div class="sinfo"><h4>פרטי הסניף</h4>${f.addr?`<p><b>כתובת</b> ${esc(f.addr)}</p>`:""}${f.hours?`<p><b>שעות</b> <span data-raw>${esc(hoursHe(f.hours))}</span></p>`:"<p class=\"m\">אין שעות פתיחה במפה לסניף הזה.</p>"}
  <div class="srow">${t?`<a class="nbtn" href="${esc(t)}">חייג</a>`:""}${w?`<a class="nbtn" href="${esc(w)}" target="_blank" rel="noopener noreferrer">אתר החנות</a>`:""}</div>${f.lat?navLinks(f.lat,f.lon):""}</div>`}
 // ---- places: server-built malls.json / branches.json first, live map server as backup ----
-let PLACES=null,curMallDir=null;
+let PLACES=null,curMallDir=null,pkLayer=null;
+const mallName=m=>m.n+(m.c&&!m.n.includes(m.c)?" · "+m.c:"");
+function drawParking(m){if(!map||typeof L==="undefined")return;if(!pkLayer)pkLayer=L.layerGroup().addTo(map);pkLayer.clearLayers();
+ for(const p of (m?.pk||[]))L.marker([+p[0],+p[1]],{icon:L.divIcon({className:"pkmk",html:"P",iconSize:[22,22]}),title:p[2]||"חניון"}).addTo(pkLayer)}
 async function places(){if(PLACES)return PLACES;
  const g=async f=>{try{const r=await fetch(f,{cache:"no-cache"});return r.ok?await r.json():null}catch{return null}};
  const [m,b]=await Promise.all([g("malls.json"),g("branches.json")]);
@@ -315,7 +318,7 @@ $("privClear")?.addEventListener("click",()=>{store.set("privB",null);location.r
 function locate(){
  if(!navigator.geolocation){$("nstat").textContent="המכשיר לא תומך באיתור מיקום.";return}
  $("nstat").textContent="מאתר מיקום...";$("loc").disabled=true;document.body.classList.add("scanning");
- curMallDir=null;if($("mallInfo"))$("mallInfo").hidden=true;navigator.geolocation.getCurrentPosition(p=>nearAt(p.coords.latitude,p.coords.longitude),()=>{document.body.classList.remove("scanning");$("loc").disabled=false;$("nstat").textContent="אין הרשאת מיקום. לחץ על סמל המנעול בשורת הכתובת > הרשאות > מיקום > אפשר. אפשר גם לבחור קניון."},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
+ curMallDir=null;pkLayer?.clearLayers();if($("mallInfo"))$("mallInfo").hidden=true;navigator.geolocation.getCurrentPosition(p=>nearAt(p.coords.latitude,p.coords.longitude),()=>{document.body.classList.remove("scanning");$("loc").disabled=false;$("nstat").textContent="אין הרשאת מיקום. לחץ על סמל המנעול בשורת הכתובת > הרשאות > מיקום > אפשר. אפשר גם לבחור קניון."},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
 async function nearAt(la,lo,label,rad){
   document.body.classList.add("scanning");$("loc").disabled=true;
   lastLL=[la,lo];renderAbroad(!inIsrael(la,lo));
@@ -336,7 +339,8 @@ async function nearAt(la,lo,label,rad){
 }
 const MALLS=["עזריאלי תל אביב","דיזנגוף סנטר","רמת אביב","קניון איילון","ביג פאשן גלילות","שרונה מרקט","גינדי TLV","קניון מלחה","ממילא","גרנד קניון חיפה","קניון חוצות המפרץ","גרנד קניון באר שבע","עזריאלי ראשונים","קניון הזהב","קניון רננים","שבעת הכוכבים","ארנה הרצליה","קניון עופר גרנד","קניון סביונים","קניון הדר","עזריאלי חולון","קניון הקריון","קניון נתניה","עזריאלי מודיעין","ביג אילת","קניון סירקין","קניון הנגב"];
 function mallCard(m){const el=$("mallInfo");if(!el)return;const y=+m.y,x=+m.x,n=encodeURIComponent(m.n),t=telUrl(m.p),w=safeUrl(m.w);
- el.hidden=false;el.innerHTML=`<div class="mi-h"><span class="mi-ic" aria-hidden="true">🏬</span><div><h3>${esc(m.n)}</h3>${m.a||m.c?`<p>${esc(m.a||m.c)}</p>`:""}</div><button type="button" class="ghost mi-x" id="mallX" aria-label="סגור">✕</button></div>
+ const pk=m.pk||[];const feeTxt=f=>f===1?"בתשלום":f===0?"חינם":"";
+ el.hidden=false;el.innerHTML=`<div class="mi-h"><span class="mi-ic" aria-hidden="true">🏬</span><div><h3>${esc(mallName(m))}</h3>${m.a||m.c?`<p>${esc(m.a&&m.c&&!m.a.includes(m.c)?m.a+", "+m.c:(m.a||m.c))}</p>`:""}</div><button type="button" class="ghost mi-x" id="mallX" aria-label="סגור">✕</button></div>
  ${m.h?`<p class="mi-row"><b>שעות</b> <span data-raw>${esc(hoursHe(m.h))}</span></p>`:""}
  <p class="mi-l">דרכי הגעה</p><div class="mi-go">
  <a class="nbtn" href="https://waze.com/ul?ll=${y},${x}&navigate=yes" target="_blank" rel="noopener noreferrer">🚗 Waze</a>
@@ -345,12 +349,13 @@ function mallCard(m){const el=$("mallInfo");if(!el)return;const y=+m.y,x=+m.x,n=
  <a class="nbtn" href="https://moovitapp.com/?to=${n}&tll=${y}_${x}&lang=he" target="_blank" rel="noopener noreferrer">🚍 Moovit</a>
  <a class="nbtn" href="https://www.google.com/maps/dir/?api=1&destination=${y},${x}&travelmode=walking" target="_blank" rel="noopener noreferrer">🚶 ברגל</a>
  </div>${t||w?`<div class="mi-go">${t?`<a class="nbtn" href="${esc(t)}">📞 חייג לקניון</a>`:""}${w?`<a class="nbtn" href="${esc(w)}" target="_blank" rel="noopener noreferrer">🌐 אתר הקניון</a>`:""}</div>`:""}
+ <p class="mi-l">🅿️ חניה</p>${pk.length?`<div class="pklist">${pk.map(p=>`<a class="pkrow" href="https://waze.com/ul?ll=${+p[0]},${+p[1]}&navigate=yes" target="_blank" rel="noopener noreferrer"><span class="pkic" aria-hidden="true">P</span><span><b>${esc(p[2]||(p[5]==="underground"?"חניון תת-קרקעי":p[5]==="multi-storey"?"חניון קומות":"חניון"))}</b><small>${[distTxt(p[6]),feeTxt(p[3]),p[4]?p[4]+" מקומות":""].filter(Boolean).join(" · ")}</small></span><em>ניווט</em></a>`).join("")}</div><p class="hint">החניונים מסומנים במפה באות P.</p>`:`<p class="hint">אין חניון רשום במפה ליד המתחם. כדאי לבדוק באתר הקניון.</p>`}
  <p class="hint">החנויות עם הטבה בתוך המתחם מסומנות במפה וברשימה למטה.</p><div class="mi-go"><a class="nbtn" href="https://www.google.com/maps/search/${n}/@${y},${x},17z" target="_blank" rel="noopener noreferrer">🔎 הקניון ב-Google Maps</a></div>`}
 $("mallInfo")?.addEventListener("click",e=>{if(e.target.closest("#mallX")){$("mallInfo").hidden=true}});
 let MALLSHOPS=null;
 async function mallDir(m){try{if(!MALLSHOPS){const r=await fetch("mallshops.json",{cache:"no-cache"});MALLSHOPS=r.ok?(await r.json()).shops:[]}}catch{MALLSHOPS=[]}
  const P=await places();const k=P.malls.indexOf(m);return k>=0?(MALLSHOPS[k]||[]):[]}
-function openMall(m){$("malldlg").close();$("mallMsg").textContent="";show("near");mallCard(m);mallDir(m).then(d=>{curMallDir=d;return nearAt(+m.y,+m.x,m.n,250)}).then(()=>{if(map){map.setView([+m.y,+m.x],17)}})}
+function openMall(m){$("malldlg").close();$("mallMsg").textContent="";show("near");mallCard(m);mallDir(m).then(d=>{curMallDir=d;return nearAt(+m.y,+m.x,mallName(m),250)}).then(()=>drawParking(m)).then(()=>{if(map){map.setView([+m.y,+m.x],17)}})}
 async function findMall(name){const st=$("mallMsg");const P=await places();const q=norm(name);
  const hit=P.malls.find(m=>norm(m.n)===q)||P.malls.find(m=>norm(m.n).includes(q)||norm(m.en).includes(q));
  if(hit){openMall(hit);return}
@@ -364,7 +369,7 @@ async function listMalls(){const P=await places();const q=norm($("mallQ").value)
  if(!P.malls.length){$("mallList").innerHTML=MALLS.filter(m=>!q||norm(m).includes(q)).map(m=>`<button type="button" data-mall="${esc(m)}">${esc(m)}</button>`).join("");return}
  let L2=P.malls.filter(m=>!q||norm(m.n).includes(q)||norm(m.en).includes(q)||norm(m.c).includes(q));
  if(lastLL)L2=L2.map(m=>({...m,d:dist(lastLL[0],lastLL[1],m.y,m.x)})).sort((p,r)=>p.d-r.d);
- $("mallList").innerHTML=L2.slice(0,60).map(m=>`<button type="button" data-mallk="${P.malls.indexOf(P.malls.find(z=>z.n===m.n&&z.y===m.y))}"><b>${esc(m.n)}</b>${m.c?`<small>${esc(m.c)}</small>`:""}${m.d!=null?`<small>${distTxt(m.d)}</small>`:""}</button>`).join("")||`<p class="hint">לא נמצא. לחץ חפש כדי לחפש במפה.</p>`}
+ $("mallList").innerHTML=L2.slice(0,60).map(m=>`<button type="button" data-mallk="${P.malls.indexOf(P.malls.find(z=>z.n===m.n&&z.y===m.y))}"><b>${esc(m.n)}</b><small>${esc([m.c&&!m.n.includes(m.c)?m.c:"",m.d!=null?distTxt(m.d):""].filter(Boolean).join(" · "))}</small></button>`).join("")||`<p class="hint">לא נמצא. לחץ חפש כדי לחפש במפה.</p>`}
 $("mallBtn").addEventListener("click",()=>{$("mallQ").value="";listMalls();$("malldlg").showModal()});
 $("mallQ").addEventListener("input",listMalls);
 $("malldlg").addEventListener("click",async e=>{const k=e.target.closest("[data-mallk]");if(k){openMall((await places()).malls[+k.dataset.mallk]);return}

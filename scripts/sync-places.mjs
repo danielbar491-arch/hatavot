@@ -45,7 +45,7 @@ const malls = mallEls.map(e => { const t = e.tags || {}; return { ...info(e), en
   .filter(m => m.y && m.n && !(m.x > 35.57 && m.y < 32.70)).sort((a, b) => a.n.localeCompare(b.n, "he"));
 
 // 1b) City for every mall (nearest town when the mall has no addr:city) and parking nearby
-const placeEls = await overpass(`[out:json][timeout:120];node["place"~"^(city|town|village)$"]["name"](${BBOX});out tags;`);
+const placeEls = await overpass(`[out:json][timeout:120];node["place"~"^(city|town|village)$"]["name"](${BBOX});out body;`);
 const towns = placeEls.map(e => ({ n: (e.tags || {})["name:he"] || (e.tags || {}).name, y: e.lat, x: e.lon, big: /city|town/.test((e.tags || {}).place) })).filter(t => t.n && t.y);
 const parkEls = await overpass(`[out:json][timeout:200];nwr["amenity"="parking"](${BBOX});out center tags;`);
 const parks = parkEls.map(e => { const t = e.tags || {}; const [y, x] = ll(e);
