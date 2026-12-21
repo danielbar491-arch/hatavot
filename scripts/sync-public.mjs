@@ -17,7 +17,8 @@ const CAT = [[/אופנ|הלבש|נעל|תכשיט|שוברי אופנה/, "או
 const catOf = (...s) => { const t = s.join(" "); for (const [r, c] of CAT) if (r.test(t)) return c; return "בית"; };
 function merchantFrom(title) {
   const t = clean(title);
-  const k = known.find(m => m.length > 2 && t.includes(m));
+  const he = c => /[\u0590-\u05FFA-Za-z0-9]/.test(c || "");
+  const k = known.find(m => { if (m.length < 3) return false; const i = t.indexOf(m); return i > -1 && !he(t[i - 1]) && !he(t[i + m.length]); });
   if (k) return k;
   return clean(t.replace(/^(תו|שובר|כרטיס)( קנייה| דיגיטלי| מתנה)?( בשווי)? ?\d*[\s₪]*(ל?רשת( חנויות)?|ל?רשתות|ב?חנויות|ל-|ב-|ל|ב)?\s*/, "")) || t;
 }
@@ -27,22 +28,6 @@ function voucher(title, pay) { // "...בשווי 200 ₪..." + paid 150
   return null;
 }
 const sources = {
-  async paisplus(page) {
-    await page.goto("https://www.paisplus.co.il/", { waitUntil: "networkidle", timeout: 90000 });
-    await autoScroll(page);
-    const rows = await page.$$eval(".card-content", els => els.map(e => ({ t: e.querySelector(".card-title")?.innerText || "", s: e.querySelector(".card-sub-title")?.innerText || "", p: e.querySelector(".price-number")?.innerText || "" })));
-    return rows.filter(r => r.t).map(r => { const m = merchantFrom(r.t); const v = voucher(r.t, r.p);
-      return { program: "paisplus", merchant: m, title: clean(r.t + (r.s ? ", " + r.s : "")), discount: v ? v.discount : clean(r.p), value: v ? v.value : 0, type: "voucher", category: catOf(r.t, r.s),
-        howToRedeem: "קונים את התו באתר פיס פלוס ומממשים ברשת.", source: "פיס פלוס", url: "https://www.paisplus.co.il/", online: false }; });
-  },
-  async hot(page) {
-    await page.goto("https://www.hot.co.il/%D7%93%D7%A3_%D7%94%D7%91%D7%99%D7%AA", { waitUntil: "networkidle", timeout: 90000 });
-    await autoScroll(page);
-    const rows = await page.$$eval(".bottom", els => els.map(e => ({ t: e.querySelector(".title")?.innerText || "", p: e.querySelector(".price")?.innerText || "", d: e.querySelector(".bottom-details")?.innerText || "" })));
-    return rows.filter(r => r.t && r.p).map(r => { const pc = num((r.p.match(/(\d+)\s*%/) || [])[1]);
-      return { program: "hot", merchant: merchantFrom(r.t), title: clean(r.t), discount: clean(r.p), value: pc, type: "voucher", category: catOf(r.t),
-        details: clean(r.d), stacking: /כפל/.test(r.d) ? clean(r.d) : "", howToRedeem: "רוכשים באתר מועדון הוט.", source: "מועדון הוט", url: "https://www.hot.co.il/", online: false }; });
-  },
   async corporate(page) {
     const ids = [83, 85, 82, 86, 84, 16, 19, 20, 21, 51, 5, 8, 15, 10, 14, 11, 9, 68, 36, 34, 33, 37, 42, 43, 26, 27];
     const out = [];
@@ -54,8 +39,10 @@ const sources = {
         for (const r of rows) {
           if (!r.t) continue;
           const pay = (r.r.match(/₪\s*([\d.,]+)/) || [])[1], worth = (r.r.match(/(?:בשווי|במקום)\s*₪\s*([\d.,]+)/) || [])[1];
-          const p = num(pay), w = num(worth); const pct = p && w && p < w ? Math.round((1 - p / w) * 100) : 0;
-          out.push({ program: "corporate", merchant: merchantFrom(r.t), title: clean(r.t + " - " + r.r), discount: pct ? `${pct}% (${w} ₪ ב-${p} ₪)` : clean(r.r), value: pct, type: "voucher",
+          const p = num(pay), w = num(worth); let pct = p && w && p < w ? Math.round((1 - p / w) * 100) : 0;
+          const pm = (r.t + " " + r.r).match(/(\d+(?:\.\d+)?)\s*%/); if (!pct && pm) pct = num(pm[1]);
+          if (!pct) continue; // listing without a stated discount
+          out.push({ program: "corporate", merchant: clean(r.t).replace(/^(.{3,40}?)\s+-\s+.*$/, "$1"), title: clean(r.t + " - " + r.r), discount: p && w && p < w ? `${pct}% (${w} ₪ ב-${p} ₪)` : `${pct}% הנחה`, value: pct, type: "voucher",
             category: catOf(cat, r.t), howToRedeem: "רוכשים באתר מועדון Corporate.", source: "מועדון Corporate", url: "https://www.mycorporate.co.il/", online: false });
         }
       } catch (e) { console.log("corporate cat", id, "failed:", e.message.slice(0, 80)); }
