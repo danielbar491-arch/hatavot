@@ -74,6 +74,7 @@ const KINDS={credit:"זיכוי",buyme:"BuyMe",gift:"כרטיס מתנה",vouche
 let CARDS={},B=[],cat="הכל",off=new Set(store.get("off",[])),map,layer,me,stores=[];
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const fmtDate=s=>s?s.split("-").reverse().join("/"):"";
+let LAST_SYNC="";
 const active=()=>B.filter(b=>!off.has(b.program)&&(!b.validUntil||b.validUntil>=today()));
 const byValue=(a,b)=>(b.value||0)-(a.value||0);
 function dealsFor(names){const ns=names.map(norm).filter(n=>n.length>1);if(!ns.length)return[];
@@ -101,13 +102,21 @@ const ym=()=>today().slice(0,7);
 function savedSum(pfx){return saved.filter(s=>s.date.startsWith(pfx)).reduce((t,s)=>t+s.saved,0)}
 function renderSaved(){const e=$("savebox");if(!e)return;const m=savedSum(ym()),y=savedSum(today().slice(0,4));
  e.innerHTML=`<div class="sv"><b>${esc(nis(m))}</b><span>חסכת החודש</span></div><div class="sv"><b>${esc(nis(y))}</b><span>חסכת השנה</span></div><div class="sv"><b>${saved.length}</b><span>פעמים שמימשת הטבה</span></div>`;
- const s=$("st-s");if(s)s.textContent=nis(m)}
+ const s=$("st-s");if(s)s.textContent=nis(m);
+ const dd=$("savedetail");if(!dd)return;const mm=saved.filter(x=>x.date.startsWith(ym()));const by={};mm.forEach(x=>{const n=srcNameP(x.program);by[n]=(by[n]||0)+x.saved});
+ const rows=Object.entries(by).sort((p,q)=>q[1]-p[1]);
+ dd.innerHTML=(rows.length?`<h3>החודש לפי כרטיס</h3><div class="sbars">${rows.map(([n,v])=>`<div class="sbar"><span>${esc(n)}</span><i data-w="${Math.max(6,Math.round(v/rows[0][1]*100))}"></i><b>${esc(nis(v))}</b></div>`).join("")}</div>`:"")+
+ (saved.length?`<h3>מימושים אחרונים</h3><div class="shist">${saved.map((x,k)=>[x,k]).slice(-8).reverse().map(([x,k])=>`<div class="sh"><div><b>${esc(x.store)}</b><span class="m">${esc(fmtDate(x.date))} · ${esc(srcNameP(x.program))} · קנייה של ${esc(nis(x.amount))}</span></div><b class="g">${esc(nis(x.saved))}</b><button type="button" class="x" data-sdel="${k}" aria-label="מחק רישום">✕</button></div>`).join("")}</div><p class="hint">החיסכון מחושב לפי תנאי ההטבה וסכום הקנייה שהקלדת, ולכן הוא הערכה.</p>`:"");dd.querySelectorAll("[data-w]").forEach(i=>i.style.setProperty("--w",i.dataset.w+"%"))}
+function srcNameP(p){const q=PROGRAMS.find(z=>z.id===p);return q?q.name:p}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sdel]");if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="בטוח?";return}saved.splice(+b.dataset.sdel,1);store.set("saved",saved);renderSaved()});
 let sheetDeals=[],sheetTitle="";
 function calcPaint(){const amt=+($("calcAmt")?.value||0);
  document.querySelectorAll("#sheetBody .deal").forEach((el,k)=>{const o=el.querySelector(".save");if(!o)return;const v=saveFor(sheetDeals[k],amt);
   o.innerHTML=amt>0?(v===0&&+sheetDeals[k].minSpend>0?`<span>מינימום קנייה ${esc(nis(+sheetDeals[k].minSpend))}</span>`:v!=null?`<span>תחסוך</span> ${esc(nis(v))} · <span>תשלם</span> ${esc(nis(amt-v))}`:"<span>לא ניתן לחשב אוטומטית</span>"):""});
  const best=amt>0?sheetDeals.map((x,k)=>[saveFor(x,amt),k]).filter(z=>z[0]!=null).sort((p,q)=>q[0]-p[0])[0]:null;
  const r=$("calcRes");if(r)r.textContent=best?"הכי משתלם בקנייה הזו: "+srcName(sheetDeals[best[1]])+", חיסכון של "+nis(best[0]):""}
+function trustHtml(x){const d=String(x.seen||LAST_SYNC||"").slice(0,10);if(!d)return"";const age=Math.floor((new Date(today())-new Date(d))/864e5);const ok=age<=14;
+ return `<div class="trust${ok?"":" old"}"><span><span>${ok?"✓ אומת":"⚠ לא אומת לאחרונה"}</span> · <span>${esc(srcName(x))}</span> · <span>עודכן</span> <span>${esc(fmtDate(d))}</span></span><button type="button" class="bad" data-bad>ההטבה לא עבדה?</button></div>`}
 function dealHtml(x,best){const u=safeUrl(x.url);
  return `<div class="deal${best?" top pc-"+esc(x.program):""}">${best?`<div class="crown">ההטבה הכי משתלמת כאן</div>`:""}
  <div class="dh"><div class="v">${esc(x.discount)}</div><button type="button" class="star" data-fav="${esc(fkey(x))}" aria-pressed="${fav.has(fkey(x))}" aria-label="מועדף">★</button><div class="tags">${tpill(x.type)}<span class="pill pc-${esc(x.program)}"><i></i>${esc(srcName(x))}</span></div></div>
@@ -124,7 +133,7 @@ function dealHtml(x,best){const u=safeUrl(x.url);
  ${x.online!=null?`<dt>איפה</dt><dd>${x.online?"בחנות וגם אונליין":"בחנות בלבד"}</dd>`:""}
  ${x.validUntil?`<dt>בתוקף עד</dt><dd>${esc(fmtDate(x.validUntil))}</dd>`:""}
  ${x.source&&x.program!=="other"?`<dt>מקור</dt><dd>${esc(x.source)}</dd>`:""}
- </dl><div class="save" aria-live="polite"></div><button type="button" class="used ghost">מימשתי את ההטבה</button>${u?`<a class="src" href="${esc(u)}" target="_blank" rel="noopener noreferrer">לעמוד ההטבה באתר המקורי</a>`:""}</div>`}
+ </dl>${trustHtml(x)}<div class="save" aria-live="polite"></div><button type="button" class="used ghost">מימשתי את ההטבה</button>${u?`<a class="src" href="${esc(u)}" target="_blank" rel="noopener noreferrer">לעמוד ההטבה באתר המקורי</a>`:""}</div>`}
 function openSheet(title,deals,names,info){
  const cr=creditsFor(names||[title]);
  const types=[...new Set(deals.map(d=>typeName(d.type)))];
@@ -172,7 +181,17 @@ function renderNear(){const q=norm($("q").value);
   f.dataset.n="0";f.tabIndex=0;f.setAttribute("role","button")}
  setPc(b1,withDeals[1]?.deals[0].program);setPc(b2,withDeals[2]?.deals[0].program);
  if(layer){layer.clearLayers();nearData.forEach(x=>L.circleMarker([x.lat,x.lon],{radius:x.deals.length?9:4,color:x.deals.length?"#d9bb7b":"#6b7680",fillColor:x.deals.length?"#c8a96a":"#6b7680",weight:2,fillOpacity:x.deals.length?.95:.5}).on("click",()=>x.deals.length&&openSheet(x.name,x.deals,x.names,x.info)).bindTooltip(x.deals.length?perProg(x.deals).slice(0,2).map(d=>srcName(d)+" "+d.discount).join(" · "):x.name,{permanent:!!x.deals.length,direction:"top",offset:[0,-8],className:x.deals.length?"mtip":"mtip dim"}).addTo(layer))}}
-function stats(){const set=(i,v)=>{const e=$(i);if(e)e.textContent=v};set("st-b",active().length);set("st-p",PROGRAMS.length-off.size);set("st-c",typeof liveCredits==="function"?liveCredits().length:0)}
+document.addEventListener("click",e=>{const b=e.target.closest("#stats [data-go]");if(b)show(b.dataset.go)});
+function renderToday(){const el=$("today");if(!el||!B.length)return;
+ const top=active().filter(x=>x.merchant&&+x.value>0&&x.program!=="other").sort((p,q)=>(+q.value)-(+p.value)).slice(0,12);
+ const doy=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/864e5);const pick=top.length?top[doy%top.length]:null;
+ const soon=liveCredits().filter(c=>{const d=daysLeft(c.exp);return d!=null&&d<=30}).sort((p,q)=>p.exp<q.exp?-1:1)[0];
+ let html="";
+ if(pick)html+=`<button type="button" class="tday rec" data-rec="${esc(pick.merchant)}"><span class="tl">⭐ ההטבה המומלצת להיום</span><b>${esc(pick.discount)} · ${esc(pick.merchant)}</b><span class="m">${esc(srcName(pick))}</span></button>`;
+ if(soon){const d=daysLeft(soon.exp);html+=`<button type="button" class="tday urg" data-go2="credits"><span class="tl">⏰ זיכוי שעומד לפוג</span><b>${esc(nis(soon.amount))} ב${esc(soon.store)}</b><span class="m">${d===0?"פג היום":"נשארו "+d+" ימים"}</span></button>`}
+ el.innerHTML=html;el.hidden=!html}
+document.addEventListener("click",e=>{const r=e.target.closest("[data-rec]");if(r){const m=r.dataset.rec;openSheet(m,active().filter(x=>x.merchant===m));return}const g=e.target.closest("[data-go2]");if(g)show(g.dataset.go2)});
+function stats(){setTimeout(renderToday);const set=(i,v)=>{const e=$(i);if(e)e.textContent=v};set("st-b",active().length);set("st-p",PROGRAMS.length-off.size);set("st-c",typeof liveCredits==="function"?liveCredits().length:0)}
 function renderWallet(){stats();const cnt={};B.forEach(b=>cnt[b.program]=(cnt[b.program]||0)+1);
  $("wallet").innerHTML=PROGRAMS.filter(p=>!store.get("mine",null)||store.get("mine",[]).includes(p.id)).map(p=>`<div class="cc pc-${p.id}${off.has(p.id)?" off":""}" role="button" tabindex="0" data-open="${p.id}" aria-label="הצג את ${esc(p.name)} בתלת-ממד"><label class="tog" aria-label="הצג הטבות של ${esc(p.name)}"><input type="checkbox" data-p="${p.id}" ${off.has(p.id)?"":"checked"}></label><div class="cctop"><span class="ccchip" aria-hidden="true"></span><span>${esc(p.kind)}${p.loadable||topupUrl(p.id)?" · נטען":""}</span></div>${billDays[p.id]?`<span class="ccbill">חיוב בעוד ${nextBill(billDays[p.id]).left} ימים</span>`:""}<div><div class="n">${cnt[p.id]||0}<small>הטבות</small></div><b>${esc(p.name)}</b></div></div>`).join("")+balanceCards()}
 const dist=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*6371e3};
@@ -330,10 +349,37 @@ $("sheetBody").addEventListener("click",e=>{const s=e.target.closest(".star");if
   const v=saveFor(x,amt);if(v==null){$("calcRes").textContent="לא הצלחתי לחשב את החיסכון בהטבה הזו";return}
   saved.push({date:today(),store:String(sheetTitle).slice(0,80),program:x.program,amount:amt,saved:v});saved=saved.slice(-500);store.set("saved",saved);renderSaved();
   u.textContent="נרשם! חסכת "+nis(v);u.disabled=true}});
+$("sheetBody").addEventListener("click",e=>{const b=e.target.closest("[data-bad]");if(!b)return;const k=[...document.querySelectorAll("#sheetBody .deal")].indexOf(b.closest(".deal"));const x=sheetDeals[k];if(!x)return;
+ const body=`חנות: ${sheetTitle}\nמקור: ${srcName(x)}\nההטבה: ${x.discount||""} ${x.title||""}\nעודכן: ${x.seen||LAST_SYNC}\n\nמה קרה? (למשל: הקופה לא הכירה, ההטבה הסתיימה)\n`;
+ const u=FB_URL+"?labels=deal-report&title="+encodeURIComponent(`[הטבה לא עבדה] ${sheetTitle} - ${srcName(x)}`.slice(0,120))+"&body="+encodeURIComponent(body);
+ window.open(u,"_blank","noopener,noreferrer");b.textContent="תודה! נפתח דף הדיווח";b.disabled=true});
 $("sheetBody").addEventListener("click",async e=>{const c=e.target.closest(".code");if(!c)return;try{await navigator.clipboard.writeText(c.dataset.code);c.lastChild.textContent=" · הועתק"}catch{c.lastChild.textContent=" · העתק ידנית"}});
 $("close").addEventListener("click",()=>$("sheet").close());
 $("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))$("sheet").close()});
 
+
+// ---- receipt photos: IndexedDB on this device only ----
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open("kardio",1);r.onupgradeneeded=()=>r.result.createObjectStore("photos");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function photoTx(mode,fn){const db=await idb();return new Promise((ok,no)=>{const t=db.transaction("photos",mode),s=t.objectStore("photos");const r=fn(s);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})}
+const photoPut=(id,u)=>photoTx("readwrite",s=>s.put(u,id));
+const photoGet=id=>photoTx("readonly",s=>s.get(id)).catch(()=>null);
+const photoDel=id=>photoTx("readwrite",s=>s.delete(id)).catch(()=>{});
+async function photoAll(){const out={};for(const c of credits)if(c.photo){const u=await photoGet(c.id);if(u)out[c.id]=u}return out}
+function shrinkImg(f){return new Promise((ok,no)=>{if(!/^image\//.test(f.type)||f.size>25e6)return no(new Error("bad"));const u=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{const k=Math.min(1,1100/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);ok(cv.toDataURL("image/jpeg",.72))};
+ im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("img"))};im.src=u})}
+// ---- encrypted backup: PBKDF2-SHA256 (310k) + AES-256-GCM, all in the browser ----
+const b64e=u=>{let s="";const a=new Uint8Array(u);for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(s)};
+const unb64e=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
+async function pwKey(pw,salt){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function encJSON(obj,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await pwKey(pw,salt),new TextEncoder().encode(JSON.stringify(obj)));return{app:"hatavot",enc:1,kdf:"PBKDF2-SHA256-310000",alg:"AES-256-GCM",salt:b64e(salt),iv:b64e(iv),data:b64e(ct)}}
+async function decJSON(j,pw){const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64e(j.iv)},await pwKey(pw,unb64e(j.salt)),unb64e(j.data));return JSON.parse(new TextDecoder().decode(pt))}
+function askPw(mode,err){return new Promise(res=>{const d=$("pwdlg");$("pwErr").textContent=err||"";$("pwIn").value="";$("pwIn2").value="";
+ const nw=mode==="new";$("pwTitle").textContent=nw?"לנעול את הגיבוי בסיסמה?":"הגיבוי נעול בסיסמה";$("pwHint").textContent=nw?"מומלץ. בלי הסיסמה אף אחד לא יוכל לפתוח את הקובץ. שים לב: אם תשכח אותה, אי אפשר לשחזר.":"הקלד את הסיסמה שבחרת כשגיבית.";
+ $("pwIn2").hidden=!nw;$("pwSkip").hidden=!nw;$("pwIn").autocomplete=nw?"new-password":"current-password";
+ const done=v=>{d.close();$("pwForm").onsubmit=$("pwSkip").onclick=$("pwCancel").onclick=null;res(v)};
+ $("pwForm").onsubmit=e=>{e.preventDefault();const p=$("pwIn").value;if(p.length<4){$("pwErr").textContent="לפחות 4 תווים";return}if(nw&&p!==$("pwIn2").value){$("pwErr").textContent="הסיסמאות לא תואמות";return}done(p)};
+ $("pwSkip").onclick=()=>done("");$("pwCancel").onclick=()=>done(null);d.showModal();$("pwIn").focus()})}
 // ---- credits (stored only on this device) ----
 let credits=store.get("credits",[]).filter(c=>c&&typeof c.store==="string");
 const askPersist=()=>{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}};
@@ -342,35 +388,49 @@ const nis=n=>"₪"+Number(n||0).toLocaleString("he-IL",{maximumFractionDigits:2}
 const daysLeft=d=>d?Math.ceil((new Date(d+"T23:59:59")-new Date())/864e5):null;
 const liveCredits=()=>credits.filter(c=>c.amount>0&&(daysLeft(c.exp)??1)>=0);
 function creditsFor(names){const ns=names.map(norm).filter(n=>n.length>1);return liveCredits().filter(c=>{const m=norm(c.store);return m.length>1&&ns.some(n=>n.includes(m)||m.includes(n))})}
+function cStatus(c){const d=daysLeft(c.exp);if(!(c.amount>0))return["used","מומש"];if(d!=null&&d<0)return["expired","פג תוקף"];if(c.orig&&c.amount<c.orig)return["partial","מומש חלקית"];return["active","פעיל"]}
+function creditHtml(c){const d=daysLeft(c.exp);const [st,stl]=cStatus(c);const cls=st==="expired"||st==="used"?" expired":d!=null&&d<=30?" soon":"";
+ return `<div class="credit${cls}" data-id="${esc(c.id)}"><div><h3>${c.kind&&c.kind!=="credit"?`<span class="ckind">${esc(KINDS[c.kind]||"")}</span> `:""}${esc(c.store)} <span class="cst st-${st}">${stl}</span></h3><div class="m">${c.exp?(d<0?"פג תוקף ב-"+esc(fmtDate(c.exp)):"בתוקף עד "+esc(fmtDate(c.exp))+(d<=30?` · נשארו ${d} ימים`:"")):"ללא תאריך תפוגה"}${c.note?" · "+esc(c.note):""}</div>${c.uses&&c.uses.length?`<div class="m uses">${c.uses.slice(-3).map(u=>`${esc(fmtDate(u.d))}: ${esc(nis(u.v))}`).join(" · ")}</div>`:""}</div><div class="amt">${esc(nis(c.amount))}${c.orig&&c.orig!==c.amount?`<small>מתוך ${esc(nis(c.orig))}</small>`:""}</div><div class="cact">${st==="active"||st==="partial"?`<button type="button" data-a="use">ניצלתי חלק</button><button type="button" data-a="all">ניצלתי הכל</button>`:""}${c.photo?`<button type="button" data-a="pic">📷 הפתק</button>`:`<label class="ghost addpic">📷 הוסף צילום<input type="file" accept="image/*" capture="environment" data-pic hidden></label>`}<button type="button" data-a="del">מחק</button></div></div>`}
 function renderCredits(){setTimeout(stats);
- const list=[...credits].sort((a,b)=>(a.exp||"9")<(b.exp||"9")?-1:1);
- $("clist").innerHTML=list.length?list.map(c=>{const d=daysLeft(c.exp);const cls=d!=null&&d<0?" expired":d!=null&&d<=30?" soon":"";
-  return `<div class="credit${cls}" data-id="${esc(c.id)}"><div><h3>${c.kind&&c.kind!=="credit"?`<span class="ckind">${esc(KINDS[c.kind]||"")}</span> `:""}${esc(c.store)}</h3><div class="m">${c.exp?(d<0?"פג תוקף":"בתוקף עד "+esc(fmtDate(c.exp))+(d<=30?` · נשארו ${d} ימים`:"")):"ללא תאריך תפוגה"}${c.note?" · "+esc(c.note):""}</div></div><div class="amt">${esc(nis(c.amount))}</div><div class="cact"><button type="button" data-a="use">ניצלתי חלק</button><button type="button" data-a="del">מחק</button></div></div>`}).join(""):`<div class="empty">עוד אין זיכויים. הוסף את הראשון למעלה.</div>`;
+ const list=[...credits].sort((a,b)=>(a.exp||"9")<(b.exp||"9")?-1:1);const live=list.filter(c=>{const s=cStatus(c)[0];return s==="active"||s==="partial"}),arch=list.filter(c=>!live.includes(c));
+ $("clist").innerHTML=live.length?live.map(creditHtml).join(""):`<div class="empty">עוד אין זיכויים פעילים. הוסף את הראשון כאן למעלה.</div>`;
+ $("carch").hidden=!arch.length;$("carchList").innerHTML=arch.map(creditHtml).join("");
  const soon=liveCredits().filter(c=>{const d=daysLeft(c.exp);return d!=null&&d<=30});
  $("expiring").hidden=!soon.length;
  if(soon.length)$("expiring").textContent=soon.length===1?`הזיכוי שלך ב${soon[0].store} (${nis(soon[0].amount)}) פג בעוד ${daysLeft(soon[0].exp)} ימים`:`${soon.length} זיכויים פגים בחודש הקרוב. כדאי לנצל.`;
 }
-$("cform").addEventListener("submit",e=>{e.preventDefault();
+$("cform").addEventListener("submit",async e=>{e.preventDefault();
  const c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),store:$("c-store").value.trim().slice(0,60),amount:Math.max(0,parseFloat($("c-amount").value)||0),exp:$("c-exp").value||"",note:$("c-note").value.trim().slice(0,120),kind:$("c-kind").value,added:today()};
- if(!c.store||!c.amount)return;credits.push(c);saveCredits();e.target.reset();renderCredits();renderNear()});
-$("clist").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;const id=b.closest(".credit").dataset.id,c=credits.find(x=>x.id===id);if(!c)return;
- if(b.dataset.a==="del"){if(b.dataset.sure){credits=credits.filter(x=>x!==c)}else{b.dataset.sure=1;b.textContent="בטוח? לחץ שוב";return}}
+ if(!c.store||!c.amount)return;c.orig=c.amount;const f=$("c-photo").files[0];
+ if(f){try{await photoPut(c.id,await shrinkImg(f));c.photo=1}catch{}}
+ credits.push(c);saveCredits();e.target.reset();renderCredits();renderNear()});
+["clist","carchList"].forEach(L=>$(L).addEventListener("click",async e=>{const b=e.target.closest("button[data-a]");if(!b)return;const id=b.closest(".credit").dataset.id,c=credits.find(x=>x.id===id);if(!c)return;
+ if(b.dataset.a==="del"){if(b.dataset.sure){credits=credits.filter(x=>x!==c);photoDel(c.id)}else{b.dataset.sure=1;b.textContent="בטוח? לחץ שוב";return}}
+ if(b.dataset.a==="all"){(c.uses=c.uses||[]).push({d:today(),v:c.amount});c.orig=c.orig||c.amount;c.amount=0}
+ if(b.dataset.a==="pic"){const u=await photoGet(c.id);if(u){alertMsg(`<h3>${esc(c.store)}</h3><img class="cpic" alt="צילום הפתק" src="${esc(u)}">`)}return}
  if(b.dataset.a==="use"){const box=b.closest(".credit");if(box.querySelector(".usebox"))return;box.insertAdjacentHTML("beforeend",`<form class="usebox"><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="כמה ניצלת?" aria-label="סכום שנוצל"><button class="ghost" type="submit">עדכן</button></form>`);box.querySelector(".usebox input").focus();return}
- saveCredits();renderCredits();renderNear()});
-$("clist").addEventListener("submit",e=>{e.preventDefault();const box=e.target.closest(".credit"),c=credits.find(x=>x.id===box.dataset.id),v=parseFloat(e.target.querySelector("input").value)||0;if(c){c.amount=Math.max(0,Math.round((c.amount-v)*100)/100);saveCredits();renderCredits();renderNear()}});
+ saveCredits();renderCredits();renderNear()}));
+["clist","carchList"].forEach(L=>$(L).addEventListener("change",async e=>{const i=e.target.closest("[data-pic]");if(!i||!i.files[0])return;const c=credits.find(x=>x.id===i.closest(".credit").dataset.id);if(!c)return;try{await photoPut(c.id,await shrinkImg(i.files[0]));c.photo=1;saveCredits();renderCredits()}catch{}}));
+$("clist").addEventListener("submit",e=>{e.preventDefault();const box=e.target.closest(".credit"),c=credits.find(x=>x.id===box.dataset.id),v=parseFloat(e.target.querySelector("input").value)||0;if(c&&v>0){c.orig=c.orig||c.amount;const used=Math.min(v,c.amount);(c.uses=c.uses||[]).push({d:today(),v:used});c.amount=Math.max(0,Math.round((c.amount-used)*100)/100);saveCredits();renderCredits();renderNear()}});
 const BK=["clubcards","billday","saved","fav","name","topups","mine","off","privB"];
-$("c-export").addEventListener("click",async()=>{const data={app:"hatavot",v:2,date:today(),credits};BK.forEach(k=>{const v=store.get(k,null);if(v!==null)data[k]=v});
- const name="hatavot-backup-"+today()+".json",blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});store.set("lastBackup",Date.now());renderBackupNag();
+$("c-export").addEventListener("click",async()=>{const pw=await askPw("new");if(pw===null)return;let data={app:"hatavot",v:3,date:today(),credits};BK.forEach(k=>{const v=store.get(k,null);if(v!==null)data[k]=v});
+ try{data.photos=await photoAll()}catch{}
+ if(pw)data=await encJSON(data,pw);
+ const name="kardio-backup-"+today()+(pw?"-locked":"")+".json",blob=new Blob([JSON.stringify(data)],{type:"application/json"});store.set("lastBackup",Date.now());renderBackupNag();
 document.querySelector("[data-bk2]")?.addEventListener("click",()=>$("c-export").click());
  try{const file=new File([blob],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(err){if(err&&err.name==="AbortError")return}
  const x=document.createElement("a");x.href=URL.createObjectURL(blob);x.download=name;x.click();setTimeout(()=>URL.revokeObjectURL(x.href),1000)});
-$("c-import").addEventListener("change",async e=>{const f=e.target.files[0];if(!f||f.size>3000000)return;try{const j=JSON.parse(await f.text());const arr=(j.credits||[]).filter(c=>c&&typeof c.store==="string").map(c=>({id:String(c.id||Date.now()),store:String(c.store).slice(0,60),amount:+c.amount||0,exp:/^\d{4}-\d\d-\d\d$/.test(c.exp||"")?c.exp:"",note:String(c.note||"").slice(0,120),added:String(c.added||""),kind:KINDS[c.kind]?c.kind:"credit"}));const typ={clubcards:Array.isArray,saved:Array.isArray,fav:Array.isArray,mine:Array.isArray,off:Array.isArray,billday:x=>x&&typeof x==="object"&&!Array.isArray(x),topups:x=>x&&typeof x==="object"&&!Array.isArray(x),name:x=>typeof x==="string"&&x.length<40,privB:x=>x&&typeof x==="object"&&Array.isArray(x.benefits)};let more=0;BK.forEach(k=>{if(k in j&&typ[k](j[k])){store.set(k,j[k]);more++}});if(more){saveCredits();location.reload();return}const ids=new Set(credits.map(c=>c.id));credits=credits.concat(arr.filter(c=>!ids.has(c.id)));saveCredits();renderCredits();renderNear()}catch{alertMsg("הקובץ לא תקין")}e.target.value=""});
+$("c-import").addEventListener("change",async e=>{const f=e.target.files[0];if(!f||f.size>40000000)return;try{let j=JSON.parse(await f.text());
+ if(j&&j.enc===1){let ok=false;for(let t=0;t<3&&!ok;t++){const p=await askPw("open",t?"סיסמה שגויה, נסה שוב":"");if(p===null){e.target.value="";return}try{j=await decJSON(j,p);ok=true}catch{}}if(!ok){alertMsg("<h3>סיסמה שגויה</h3><p>לא הצלחתי לפתוח את הגיבוי.</p>");e.target.value="";return}}
+ if(j&&j.photos&&typeof j.photos==="object")for(const [k,u] of Object.entries(j.photos))if(typeof u==="string"&&u.startsWith("data:image/jpeg;base64,")&&u.length<4e6)try{await photoPut(String(k).slice(0,40),u)}catch{}const arr=(j.credits||[]).filter(c=>c&&typeof c.store==="string").map(c=>({id:String(c.id||Date.now()),store:String(c.store).slice(0,60),amount:+c.amount||0,exp:/^\d{4}-\d\d-\d\d$/.test(c.exp||"")?c.exp:"",note:String(c.note||"").slice(0,120),added:String(c.added||""),kind:KINDS[c.kind]?c.kind:"credit",orig:+c.orig||undefined,photo:c.photo?1:undefined,uses:Array.isArray(c.uses)?c.uses.slice(-50).map(u=>({d:String(u&&u.d||"").slice(0,10),v:+(u&&u.v)||0})):undefined}));const typ={clubcards:Array.isArray,saved:Array.isArray,fav:Array.isArray,mine:Array.isArray,off:Array.isArray,billday:x=>x&&typeof x==="object"&&!Array.isArray(x),topups:x=>x&&typeof x==="object"&&!Array.isArray(x),name:x=>typeof x==="string"&&x.length<40,privB:x=>x&&typeof x==="object"&&Array.isArray(x.benefits)};const ids=new Set(credits.map(c=>c.id));credits=credits.concat(arr.filter(c=>!ids.has(c.id)));saveCredits();let more=0;BK.forEach(k=>{if(k in j&&typ[k](j[k])){store.set(k,j[k]);more++}});if(more){location.reload();return}renderCredits();renderNear()}catch{alertMsg("הקובץ לא תקין")}e.target.value=""});
 const alerted=new Set();
 function alertMsg(html){$("alertBody").innerHTML=html;if(!$("alert").open)$("alert").showModal()}
 $("alertOk").addEventListener("click",()=>$("alert").close());
 function checkCreditAlerts(){const hits=[];stores.filter(s=>s.dist<=150).forEach(s=>creditsFor(s.names).forEach(c=>{if(!alerted.has(c.id)){alerted.add(c.id);hits.push([s,c])}}));
  if(hits.length){if("vibrate" in navigator)try{navigator.vibrate([80,60,80])}catch{}$("alert").classList.remove("flash");void $("alert").offsetWidth;$("alert").classList.add("flash");alertMsg(`<h3>יש לך זיכוי כאן!</h3>`+hits.map(([s,c])=>`<p><b>${esc(nis(c.amount))}</b> ב${esc(c.store)} · ${esc(s.name)}, ${Math.round(s.dist)} מ' ממך${c.exp?`<br><span class="m">בתוקף עד ${esc(fmtDate(c.exp))}</span>`:""}${c.note?`<br><span class="m">${esc(c.note)}</span>`:""}</p>`).join(""))}}
 renderCredits();
+setTimeout(()=>{if(store.get("expAlert","")===today())return;const s=liveCredits().filter(c=>{const d=daysLeft(c.exp);return d!=null&&d<=7});if(!s.length)return;store.set("expAlert",today());
+ alertMsg(`<h3>זיכויים שעומדים לפוג</h3>`+s.map(c=>`<p><b>${esc(nis(c.amount))}</b> ב${esc(c.store)}<br><span class="m">${daysLeft(c.exp)===0?"פג היום":"נשארו "+daysLeft(c.exp)+" ימים"}</span></p>`).join(""))},1500);
 
 // ---- 3D card viewer ----
 const v3={rx:-8,ry:-18,flip:0,drag:null,moved:0,gx:0,gy:0};
@@ -483,7 +543,7 @@ let hiddenAt=0;document.addEventListener("visibilitychange",()=>{if(document.hid
 chips();renderWallet();renderAll();renderSaved();renderHello();renderClubCards();renderPriv();billBanner();if(!store.get("mine",null))openPicker();show(["near","all","online","credits","wallet","info","guide","feedback","help"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 fetch("benefits.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
- CARDS=j.cards&&typeof j.cards==="object"?j.cards:{};
+ CARDS=j.cards&&typeof j.cards==="object"?j.cards:{};LAST_SYNC=String(j.lastSync||"").slice(0,10);
  B=(Array.isArray(j.benefits)?j.benefits:[]).filter(b=>b&&typeof b.merchant==="string"&&typeof b.program==="string");
  if(privB){const pp=new Set(privB.benefits.map(b=>b.program));B=B.filter(b=>!pp.has(b.program)).concat(privB.benefits);Object.assign(CARDS,privB.cards)}
  const s=$("sync");

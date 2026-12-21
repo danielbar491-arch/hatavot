@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07090c">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
-<link rel="stylesheet" href="styles.css?v=c62d6a197a">
+<link rel="stylesheet" href="styles.css?v=6ccbe48f9f">
 </head>
 <body>
 <header class="top">
@@ -25,6 +25,7 @@
 <main>
   <section id="v-near" class="view on" aria-label="לידי">
     <div id="hello" class="hello"></div>
+    <div id="today" class="today" hidden></div>
     <div id="install" class="install" hidden></div>
     <div id="bknag" class="install" hidden><b>כדאי לגבות את הנתונים</b><p>הזיכויים וכרטיסי המועדון שמורים רק בטלפון. גיבוי שולח קובץ ל-Drive או לוואטסאפ, למקרה שתחליף טלפון.</p><button type="button" class="cta" data-bk>גבה עכשיו</button><button type="button" class="x" data-x aria-label="אחר כך">×</button></div>
     <div id="billnext" class="billnext" hidden></div>
@@ -39,7 +40,7 @@
           <div class="hrow"><span class="hp">ההטבות שלי</span><span class="hv">%</span></div>
         </article>
       </div>
-      <div id="stats" class="stats"><div><b id="st-b">0</b><span>הטבות פעילות</span></div><div><b id="st-s">₪0</b><span>חסכת החודש</span></div><div><b id="st-c">0</b><span>זיכויים</span></div></div>
+      <div id="stats" class="stats"><button type="button" data-go="all"><b id="st-b">0</b><span>הטבות פעילות</span></button><button type="button" data-go="credits"><b id="st-s">₪0</b><span>חסכת החודש</span></button><button type="button" data-go="credits"><b id="st-c">0</b><span>זיכויים</span></button></div>
       <button id="loc" class="cta" type="button"><i class="ic near"></i>מצא הטבות לידי</button>
       <button id="mallBtn" class="ghost mallbtn" type="button">🏬 אני בקניון (כשה-GPS לא תופס)</button>
       <div id="abroad" class="abroad" hidden></div>
@@ -67,6 +68,7 @@
     <h2>החיסכון שלי</h2>
     <div id="savebox" class="savebox"></div>
     <p class="hint">בכל חנות: הקלד את סכום הקנייה, ולחץ "מימשתי את ההטבה". החיסכון נרשם רק בטלפון שלך.</p>
+    <div id="savedetail" class="savedetail"></div>
     <h2>הזיכויים שלי</h2>
     <p class="hint">זיכויים, שוברים וכרטיסי מתנה. כשתהיה ליד החנות, תקפוץ לך תזכורת. נשמר רק בטלפון שלך.</p>
     <form id="cform" class="cform" autocomplete="off">
@@ -75,9 +77,11 @@
       <div class="two"><label>סכום (₪)<input id="c-amount" type="number" inputmode="decimal" min="0" step="0.01" required></label>
       <label>בתוקף עד<input id="c-exp" type="date"></label></div>
       <label>הערה<input id="c-note" maxlength="120" placeholder="למשל: פתק זיכוי בארנק, מס' שובר"></label>
+      <label class="photolbl">📷 צילום הפתק (לא חובה)<input id="c-photo" type="file" accept="image/*" capture="environment"></label>
       <button class="cta" type="submit" id="c-save">הוסף זיכוי</button>
     </form>
     <div id="clist" class="list flush"></div>
+    <details id="carch" class="carch" hidden><summary>זיכויים שמומשו או פגו</summary><div id="carchList" class="list flush"></div></details>
     <div class="io"><button type="button" id="c-export" class="ghost">גיבוי לקובץ</button><label class="ghost">שחזור מגיבוי<input id="c-import" type="file" accept="application/json" hidden></label></div>
   </section>
 
@@ -143,13 +147,15 @@
     <div class="lockrow"><div><b>נעילת אפליקציה</b><p class="hint">טביעת אצבע, זיהוי פנים או נעילת המסך של הטלפון. ננעלת שוב אחרי 2 דקות ברקע.</p></div><label class="sw"><input id="lockT" type="checkbox"><span></span></label></div>
     <p class="hint">מצב: <b id="lockSt">כבויה</b></p>
     <ul class="sec">
-      <li><b>אין כאן שום מידע רגיש.</b> האפליקציה לא שומרת ולא מבקשת מספרי כרטיס, סיסמאות או פרטים אישיים. היא מכילה רק את קטלוג ההטבות.</li>
+      <li><b>מה נשמר בטלפון שלך.</b> הכרטיסים שבחרת, זיכויים וצילומי פתקים, מספרי כרטיסי מועדון, החיסכון והשם שלך. כל זה נשמר רק במכשיר.</li>
+      <li><b>מה לא נשמר אף פעם.</b> האפליקציה לא מבקשת ולא שומרת מספרי כרטיסי אשראי, תוקף, CVV, תעודת זהות או סיסמאות.</li>
+      <li><b>גיבוי מוצפן.</b> אפשר לנעול את קובץ הגיבוי בסיסמה. הוא מוצפן ב-AES-256 לפני שהוא יוצא מהטלפון, ובלי הסיסמה אי אפשר לקרוא אותו. את הסיסמה אנחנו לא יודעים ולא יכולים לשחזר.</li>
       <li><b>המיקום שלך נשאר אצלך.</b> הוא משמש רק לחיפוש עסקים קרובים במפה הפתוחה (OpenStreetMap) ולא נשמר בשום מקום.</li>
       <li><b>מדיניות אבטחת תוכן קשיחה.</b> הדף מריץ רק קוד מהאתר עצמו ומתקשר רק עם שירות המפות. כל הספריות והגופנים מאוחסנים מקומית, בלי צד שלישי.</li>
       <li><b>הגנה מהזרקת קוד.</b> כל טקסט שמגיע מאתרי ההטבות מוצג כטקסט בלבד ולא כקוד.</li>
       <li><b>חיבור מוצפן.</b> האתר זמין רק ב-HTTPS.</li>
       <li><b>הזיכויים וההעדפות שלך נשמרים רק במכשיר שלך.</b> הם לא נשלחים לשום שרת ולא נשמרים במאגר. מומלץ לגבות מדי פעם מלשונית הזיכויים.</li>
-    <li><b>חשוב לדעת:</b> נעילת טביעת האצבע חוסמת את הכניסה לאפליקציה, אבל לא מצפינה את הנתונים השמורים בטלפון. לכן אין באפליקציה מידע רגיש באמת: מספרי כרטיסי מועדון וזיכויים בלבד, בלי מספרי אשראי וסיסמאות. מומלץ גם נעילת מסך לטלפון עצמו.</li></ul>
+    <li><b>חשוב לדעת:</b> נעילת טביעת האצבע חוסמת את הכניסה לאפליקציה, אבל הנתונים בטלפון עצמו לא מוצפנים. לכן כדאי גם נעילת מסך לטלפון, וגיבוי עם סיסמה.</li></ul>
     <p class="hint" id="meta"></p>
   </section>
 </main>
@@ -172,11 +178,12 @@
 <button type="button" id="langClose" class="ghost">✕</button></div></dialog>
 <dialog id="bcdlg" class="bcdlg"><div id="bcBody"></div><button id="bcClose" type="button" class="cta">סגור</button></dialog>
 <dialog id="malldlg" class="langdlg malldlg"><h3>באיזה קניון אתה?</h3><div class="mallq"><input id="mallQ" type="text" maxlength="40" placeholder="שם קניון או מתחם" autocomplete="off"><button type="button" id="mallGo" class="cta">חפש</button></div><div id="mallList" class="malllist"></div><p id="mallMsg" class="hint center" aria-live="polite"></p><button type="button" id="mallClose" class="ghost">סגור</button></dialog>
+<dialog id="pwdlg" class="langdlg pwdlg"><form id="pwForm" method="dialog"><h3 id="pwTitle">סיסמה לגיבוי</h3><p class="hint" id="pwHint"></p><input id="pwIn" type="password" autocomplete="new-password" minlength="4" maxlength="64" placeholder="סיסמה"><input id="pwIn2" type="password" autocomplete="new-password" maxlength="64" placeholder="שוב, לאימות"><p class="hint err" id="pwErr"></p><button class="cta" type="submit" id="pwOk">המשך</button><button class="ghost" type="button" id="pwSkip">גבה בלי סיסמה</button><button class="ghost" type="button" id="pwCancel">ביטול</button></form></dialog>
 <dialog id="alert" class="alert"><div class="bell" aria-hidden="true"></div><div id="alertBody"></div><button id="alertOk" class="cta" type="button">הבנתי</button></dialog>
 <dialog id="sheet" class="sheet"><div id="sheetBody"></div><button id="close" class="close" type="button">סגור</button></dialog>
 
 <script src="vendor/leaflet/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
-<script src="i18n.js?v=391df997e9"></script>
-<script src="app.js?v=a0ff43eaa6"></script>
+<script src="i18n.js?v=84b527d04d"></script>
+<script src="app.js?v=9874a13c58"></script>
 </body>
 </html>
