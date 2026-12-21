@@ -408,8 +408,7 @@ async function loadFx(){if(FX&&Date.now()-FX.t<3*36e5){renderFx();return}
 const r2=n=>n.toLocaleString("he-IL",{minimumFractionDigits:2,maximumFractionDigits:3});
 const topups=store.get("topups",{});
 function topupUrl(id){const u=(topups[id]||feeInfo(id)?.topup||"");return safeUrl(u)}
-function topupHtml(id){const p=prog(id);if(!p.loadable&&!topupUrl(id))return "";const u=topupUrl(id);
- return `<div class="topup"><div><b>כרטיס נטען</b><span>${u?"טעינה מהירה באתר הרשמי":"הוסף את קישור אתר הטעינה פעם אחת, ומאז זה כפתור אחד"}</span></div>${u?`<a class="cta tbtn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">טען את הכרטיס</a>`:""}<form class="tform" data-id="${esc(id)}"><input type="url" inputmode="url" placeholder="https://..." aria-label="קישור לאתר הטעינה" value="${esc(topups[id]||"")}"><button class="ghost" type="submit">${u?"עדכן קישור":"שמור קישור"}</button></form></div>`}
+function topupHtml(){return ""}
 function feeInfo(id){const c=CARDS[id];return c&&typeof c==="object"?c:null}
 function renderFx(){const el=$("fx");if(!el)return;
  const rows=PROGRAMS.filter(p=>!off.has(p.id)).map(p=>[p,feeInfo(p.id)]).filter(([,c])=>c&&typeof c.fxFee==="number").sort((a,b)=>a[1].fxFee-b[1].fxFee);
