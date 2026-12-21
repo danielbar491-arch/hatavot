@@ -403,3 +403,7 @@ body.locked main,body.locked nav,body.locked header{visibility:hidden}
 .abrow .m{font-size:12px;color:var(--mute)}
 .abrow.win{border-color:#5ef0c0aa;box-shadow:0 0 18px #5ef0c033}.abrow.win b{color:#5ef0c0}
 .abben{margin:0;padding-inline-start:20px;color:var(--mute);font-size:14px}
+
+.pc-kochavim{--c:#2f6b3a}.pc-fighter{--c:#1e4fa8}
+
+button,input,select,textarea{font-family:Heebo,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
