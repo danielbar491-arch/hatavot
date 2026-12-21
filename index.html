@@ -10,9 +10,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0d0f11">
+<meta name="theme-color" content="#07090c">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
-<link rel="stylesheet" href="styles.css" integrity="sha384-iTpGR5IrHw7aRCXoelwr/d6uU9g7RXxnpaHy5TYh0tVE3GUM70BbHG5ChTqFSOuj">
+<link rel="stylesheet" href="styles.css" integrity="sha384-D64HQXINX300QPI5qU9mYw9oA6ThYsIIAVmFihMDULEPWt91x4RFbeI7e38Anje+">
 </head>
 <body>
 <header class="top">
@@ -22,11 +22,22 @@
 
 <main>
   <section id="v-near" class="view on" aria-label="לידי">
-    <div class="mapwrap"><div id="map"></div>
-      <button id="loc" class="fab" type="button">מצא הטבות לידי</button>
+    <div class="stage">
+      <div id="stack" class="stack">
+        <div class="cardx back2" aria-hidden="true"></div>
+        <div class="cardx back1" aria-hidden="true"></div>
+        <article id="hero" class="cardx front">
+          <div class="chip" aria-hidden="true"></div>
+          <p class="eyebrow">הכרטיס הנכון. במקום הנכון.</p>
+          <h2 class="hm">גלה איזה כרטיס לשלוף בכל חנות סביבך</h2>
+          <div class="hrow"><span class="hp">ההטבות שלי</span><span class="hv">%</span></div>
+        </article>
+      </div>
+      <button id="loc" class="cta" type="button"><i class="ic near"></i>מצא הטבות לידי</button>
+      <p id="nstat" class="hint center">המיקום שלך נשאר במכשיר ולא נשמר בשום מקום.</p>
     </div>
-    <div id="hero" class="hero" hidden></div>
-    <p id="nstat" class="hint">לחץ "מצא הטבות לידי" כדי לראות עסקים סביבך ואת הכרטיס המשתלם בכל אחד.</p>
+    <div class="mapwrap"><div id="map"></div></div>
+    <h2 class="sect" id="nearTitle" hidden>עסקים סביבך</h2>
     <div id="near" class="list"></div>
   </section>
 
@@ -65,6 +76,6 @@
 <dialog id="sheet" class="sheet"><div id="sheetBody"></div><button id="close" class="close" type="button">סגור</button></dialog>
 
 <script src="vendor/leaflet/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
-<script src="app.js" integrity="sha384-cTF9vHGjEoy7Bb2DzJolnk4SnUrGy5O9LwRQuELB6/09e1qFtUfxc7GT7TD0kWw9"></script>
+<script src="app.js" integrity="sha384-Eu9OIH0hDMOUjMfeZntUoLJdeoeYvIY61llpvxd9uV7kKmw8tjDz/oYhEdGgIX1e"></script>
 </body>
 </html>

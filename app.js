@@ -52,9 +52,15 @@ function renderNear(){const q=norm($("q").value);
  s.sort((a,b)=>(b.deals.length>0)-(a.deals.length>0)||byValue(a.deals[0]||{},b.deals[0]||{})||a.dist-b.dist);
  nearData=s.slice(0,100);
  $("near").innerHTML=nearData.map((x,i)=>item("n"+i,x.name,`${x.dist<1000?Math.round(x.dist)+" מ'":(x.dist/1000).toFixed(1)+' ק"מ'}`,x.deals)).join("");
- const top=nearData.find(x=>x.deals.length);
- $("hero").hidden=!top;
- if(top)$("hero").innerHTML=`<small>ההטבה הכי טובה לידך</small><div><h3>${esc(top.name)}</h3><div>${pill(top.deals[0].program)} · ${Math.round(top.dist)} מ'</div></div><div class="v">${esc(top.deals[0].discount)}</div>`;
+ const withDeals=nearData.filter(x=>x.deals.length);
+ $("nearTitle").hidden=!nearData.length;
+ const f=$("hero"),[b1,b2]=[document.querySelector(".back1"),document.querySelector(".back2")];
+ const setPc=(el,id)=>{el.className=el.className.replace(/\s?pc(-\S+)?/g,"");if(id)el.classList.add("pc","pc-"+id)};
+ if(withDeals[0]){const t=withDeals[0],d=t.deals[0];setPc(f,d.program);
+  f.querySelector(".eyebrow").textContent="ההטבה הכי משתלמת לידך · "+Math.round(t.dist)+" מ'";
+  f.querySelector(".hm").textContent=t.name;f.querySelector(".hp").textContent=prog(d.program).name;f.querySelector(".hv").textContent=d.discount||"";
+  f.dataset.n="0";f.tabIndex=0;f.setAttribute("role","button")}
+ setPc(b1,withDeals[1]?.deals[0].program);setPc(b2,withDeals[2]?.deals[0].program);
  if(layer){layer.clearLayers();nearData.forEach(x=>L.circleMarker([x.lat,x.lon],{radius:x.deals.length?9:4,color:x.deals.length?"#e8251a":"#6b7680",weight:2,fillOpacity:x.deals.length?.9:.5}).on("click",()=>x.deals.length&&openSheet(x.name,x.deals)).addTo(layer))}}
 function renderWallet(){const cnt={};B.forEach(b=>cnt[b.program]=(cnt[b.program]||0)+1);
  $("wallet").innerHTML=PROGRAMS.map(p=>`<label class="cc pc-${p.id}${off.has(p.id)?" off":""}"><input type="checkbox" data-p="${p.id}" ${off.has(p.id)?"":"checked"} aria-label="${esc(p.name)}"><span>${esc(p.kind)}</span><div><div class="n">${cnt[p.id]||0}</div><b>${esc(p.name)}</b></div></label>`).join("")}
@@ -74,7 +80,7 @@ function locate(){
    const n=stores.filter(s=>dealsFor(s.names).length).length;
    $("nstat").textContent=`${stores.length} עסקים ברדיוס קילומטר. ב-${n} מהם יש לך הטבה.`;renderNear()}
   catch{$("nstat").textContent="שירות המפות לא זמין כרגע. נסה שוב בעוד רגע."}
-  finally{$("loc").disabled=false;$("loc").textContent="רענן מיקום"}
+  finally{$("loc").disabled=false;$("loc").lastChild.textContent="רענן מיקום"}
  },()=>{$("loc").disabled=false;$("nstat").textContent="אין הרשאת מיקום. אפשר להפעיל בהגדרות > פרטיות > שירותי מיקום > ספארי."},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
 }
 function chips(){$("chips").innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
@@ -87,6 +93,7 @@ $("wallet").addEventListener("change",e=>{const p=e.target.dataset.p;if(!p)retur
 document.addEventListener("click",e=>{const b=e.target.closest(".it[data-i]");if(!b)return;const i=b.dataset.i,k=+i.slice(1);
  if(i[0]==="a"&&sheetData[k])openSheet(sheetData[k][0],sheetData[k][1]);
  if(i[0]==="n"&&nearData[k])openSheet(nearData[k].name,nearData[k].deals)});
+$("hero").addEventListener("click",()=>{const t=nearData.find(x=>x.deals.length);if(t&&$("hero").dataset.n)openSheet(t.name,t.deals)});
 $("close").addEventListener("click",()=>$("sheet").close());
 $("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))$("sheet").close()});
 chips();renderWallet();renderAll();show(["near","all","wallet","info"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
