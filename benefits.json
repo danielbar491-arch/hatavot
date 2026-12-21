@@ -12441,6 +12441,1046 @@
     "מקדונלד'ס נתב\"ג"
    ],
    "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "HAPPY LEMON",
+   "title": "משלמים 170 ₪ על שובר בשווי 200 ₪",
+   "discount": "15%",
+   "value": 15.0,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר לרשת HAPPY LEMON",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "HAPPY LEMON"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "למטייל",
+   "title": "משלמים 184 ₪ על שובר בשווי 200 ₪",
+   "discount": "8%",
+   "value": 8.0,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "תו קנייה לרשת למטייל",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "למטייל"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "מגה ספורט",
+   "title": "משלמים 85 ₪ על שובר בשווי 100 ₪",
+   "discount": "15%",
+   "value": 15.0,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "תו קנייה למגה ספורט",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "מגה ספורט"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "לידור בר",
+   "title": "15% הנחה על האתר+ + 10% הנחה במעמד החיוב",
+   "discount": "15%",
+   "value": 15.0,
+   "type": "club",
+   "category": "אופנה",
+   "details": "15% הנחה על האתר+ + 10% הנחה במעמד החיוב",
+   "howToRedeem": "לפי ההנחיות באתר Corporate; ההנחה במעמד החיוב ניתנת בתשלום בכרטיס Corporate",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": true,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "לידור בר"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "כפריס תכשיטים",
+   "title": "משלמים 770 ₪ על שובר בשווי 1000 ₪",
+   "discount": "23%",
+   "value": 23.0,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר לרשת כפריס תכשיטים",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "כפריס תכשיטים"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "נמרוד",
+   "title": "משלמים 85 ₪ על שובר בשווי 100 ₪",
+   "discount": "15%",
+   "value": 15.0,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "תו קנייה לנעלי נמרוד",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "נמרוד"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "סטימצקי",
+   "title": "משלמים 88 ₪ על שובר בשווי 100 ₪",
+   "discount": "12%",
+   "value": 12.0,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר לרכישה באתר סטימצקי",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": true,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "סטימצקי"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "INTER JEANS",
+   "title": "משלמים 85 ₪ על שובר בשווי 100 ₪",
+   "discount": "15%",
+   "value": 15.0,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "תו קנייה ל-INTER JEANS",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "INTER JEANS"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "דר פישר",
+   "title": "משלמים 165 ₪ על שובר בשווי 200 ₪",
+   "discount": "17.5%",
+   "value": 17.5,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "תו קנייה לאתר ד\"ר פישר",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": true,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "דר פישר"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "IL MAKIAGE",
+   "title": "משלמים 170 ₪ על שובר בשווי 200 ₪",
+   "discount": "15%",
+   "value": 15.0,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר לרשת IL MAKIAGE",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "IL MAKIAGE"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "Afrodita",
+   "title": "משלמים 160 ₪ על שובר בשווי 200 ₪",
+   "discount": "20%",
+   "value": 20.0,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "תו קנייה לרשת Afrodita",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "Afrodita"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "ימי מכירות CRAZY LINE",
+   "title": "10% הנחה במעמד החיוב+",
+   "discount": "10%",
+   "value": 10.0,
+   "type": "club",
+   "category": "אופנה",
+   "details": "10% הנחה במעמד החיוב+",
+   "howToRedeem": "לפי ההנחיות באתר Corporate; ההנחה במעמד החיוב ניתנת בתשלום בכרטיס Corporate",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "ימי מכירות CRAZY LINE"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "SK Beauty Brands",
+   "title": "10% הנחה נוספת על מארזי טיפוח",
+   "discount": "10%",
+   "value": 10.0,
+   "type": "club",
+   "category": "אופנה",
+   "details": "10% הנחה נוספת על מארזי טיפוח",
+   "howToRedeem": "לפי ההנחיות באתר Corporate; ההנחה במעמד החיוב ניתנת בתשלום בכרטיס Corporate",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "SK Beauty Brands"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "Sweetweet",
+   "title": "משלמים 180 ₪ על שובר בשווי 200 ₪",
+   "discount": "10%",
+   "value": 10.0,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "תו קנייה לאתר Sweetweet",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": true,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "Sweetweet"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "417 מחקרים קוסמטיים",
+   "title": "משלמים 80 ₪ על שובר בשווי 100 ₪",
+   "discount": "20%",
+   "value": 20.0,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר ל417 מחקרים קוסמטיים",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "417 מחקרים קוסמטיים"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "לופה",
+   "title": "משלמים 19 ₪ על שובר בשווי 100 ₪",
+   "discount": "81%",
+   "value": 81.0,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "שובר ללופה",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "לופה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "LOVE CARD",
+   "title": "משלמים 170 ₪ על שובר בשווי 200 ₪",
+   "discount": "15%",
+   "value": 15.0,
+   "type": "voucher",
+   "category": "אופנה",
+   "details": "תו קנייה LOVE CARD",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "LOVE CARD"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "התו המלא רמי לוי",
+   "title": "משלמים 241 ₪ על שובר בשווי 250 ₪",
+   "discount": "3.6%",
+   "value": 3.6,
+   "type": "voucher",
+   "category": "סופר",
+   "details": "\"התו המלא\" רמי לוי",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "התו המלא רמי לוי"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "Carrefour",
+   "title": "משלמים 209 ₪ על שובר בשווי 250 ₪",
+   "discount": "16.4%",
+   "value": 16.4,
+   "type": "voucher",
+   "category": "סופר",
+   "details": "תו פלוס - Carrefour",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "Carrefour"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "שוקולד LEONIDAS",
+   "title": "משלמים 220 ₪ על שובר בשווי 250 ₪",
+   "discount": "12%",
+   "value": 12.0,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "שובר לרשת שוקולד LEONIDAS",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "שוקולד LEONIDAS"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "קרדיט למשלוחה",
+   "title": "משלמים 45 ₪ על שובר בשווי 50 ₪",
+   "discount": "10%",
+   "value": 10.0,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "תו קנייה קרדיט למשלוחה",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "קרדיט למשלוחה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "אגאדיר",
+   "title": "משלמים 90 ₪ על שובר בשווי 100 ₪",
+   "discount": "10%",
+   "value": 10.0,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "שובר לרשת אגאדיר",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "אגאדיר"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "דומינו'ס פיצה",
+   "title": "משלמים 88 ₪ על שובר בשווי 100 ₪",
+   "discount": "12%",
+   "value": 12.0,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "שובר לרשת דומינו'ס פיצה",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "דומינו'ס פיצה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "ניצת הדובדבן",
+   "title": "משלמים 95 ₪ על שובר בשווי 100 ₪",
+   "discount": "5%",
+   "value": 5.0,
+   "type": "voucher",
+   "category": "סופר",
+   "details": "תו קנייה לניצת הדובדבן",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "ניצת הדובדבן"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "טיב טעם",
+   "title": "משלמים 240 ₪ על שובר בשווי 250 ₪",
+   "discount": "4%",
+   "value": 4.0,
+   "type": "voucher",
+   "category": "סופר",
+   "details": "תו קנייה לרשת טיב טעם",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "טיב טעם"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "ויקטורי 100%",
+   "title": "משלמים 240 ₪ על שובר בשווי 250 ₪",
+   "discount": "4%",
+   "value": 4.0,
+   "type": "voucher",
+   "category": "סופר",
+   "details": "תו קניה \"ויקטורי 100%\"",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "ויקטורי 100%"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "רשת פיצה עגבניה",
+   "title": "שוברים ב- 15% הנחה",
+   "discount": "15%",
+   "value": 15.0,
+   "type": "club",
+   "category": "מסעדות",
+   "details": "שוברים ב- 15% הנחה",
+   "howToRedeem": "לפי ההנחיות באתר Corporate; ההנחה במעמד החיוב ניתנת בתשלום בכרטיס Corporate",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "רשת פיצה עגבניה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "סינמה סיטי",
+   "title": "משלמים 43 ₪ על כרטיס לסרט בשווי 49.9 ₪",
+   "discount": "13.8%",
+   "value": 13.8,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "details": "סינמה סיטי - כרטיס לסרט",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "סינמה סיטי"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "סינמטק תל אביב",
+   "title": "משלמים 31 ₪ על כרטיס לסרט בשווי 45 ₪",
+   "discount": "31.1%",
+   "value": 31.1,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "details": "סינמטק תל אביב - כרטיס לסרט",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "סינמטק תל אביב"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "סינמטק תל אביב",
+   "title": "משלמים 260 ₪ על כרטיסיית 10 סרטים בשווי 290 ₪",
+   "discount": "10.3%",
+   "value": 10.3,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "details": "סינמטק תל אביב - כרטיסיית 10 סרטים",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "סינמטק תל אביב"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "מובילנד",
+   "title": "משלמים 115 ₪ על סרט לזוג+פופקורן ענק+2 שתייה בשווי 180 ₪",
+   "discount": "36.1%",
+   "value": 36.1,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "details": "מובילנד - סרט לזוג+פופקורן ענק+2 שתייה",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "מובילנד"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "מובילנד",
+   "title": "משלמים 69 ₪ על סרט+פופקורן+שתיה בשווי 74 ₪",
+   "discount": "6.8%",
+   "value": 6.8,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "details": "מובילנד - סרט+פופקורן+שתיה",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "מובילנד"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "מובילנד",
+   "title": "משלמים 58 ₪ על כרטיס CLASSIC בשווי 75 ₪",
+   "discount": "22.7%",
+   "value": 22.7,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "details": "מובילנד CLASSIC",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "מובילנד CLASSIC"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "יס פלאנט / רב חן",
+   "title": "משלמים 19 ₪ על כרטיס לסרט בשווי 49 ₪",
+   "discount": "61.2%",
+   "value": 61.2,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "details": "יס פלאנט / רב חן - כרטיס לסרט",
+   "howToRedeem": "קונים את השובר באתר מועדון Corporate ומממשים בחנות / בקופה",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "יס פלאנט / רב חן"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "קרפור",
+   "title": "2% הנחה בתשלום בכרטיס Corporate",
+   "discount": "2%",
+   "value": 2.0,
+   "type": "credit",
+   "category": "סופר",
+   "details": "2% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "קרפור"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "רוסמן מרקט",
+   "title": "3% הנחה בתשלום בכרטיס Corporate",
+   "discount": "3%",
+   "value": 3.0,
+   "type": "credit",
+   "category": "סופר",
+   "details": "3% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "רוסמן מרקט"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "BARILOCHE ראשון לציון",
+   "title": "5% הנחה בתשלום בכרטיס Corporate",
+   "discount": "5%",
+   "value": 5.0,
+   "type": "credit",
+   "category": "מסעדות",
+   "details": "5% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "BARILOCHE ראשון לציון"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "BARILOCHE הרצליה",
+   "title": "5% הנחה בתשלום בכרטיס Corporate",
+   "discount": "5%",
+   "value": 5.0,
+   "type": "credit",
+   "category": "מסעדות",
+   "details": "5% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "BARILOCHE הרצליה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "פיצה פרגו",
+   "title": "5% הנחה בתשלום בכרטיס Corporate",
+   "discount": "5%",
+   "value": 5.0,
+   "type": "credit",
+   "category": "מסעדות",
+   "details": "5% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "פיצה פרגו"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "ברוסטר ציקן",
+   "title": "5% הנחה בתשלום בכרטיס Corporate",
+   "discount": "5%",
+   "value": 5.0,
+   "type": "credit",
+   "category": "מסעדות",
+   "details": "5% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "ברוסטר ציקן"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "פלאפל של חיים",
+   "title": "5% הנחה בתשלום בכרטיס Corporate",
+   "discount": "5%",
+   "value": 5.0,
+   "type": "credit",
+   "category": "מסעדות",
+   "details": "5% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "פלאפל של חיים"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "ביסטרו פאלט",
+   "title": "7% הנחה בתשלום בכרטיס Corporate",
+   "discount": "7%",
+   "value": 7.0,
+   "type": "credit",
+   "category": "מסעדות",
+   "details": "7% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "ביסטרו פאלט"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "אתר ארומה",
+   "title": "10% הנחה בתשלום בכרטיס Corporate",
+   "discount": "10%",
+   "value": 10.0,
+   "type": "credit",
+   "category": "אונליין",
+   "details": "10% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "אתר ארומה"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "פיצה שמש",
+   "title": "3% הנחה בתשלום בכרטיס Corporate",
+   "discount": "3%",
+   "value": 3.0,
+   "type": "credit",
+   "category": "מסעדות",
+   "details": "3% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "פיצה שמש"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "STEVE MADDEN",
+   "title": "5% הנחה בתשלום בכרטיס Corporate",
+   "discount": "5%",
+   "value": 5.0,
+   "type": "credit",
+   "category": "אופנה",
+   "details": "5% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "STEVE MADDEN"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "לידור בר",
+   "title": "10% הנחה בתשלום בכרטיס Corporate",
+   "discount": "10%",
+   "value": 10.0,
+   "type": "credit",
+   "category": "אופנה",
+   "details": "10% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "לידור בר"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "Merci by Cohen",
+   "title": "5% הנחה בתשלום בכרטיס Corporate",
+   "discount": "5%",
+   "value": 5.0,
+   "type": "credit",
+   "category": "אופנה",
+   "details": "5% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "Merci by Cohen"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "Silk'n",
+   "title": "5% הנחה בתשלום בכרטיס Corporate",
+   "discount": "5%",
+   "value": 5.0,
+   "type": "credit",
+   "category": "בריאות ויופי",
+   "details": "5% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "Silk'n"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "babolat",
+   "title": "5.5% הנחה בתשלום בכרטיס Corporate",
+   "discount": "5.5%",
+   "value": 5.5,
+   "type": "credit",
+   "category": "אופנה",
+   "details": "5.5% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "babolat"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "מאמאס אנד פאפאס",
+   "title": "5% הנחה בתשלום בכרטיס Corporate",
+   "discount": "5%",
+   "value": 5.0,
+   "type": "credit",
+   "category": "אופנה",
+   "details": "5% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "מאמאס אנד פאפאס"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "Guilty",
+   "title": "5% הנחה בתשלום בכרטיס Corporate",
+   "discount": "5%",
+   "value": 5.0,
+   "type": "credit",
+   "category": "בריאות ויופי",
+   "details": "5% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "Guilty"
+   ],
+   "validUntil": ""
+  },
+  {
+   "program": "corporate",
+   "merchant": "Laifen",
+   "title": "5% הנחה בתשלום בכרטיס Corporate",
+   "discount": "5%",
+   "value": 5.0,
+   "type": "credit",
+   "category": "בריאות ויופי",
+   "details": "5% הנחה בתשלום בכרטיס Corporate",
+   "howToRedeem": "משלמים בכרטיס האשראי של מועדון Corporate וההנחה ניתנת במעמד החיוב",
+   "limits": "לחברי מועדון Corporate (ישראכרט). בכפוף לתקנון ולמלאי.",
+   "stacking": "",
+   "online": false,
+   "url": "https://www.mycorporate.co.il/",
+   "source": "מועדון Corporate",
+   "keywords": [
+    "Laifen"
+   ],
+   "validUntil": ""
   }
  ],
  "cards": {
