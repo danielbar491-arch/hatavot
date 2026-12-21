@@ -59,6 +59,7 @@ const PROGRAMS=[
  {id:"iai",name:"תעשייה אווירית",kind:"מועדון הטבות",g:"other",closed:true}
 ];
 const GROUPS=[["card", "חברות כרטיסי אשראי"], ["idf", "צה\"ל, משטרה ושב\"ס"], ["org", "ארגונים ומקומות עבודה"], ["pro", "מקצועיים"], ["retail", "רשתות וסופרמרקטים"], ["travel", "טיסות ונוסע מתמיד"], ["cash", "החזר כספי"], ["student", "סטודנטים"], ["other", "כלליים ואחרים"]];
+const PAYS=[["הכל",null],["💳 בכרטיס אשראי",["credit","installments","points"]],["🎟️ שוברים ותווי קנייה",["voucher","gift"]],["🏷️ קופונים",["coupon"]],["💸 קאשבק",["cashback"]],["👥 חבר מועדון",["club","member","storeclub"]],["🏪 מבצעי החנות",["store"]]];let pay="הכל";
 const CATS=["הכל","★ מועדפים","נגמר בקרוב","אופנה","מסעדות","סופר","דלק ורכב","בילוי ותרבות","חופשות וטיסות","אלקטרוניקה","בית","בריאות ויופי","אונליין"];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -137,6 +138,7 @@ function renderOnline(){const q=norm($("q").value);let r=active().filter(b=>b.on
 let onlineData=[];
 function renderAll(){renderOnline();const q=norm($("q").value);let r=active();
  if(cat==="★ מועדפים")r=r.filter(b=>fav.has(fkey(b)));else if(cat==="נגמר בקרוב")r=r.filter(soon);else if(cat!=="הכל")r=r.filter(b=>b.category===cat);
+ {const pt=(PAYS.find(p=>p[0]===pay)||[])[1];if(pt)r=r.filter(b=>pt.includes(b.type))}
  if(q)r=r.filter(b=>norm([b.merchant,b.title,b.category,b.details,(b.keywords||[]).join(" ")].join(" ")).includes(q));
  const by={};r.forEach(b=>(by[b.merchant]=by[b.merchant]||[]).push(b));Object.values(by).forEach(g=>g.sort(byValue));
  const keys=Object.keys(by).sort((a,b)=>byValue(by[a].sort(byValue)[0],by[b].sort(byValue)[0]));
@@ -294,7 +296,8 @@ async function findMall(name){const st=$("mallMsg");st.textContent="מחפש א�
 $("mallBtn").addEventListener("click",()=>{$("mallList").innerHTML=MALLS.map(m=>`<button type="button" data-mall="${esc(m)}">${esc(m)}</button>`).join("");$("malldlg").showModal()});
 $("malldlg").addEventListener("click",e=>{const b=e.target.closest("[data-mall]");if(b)findMall(b.dataset.mall);if(e.target.closest("#mallClose"))$("malldlg").close()});
 $("mallGo").addEventListener("click",()=>{const v=$("mallQ").value.trim().slice(0,40);if(v)findMall(v)});
-function chips(){$("chips").innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+function payChips(){$("paychips").innerHTML=PAYS.map(p=>`<button type="button" aria-pressed="${p[0]===pay}" data-p="${esc(p[0])}">${esc(p[0])}</button>`).join("")}
+function chips(){payChips();$("chips").innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
 function show(v){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));if(v==="near"&&map)setTimeout(()=>map.invalidateSize(),0);store.set("tab",v)}
 document.querySelector(".tabs").addEventListener("click",e=>{const v=e.target.closest("button")?.dataset.v;if(v)show(v)});
 document.querySelector(".secbtn").addEventListener("click",()=>show("info"));
@@ -306,6 +309,7 @@ const openLang=()=>$("langdlg").showModal();
 $("langBtn").addEventListener("click",openLang);$("pickLang").addEventListener("click",openLang);
 $("langClose").addEventListener("click",()=>$("langdlg").close());
 $("replayPick").addEventListener("click",()=>openPicker());
+$("paychips").addEventListener("click",e=>{const p=e.target.closest("button")?.dataset.p;if(p){pay=p;payChips();renderAll()}});
 $("chips").addEventListener("click",e=>{const c=e.target.closest("button")?.dataset.c;if(c){cat=c;chips();renderAll()}});
 $("loc").addEventListener("click",locate);
 $("q").addEventListener("input",()=>{renderAll();renderNear()});

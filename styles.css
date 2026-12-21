@@ -540,3 +540,6 @@ html[dir=ltr] .install{padding:14px 44px 14px 16px}
 
 .pc-paisplus{--c:#0f7a5a}
 .pc-corporate{--c:#34495e}
+
+.paylbl{margin:6px 4px 2px;font-size:12px;color:var(--mute)}
+.paychips button[aria-pressed="true"]{border-color:var(--gold,#d9bb7b)}
