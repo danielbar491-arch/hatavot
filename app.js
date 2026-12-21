@@ -8,7 +8,7 @@ const PROGRAMS=[
  {id:"max",name:"מקס",kind:"חברת אשראי",g:"card"},
  {id:"kochavim",name:"כוכבים (צה\"ל)",kind:"תקציב כוכבים לחיילים",g:"idf",stored:true,loadable:true,closed:true},
  {id:"fighter",name:"פייטר (מילואים)",kind:"כרטיס נטען של כאל",g:"idf",issuer:"cal",stored:true,loadable:true,closed:true},
- {id:"shabas",name:"כרטיס זכאות והנחה (שב\"ס)",kind:"נקודות לציוד אישי וספורט",g:"idf",stored:true,loadable:true,closed:true},
+ {id:"shabas",name:"כרטיס זכאות והנחה (שב\"ס)",kind:"נקודות לציוד אישי וספורט",g:"idf",closed:true},
  {id:"m1824",name:"מועדון 1824",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
  {id:"ashmoret",name:"אשמורת",kind:"מועדון של ישראכרט",g:"org",issuer:"isracard",closed:true},
  {id:"behatzdaa",loadable:true,name:"בהצדעה",kind:"מועדון של מקס",g:"org",issuer:"max",closed:true},
@@ -74,7 +74,7 @@ let sheetData=[];
 const TYPES={credit:"הנחת אשראי",club:"חבר מועדון",coupon:"קופון",cashback:"החזר כספי",points:"נקודות / מיילים",installments:"תשלומים ללא ריבית",voucher:"שובר / תו מוזל",gift:"מתנה",member:"הטבת חבר",other:"הטבה"};
 const typeName=t=>TYPES[t]||TYPES.other;
 const tpill=t=>`<span class="pill tp tp-${esc(TYPES[t]?t:"other")}">${esc(typeName(t))}</span>`;
-const srcName=x=>x.source||prog(x.program).name;
+const srcName=x=>x.program!=="other"&&prog(x.program)?.name||x.source||"";
 function perProg(deals){const seen=new Set();return deals.filter(d=>!seen.has(d.program)&&seen.add(d.program))}
 const chipsRow=deals=>deals.length?`<div class="dchips">${perProg(deals).map((d,k)=>`<span class="dchip pc-${esc(d.program)}${k===0?" win":""}"><i></i>${esc(srcName(d))} <b>${esc(d.discount)}</b></span>`).join("")}</div>`:"";
 function item(i,title,sub,deals){const d=deals[0],hasC=sub.includes("cbadge");
@@ -112,6 +112,7 @@ function dealHtml(x,best){const u=safeUrl(x.url);
  ${x.limits?`<dt>מגבלות</dt><dd>${esc(x.limits)}</dd>`:""}
  ${x.online!=null?`<dt>איפה</dt><dd>${x.online?"בחנות וגם אונליין":"בחנות בלבד"}</dd>`:""}
  ${x.validUntil?`<dt>בתוקף עד</dt><dd>${esc(fmtDate(x.validUntil))}</dd>`:""}
+ ${x.source&&x.program!=="other"?`<dt>מקור</dt><dd>${esc(x.source)}</dd>`:""}
  </dl><div class="save" aria-live="polite"></div><button type="button" class="used ghost">מימשתי את ההטבה</button>${u?`<a class="src" href="${esc(u)}" target="_blank" rel="noopener noreferrer">לעמוד ההטבה באתר המקורי</a>`:""}</div>`}
 function openSheet(title,deals,names){
  const cr=creditsFor(names||[title]);
