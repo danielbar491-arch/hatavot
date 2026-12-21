@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07090c">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
-<link rel="stylesheet" href="styles.css" integrity="sha384-1v+5TYbb/PXdt5YS/+hNOQh5aquuDoOI131aXic3r8xV7EQlXWc09mZvDoQACldy">
+<link rel="stylesheet" href="styles.css" integrity="sha384-PsmWVNu1Qpj6kJArtFUXddHFT63a9cwj/naycQfxN0GTMXiYRCApl3z0XCqbPX/6">
 </head>
 <body>
 <header class="top">
@@ -34,6 +34,7 @@
         </article>
       </div>
       <button id="loc" class="cta" type="button"><i class="ic near"></i>מצא הטבות לידי</button>
+      <div id="expiring" class="banner" hidden></div>
       <p id="nstat" class="hint center">המיקום שלך נשאר במכשיר ולא נשמר בשום מקום.</p>
     </div>
     <div class="mapwrap"><div id="map"></div></div>
@@ -44,6 +45,20 @@
   <section id="v-all" class="view" aria-label="כל ההטבות">
     <div id="chips" class="chips"></div>
     <div id="all" class="list"></div>
+  </section>
+
+  <section id="v-credits" class="view" aria-label="זיכויים">
+    <h2>הזיכויים שלי</h2>
+    <p class="hint">זיכויים, שוברים וכרטיסי מתנה. כשתהיה ליד החנות, תקפוץ לך תזכורת. נשמר רק בטלפון שלך.</p>
+    <form id="cform" class="cform" autocomplete="off">
+      <label>חנות<input id="c-store" required maxlength="60" placeholder="למשל: זארה"></label>
+      <div class="two"><label>סכום (₪)<input id="c-amount" type="number" inputmode="decimal" min="0" step="0.01" required></label>
+      <label>בתוקף עד<input id="c-exp" type="date"></label></div>
+      <label>הערה<input id="c-note" maxlength="120" placeholder="למשל: פתק זיכוי בארנק, מס' שובר"></label>
+      <button class="cta" type="submit" id="c-save">הוסף זיכוי</button>
+    </form>
+    <div id="clist" class="list flush"></div>
+    <div class="io"><button type="button" id="c-export" class="ghost">גיבוי לקובץ</button><label class="ghost">שחזור מגיבוי<input id="c-import" type="file" accept="application/json" hidden></label></div>
   </section>
 
   <section id="v-wallet" class="view" aria-label="הארנק">
@@ -60,7 +75,7 @@
       <li><b>מדיניות אבטחת תוכן קשיחה.</b> הדף מריץ רק קוד מהאתר עצמו ומתקשר רק עם שירות המפות. כל הספריות והגופנים מאוחסנים מקומית, בלי צד שלישי.</li>
       <li><b>הגנה מהזרקת קוד.</b> כל טקסט שמגיע מאתרי ההטבות מוצג כטקסט בלבד ולא כקוד.</li>
       <li><b>חיבור מוצפן.</b> האתר זמין רק ב-HTTPS.</li>
-      <li><b>ההעדפות שלך</b> (אילו כרטיסים מוצגים) נשמרות רק במכשיר שלך.</li>
+      <li><b>הזיכויים וההעדפות שלך נשמרים רק במכשיר שלך.</b> הם לא נשלחים לשום שרת ולא נשמרים במאגר. מומלץ לגבות מדי פעם מלשונית הזיכויים.</li>
     </ul>
     <p class="hint" id="meta"></p>
   </section>
@@ -69,13 +84,15 @@
 <nav class="tabs" role="tablist">
   <button role="tab" data-v="near" aria-selected="true"><i class="ic near"></i>לידי</button>
   <button role="tab" data-v="all" aria-selected="false"><i class="ic all"></i>הטבות</button>
+  <button role="tab" data-v="credits" aria-selected="false"><i class="ic crd"></i>זיכויים</button>
   <button role="tab" data-v="wallet" aria-selected="false"><i class="ic wal"></i>ארנק</button>
   <button role="tab" data-v="info" aria-selected="false"><i class="ic shd"></i>אבטחה</button>
 </nav>
 
+<dialog id="alert" class="alert"><div class="bell" aria-hidden="true"></div><div id="alertBody"></div><button id="alertOk" class="cta" type="button">הבנתי</button></dialog>
 <dialog id="sheet" class="sheet"><div id="sheetBody"></div><button id="close" class="close" type="button">סגור</button></dialog>
 
 <script src="vendor/leaflet/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
-<script src="app.js" integrity="sha384-IrTdPo/ZTTjrw26v2/HXfs+B79t7wV6FXHlrDSXMBh0/QpRFGOd0iM180e8JBTdt"></script>
+<script src="app.js" integrity="sha384-3mctXToThvfEJEf9oTlZU/4Rs3Z31l1bQ1vmCDLJ/0HyLXtLSrR19LXWO3Cp6NFv"></script>
 </body>
 </html>

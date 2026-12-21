@@ -31,9 +31,9 @@ const TYPES={credit:"הנחת אשראי",club:"חבר מועדון",coupon:"ק�
 const typeName=t=>TYPES[t]||TYPES.other;
 const tpill=t=>`<span class="pill tp tp-${esc(TYPES[t]?t:"other")}">${esc(typeName(t))}</span>`;
 const srcName=x=>x.source||prog(x.program).name;
-function item(i,title,sub,deals){const d=deals[0];
+function item(i,title,sub,deals){const d=deals[0],hasC=sub.includes("cbadge");
  const more=deals.length>1?`<span class="more">+${deals.length-1} הטבות נוספות</span>`:"";
- return `<button type="button" class="it${d?"":" none"}${d?" pc-"+esc(d.program):""}" data-i="${i}" ${d?"":"disabled"}><div><h3>${esc(title)}</h3><div class="m">${sub}</div>${d?`<div class="tps">${tpill(d.type)}${more}</div>`:""}</div>${d?`<div class="best"><b>${esc(d.discount)}</b><span class="pill pc-${esc(d.program)}"><i></i>${esc(srcName(d))}</span></div>`:""}</button>`}
+ return `<button type="button" class="it${d||hasC?"":" none"}${d?" pc-"+esc(d.program):""}" data-i="${i}" ${d||hasC?"":"disabled"}><div><h3>${esc(title)}</h3><div class="m">${sub}</div>${d?`<div class="tps">${tpill(d.type)}${more}</div>`:""}</div>${d?`<div class="best"><b>${esc(d.discount)}</b><span class="pill pc-${esc(d.program)}"><i></i>${esc(srcName(d))}</span></div>`:""}</button>`}
 function dealHtml(x,best){const u=safeUrl(x.url);
  return `<div class="deal${best?" top pc-"+esc(x.program):""}">${best?`<div class="crown">ההטבה הכי משתלמת כאן</div>`:""}
  <div class="dh"><div class="v">${esc(x.discount)}</div><div class="tags">${tpill(x.type)}<span class="pill pc-${esc(x.program)}"><i></i>${esc(srcName(x))}</span></div></div>
@@ -47,9 +47,10 @@ function dealHtml(x,best){const u=safeUrl(x.url);
  ${x.online!=null?`<dt>איפה</dt><dd>${x.online?"בחנות וגם אונליין":"בחנות בלבד"}</dd>`:""}
  ${x.validUntil?`<dt>בתוקף עד</dt><dd>${esc(fmtDate(x.validUntil))}</dd>`:""}
  </dl>${u?`<a class="src" href="${esc(u)}" target="_blank" rel="noopener noreferrer">לעמוד ההטבה באתר המקורי</a>`:""}</div>`}
-function openSheet(title,deals){
+function openSheet(title,deals,names){
+ const cr=creditsFor(names||[title]);
  const types=[...new Set(deals.map(d=>typeName(d.type)))];
- $("sheetBody").innerHTML=`<h3>${esc(title)}</h3><p class="sub">${deals.length===1?"הטבה אחת":deals.length+" הטבות"} בחנות הזו · ${esc(types.join(", "))}</p>`+deals.map((x,k)=>dealHtml(x,k===0)).join("")+(deals.length>1?"":"");
+ $("sheetBody").innerHTML=`<h3>${esc(title)}</h3><p class="sub">${deals.length===1?"הטבה אחת":deals.length+" הטבות"} בחנות הזו · ${esc(types.join(", "))}</p>`+(cr.length?`<div class="banner">יש לך כאן זיכוי: ${cr.map(c=>esc(nis(c.amount))+(c.note?" ("+esc(c.note)+")":"")).join(", ")}</div>`:"")+deals.map((x,k)=>dealHtml(x,k===0)).join("");
  $("sheet").showModal();$("sheet").scrollTop=0}
 function renderAll(){const q=norm($("q").value);let r=active();
  if(cat!=="הכל")r=r.filter(b=>b.category===cat);
@@ -61,9 +62,10 @@ function renderAll(){const q=norm($("q").value);let r=active();
 let nearData=[];
 function renderNear(){const q=norm($("q").value);
  let s=stores.map(x=>({...x,deals:dealsFor(x.names)})).filter(x=>!q||x.names.some(n=>norm(n).includes(q))||x.deals.some(d=>norm(d.category).includes(q)));
- s.sort((a,b)=>(b.deals.length>0)-(a.deals.length>0)||byValue(a.deals[0]||{},b.deals[0]||{})||a.dist-b.dist);
+ const hc=x=>creditsFor(x.names).length>0;
+ s.sort((a,b)=>hc(b)-hc(a)||(b.deals.length>0)-(a.deals.length>0)||byValue(a.deals[0]||{},b.deals[0]||{})||a.dist-b.dist);
  nearData=s.slice(0,100);
- $("near").innerHTML=nearData.map((x,i)=>item("n"+i,x.name,`${x.dist<1000?Math.round(x.dist)+" מ'":(x.dist/1000).toFixed(1)+' ק"מ'}`,x.deals)).join("");
+ $("near").innerHTML=nearData.map((x,i)=>item("n"+i,x.name,(creditsFor(x.names).length?`<span class="cbadge">זיכוי ${esc(nis(creditsFor(x.names).reduce((t,c)=>t+c.amount,0)))}</span> `:"")+`${x.dist<1000?Math.round(x.dist)+" מ'":(x.dist/1000).toFixed(1)+' ק"מ'}`,x.deals)).join("");
  const withDeals=nearData.filter(x=>x.deals.length);
  $("nearTitle").hidden=!nearData.length;
  const f=$("hero"),[b1,b2]=[document.querySelector(".back1"),document.querySelector(".back2")];
@@ -90,7 +92,7 @@ function locate(){
    if(!r.ok)throw 0;const j=await r.json();
    stores=(j.elements||[]).map(e=>{const t=e.tags||{},y=e.lat??e.center?.lat,x=e.lon??e.center?.lon;return{name:String(t["name:he"]||t.name||t.brand||""),names:[t.name,t["name:he"],t["name:en"],t.brand,t["brand:he"]].filter(Boolean).map(String),lat:y,lon:x,dist:dist(la,lo,y,x)}}).filter(s=>s.lat&&s.name);
    const n=stores.filter(s=>dealsFor(s.names).length).length;
-   $("nstat").textContent=`${stores.length} עסקים ברדיוס קילומטר. ב-${n} מהם יש לך הטבה.`;renderNear()}
+   $("nstat").textContent=`${stores.length} עסקים ברדיוס קילומטר. ב-${n} מהם יש לך הטבה.`;renderNear();checkCreditAlerts()}
   catch{$("nstat").textContent="שירות המפות לא זמין כרגע. נסה שוב בעוד רגע."}
   finally{$("loc").disabled=false;$("loc").lastChild.textContent="רענן מיקום"}
  },()=>{$("loc").disabled=false;$("nstat").textContent="אין הרשאת מיקום. לחץ על סמל המנעול בשורת הכתובת > הרשאות > מיקום > אפשר."},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
@@ -104,16 +106,49 @@ $("q").addEventListener("input",()=>{renderAll();renderNear()});
 $("wallet").addEventListener("change",e=>{const p=e.target.dataset.p;if(!p)return;e.target.checked?off.delete(p):off.add(p);store.set("off",[...off]);renderWallet();renderAll();renderNear()});
 document.addEventListener("click",e=>{const b=e.target.closest(".it[data-i]");if(!b)return;const i=b.dataset.i,k=+i.slice(1);
  if(i[0]==="a"&&sheetData[k])openSheet(sheetData[k][0],sheetData[k][1]);
- if(i[0]==="n"&&nearData[k])openSheet(nearData[k].name,nearData[k].deals)});
-$("hero").addEventListener("click",()=>{const t=nearData.find(x=>x.deals.length);if(t&&$("hero").dataset.n)openSheet(t.name,t.deals)});
+ if(i[0]==="n"&&nearData[k])openSheet(nearData[k].name,nearData[k].deals,nearData[k].names)});
+$("hero").addEventListener("click",()=>{const t=nearData.find(x=>x.deals.length);if(t&&$("hero").dataset.n)openSheet(t.name,t.deals,t.names)});
 $("sheetBody").addEventListener("click",async e=>{const c=e.target.closest(".code");if(!c)return;try{await navigator.clipboard.writeText(c.dataset.code);c.lastChild.textContent=" · הועתק"}catch{c.lastChild.textContent=" · העתק ידנית"}});
 $("close").addEventListener("click",()=>$("sheet").close());
 $("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))$("sheet").close()});
-chips();renderWallet();renderAll();show(["near","all","wallet","info"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
+
+// ---- credits (stored only on this device) ----
+let credits=store.get("credits",[]).filter(c=>c&&typeof c.store==="string");
+const saveCredits=()=>store.set("credits",credits);
+const nis=n=>"₪"+Number(n||0).toLocaleString("he-IL",{maximumFractionDigits:2});
+const daysLeft=d=>d?Math.ceil((new Date(d+"T23:59:59")-new Date())/864e5):null;
+const liveCredits=()=>credits.filter(c=>c.amount>0&&(daysLeft(c.exp)??1)>=0);
+function creditsFor(names){const ns=names.map(norm).filter(n=>n.length>1);return liveCredits().filter(c=>{const m=norm(c.store);return m.length>1&&ns.some(n=>n.includes(m)||m.includes(n))})}
+function renderCredits(){
+ const list=[...credits].sort((a,b)=>(a.exp||"9")<(b.exp||"9")?-1:1);
+ $("clist").innerHTML=list.length?list.map(c=>{const d=daysLeft(c.exp);const cls=d!=null&&d<0?" expired":d!=null&&d<=30?" soon":"";
+  return `<div class="credit${cls}" data-id="${esc(c.id)}"><div><h3>${esc(c.store)}</h3><div class="m">${c.exp?(d<0?"פג תוקף":"בתוקף עד "+esc(fmtDate(c.exp))+(d<=30?` · נשארו ${d} ימים`:"")):"ללא תאריך תפוגה"}${c.note?" · "+esc(c.note):""}</div></div><div class="amt">${esc(nis(c.amount))}</div><div class="cact"><button type="button" data-a="use">ניצלתי חלק</button><button type="button" data-a="del">מחק</button></div></div>`}).join(""):`<div class="empty">עוד אין זיכויים. הוסף את הראשון למעלה.</div>`;
+ const soon=liveCredits().filter(c=>{const d=daysLeft(c.exp);return d!=null&&d<=30});
+ $("expiring").hidden=!soon.length;
+ if(soon.length)$("expiring").textContent=soon.length===1?`הזיכוי שלך ב${soon[0].store} (${nis(soon[0].amount)}) פג בעוד ${daysLeft(soon[0].exp)} ימים`:`${soon.length} זיכויים פגים בחודש הקרוב. כדאי לנצל.`;
+}
+$("cform").addEventListener("submit",e=>{e.preventDefault();
+ const c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),store:$("c-store").value.trim().slice(0,60),amount:Math.max(0,parseFloat($("c-amount").value)||0),exp:$("c-exp").value||"",note:$("c-note").value.trim().slice(0,120),added:today()};
+ if(!c.store||!c.amount)return;credits.push(c);saveCredits();e.target.reset();renderCredits();renderNear()});
+$("clist").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;const id=b.closest(".credit").dataset.id,c=credits.find(x=>x.id===id);if(!c)return;
+ if(b.dataset.a==="del"){if(b.dataset.sure){credits=credits.filter(x=>x!==c)}else{b.dataset.sure=1;b.textContent="בטוח? לחץ שוב";return}}
+ if(b.dataset.a==="use"){const box=b.closest(".credit");if(box.querySelector(".usebox"))return;box.insertAdjacentHTML("beforeend",`<form class="usebox"><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="כמה ניצלת?" aria-label="סכום שנוצל"><button class="ghost" type="submit">עדכן</button></form>`);box.querySelector(".usebox input").focus();return}
+ saveCredits();renderCredits();renderNear()});
+$("clist").addEventListener("submit",e=>{e.preventDefault();const box=e.target.closest(".credit"),c=credits.find(x=>x.id===box.dataset.id),v=parseFloat(e.target.querySelector("input").value)||0;if(c){c.amount=Math.max(0,Math.round((c.amount-v)*100)/100);saveCredits();renderCredits();renderNear()}});
+$("c-export").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({credits},null,1)],{type:"application/json"}));a.download="zikuyim-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+$("c-import").addEventListener("change",async e=>{const f=e.target.files[0];if(!f||f.size>200000)return;try{const j=JSON.parse(await f.text());const arr=(j.credits||[]).filter(c=>c&&typeof c.store==="string").map(c=>({id:String(c.id||Date.now()),store:String(c.store).slice(0,60),amount:+c.amount||0,exp:/^\d{4}-\d\d-\d\d$/.test(c.exp||"")?c.exp:"",note:String(c.note||"").slice(0,120),added:String(c.added||"")}));const ids=new Set(credits.map(c=>c.id));credits=credits.concat(arr.filter(c=>!ids.has(c.id)));saveCredits();renderCredits();renderNear()}catch{alertMsg("הקובץ לא תקין")}e.target.value=""});
+const alerted=new Set();
+function alertMsg(html){$("alertBody").innerHTML=html;if(!$("alert").open)$("alert").showModal()}
+$("alertOk").addEventListener("click",()=>$("alert").close());
+function checkCreditAlerts(){const hits=[];stores.filter(s=>s.dist<=150).forEach(s=>creditsFor(s.names).forEach(c=>{if(!alerted.has(c.id)){alerted.add(c.id);hits.push([s,c])}}));
+ if(hits.length){if(navigator.vibrate)navigator.vibrate([80,60,80]);alertMsg(`<h3>יש לך זיכוי כאן!</h3>`+hits.map(([s,c])=>`<p><b>${esc(nis(c.amount))}</b> ב${esc(c.store)} · ${esc(s.name)}, ${Math.round(s.dist)} מ' ממך${c.exp?`<br><span class="m">בתוקף עד ${esc(fmtDate(c.exp))}</span>`:""}${c.note?`<br><span class="m">${esc(c.note)}</span>`:""}</p>`).join(""))}}
+renderCredits();
+chips();renderWallet();renderAll();show(["near","all","credits","wallet","info"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
 fetch("benefits.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
  B=(Array.isArray(j.benefits)?j.benefits:[]).filter(b=>b&&typeof b.merchant==="string"&&typeof b.program==="string");
  const s=$("sync");
  if(j.lastSync){s.textContent="עודכן "+new Date(j.lastSync).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"})+" · "+B.length+" הטבות";s.classList.add("ok")}else s.textContent="ממתין לסנכרון ראשון";
  $("meta").textContent=j.lastSync?"סנכרון אחרון: "+new Date(j.lastSync).toLocaleString("he-IL"):"";
  renderWallet();renderAll();renderNear()}).catch(()=>{$("sync").textContent="שגיאה בטעינת ההטבות"});
+navigator.permissions?.query({name:"geolocation"}).then(p=>{if(p.state==="granted")locate()}).catch(()=>{});
 }
