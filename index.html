@@ -2,53 +2,69 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://overpass-api.de; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ההטבות שלי</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0d0f11">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#1f2327);--ink:light-dark(#0d0f11,#f2f4f6);--mute:light-dark(#4d5761,#9aa5af);--line:light-dark(#b9c2ca,#2e343a);--red:#e8251a;--ok:#1f9d55}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
-header{background:#0d0f11;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
-h1{font:700 26px/1.1 "Inter Tight",Heebo,sans-serif;margin:0 0 10px}
-.row{display:flex;gap:8px}
-#q{flex:1;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:0;min-height:48px}
-#loc{min-width:48px;min-height:48px;border-radius:10px;border:0;background:var(--red);color:#fff;font:700 15px Heebo;padding:0 14px;cursor:pointer}
-nav{display:flex;background:#0d0f11;padding:0 8px}
-nav button{flex:1;min-height:46px;background:none;border:0;border-bottom:3px solid transparent;color:#c4ccd3;font:500 15px Heebo;cursor:pointer}
-nav button[aria-selected=true]{color:#fff;border-color:var(--red)}
-#map{height:42vh;min-height:260px}
-.view{display:none}.view.on{display:block}
-.list{display:grid;gap:10px;padding:12px;max-width:900px;margin:0 auto}
-.it{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
-.it h3{margin:0;font-size:17px}
-.it .m{font-size:14px;color:var(--mute)}
-.it .best{grid-row:span 2;text-align:center}
-.it .best b{display:block;font:700 22px "Inter Tight";color:var(--red)}
-.it .best span{font-size:13px}
-.it details{grid-column:1/-1;font-size:14px}
-.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--bg);margin-inline-end:4px}
-.empty{padding:24px;text-align:center;color:var(--mute)}
-.status{font-size:13px;color:var(--mute);padding:8px 12px 0;max-width:900px;margin:0 auto}
-.wallet label{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:52px}
-.wallet input{width:22px;height:22px;accent-color:var(--red)}
-</style>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-<h1>איזה כרטיס לשלוף?</h1>
-<div class="row"><input id="q" type="search" placeholder="חנות, מותג או קטגוריה" autocomplete="off"><button id="loc" type="button">לידי</button></div>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"></span><div><h1>ההטבות שלי</h1><p id="sync" class="sync">טוען נתונים...</p></div></div>
+  <label class="search"><span class="sr">חיפוש</span><input id="q" type="search" placeholder="חנות, מותג או קטגוריה" autocomplete="off" enterkeyhint="search"></label>
 </header>
-<nav role="tablist"><button role="tab" data-v="near" aria-selected="true">לידי</button><button role="tab" data-v="all" aria-selected="false">כל ההטבות</button><button role="tab" data-v="wallet" aria-selected="false">הארנק</button></nav>
-<section class="view on" id="v-near"><div id="map"></div><div class="status" id="nstat">לחץ "לידי" כדי למצוא חנויות עם הטבות סביבך.</div><div class="list" id="near"></div></section>
-<section class="view" id="v-all"><div class="status" id="stat"></div><div class="list" id="all"></div></section>
-<section class="view" id="v-wallet"><div class="list wallet" id="wallet"></div></section>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+<main>
+  <section id="v-near" class="view on" aria-label="לידי">
+    <div class="mapwrap"><div id="map"></div>
+      <button id="loc" class="fab" type="button">מצא הטבות לידי</button>
+    </div>
+    <div id="hero" class="hero" hidden></div>
+    <p id="nstat" class="hint">לחץ "מצא הטבות לידי" כדי לראות עסקים סביבך ואת הכרטיס המשתלם בכל אחד.</p>
+    <div id="near" class="list"></div>
+  </section>
+
+  <section id="v-all" class="view" aria-label="כל ההטבות">
+    <div id="chips" class="chips"></div>
+    <div id="all" class="list"></div>
+  </section>
+
+  <section id="v-wallet" class="view" aria-label="הארנק">
+    <h2>הארנק שלי</h2>
+    <p class="hint">כבה כרטיס או מועדון כדי להסתיר את ההטבות שלו.</p>
+    <div id="wallet" class="wallet"></div>
+  </section>
+
+  <section id="v-info" class="view" aria-label="אבטחה ופרטיות">
+    <h2>אבטחה ופרטיות</h2>
+    <ul class="sec">
+      <li><b>אין כאן שום מידע רגיש.</b> האפליקציה לא שומרת ולא מבקשת מספרי כרטיס, סיסמאות או פרטים אישיים. היא מכילה רק את קטלוג ההטבות.</li>
+      <li><b>המיקום שלך נשאר אצלך.</b> הוא משמש רק לחיפוש עסקים קרובים במפה הפתוחה (OpenStreetMap) ולא נשמר בשום מקום.</li>
+      <li><b>מדיניות אבטחת תוכן קשיחה.</b> הדף מריץ רק קוד מהאתר עצמו ומתקשר רק עם שירות המפות. כל הספריות והגופנים מאוחסנים מקומית, בלי צד שלישי.</li>
+      <li><b>הגנה מהזרקת קוד.</b> כל טקסט שמגיע מאתרי ההטבות מוצג כטקסט בלבד ולא כקוד.</li>
+      <li><b>חיבור מוצפן.</b> האתר זמין רק ב-HTTPS.</li>
+      <li><b>ההעדפות שלך</b> (אילו כרטיסים מוצגים) נשמרות רק במכשיר שלך.</li>
+    </ul>
+    <p class="hint" id="meta"></p>
+  </section>
+</main>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-v="near" aria-selected="true"><i class="ic near"></i>לידי</button>
+  <button role="tab" data-v="all" aria-selected="false"><i class="ic all"></i>הטבות</button>
+  <button role="tab" data-v="wallet" aria-selected="false"><i class="ic wal"></i>ארנק</button>
+  <button role="tab" data-v="info" aria-selected="false"><i class="ic shd"></i>אבטחה</button>
+</nav>
+
+<dialog id="sheet" class="sheet"><div id="sheetBody"></div><button id="close" class="close" type="button">סגור</button></dialog>
+
+<script src="vendor/leaflet/leaflet.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

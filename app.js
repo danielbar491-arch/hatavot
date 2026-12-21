@@ -1,43 +1,99 @@
+"use strict";
 {
-const PROGRAMS=[["isracard","ישראכרט"],["cal","כאל"],["max","מקס"],["hot","מועדון הוט"],["kranot","קרנות השוטרים"],["hever","חבר"],["istudent","iStudent"],["aguda","אגודת הסטודנטים (המכללה למנהל)"],["iai","תעשייה אווירית"]];
+const PROGRAMS=[
+ {id:"isracard",name:"ישראכרט",kind:"כרטיס אשראי",c:"#1d4f91"},
+ {id:"cal",name:"כאל",kind:"כרטיס אשראי",c:"#00857c"},
+ {id:"max",name:"מקס",kind:"כרטיס אשראי",c:"#6a2c91"},
+ {id:"hot",name:"מועדון הוט",kind:"מועדון צרכנות",c:"#c8102e"},
+ {id:"kranot",name:"קרנות השוטרים",kind:"מועדון צרכנות",c:"#1a2b4c"},
+ {id:"hever",name:"חבר",kind:"מועדון צרכנות",c:"#0067b1"},
+ {id:"istudent",name:"iStudent",kind:"מועדון סטודנטים",c:"#e85d04"},
+ {id:"aguda",name:"אגודת הסטודנטים",kind:"המכללה למנהל",c:"#2b2d42"},
+ {id:"iai",name:"תעשייה אווירית",kind:"מועדון עובדים",c:"#3a5a78"}
+];
+const CATS=["הכל","אופנה","מסעדות","סופר","דלק ורכב","בילוי ותרבות","חופשות וטיסות","אלקטרוניקה","בית","בריאות ויופי","אונליין"];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const norm=s=>String(s||"").toLowerCase().replace(/[\u0591-\u05C7'"׳״\-\s.]/g,"");
-const pname=id=>(PROGRAMS.find(p=>p[0]===id)||[id,id])[1];
-let B=[],off=new Set(JSON.parse(localStorage.getItem("off")||"[]")),map,layer,stores=[];
+const safeUrl=u=>{try{const x=new URL(u);return x.protocol==="https:"?x.href:""}catch{return""}};
+const norm=s=>String(s||"").toLowerCase().replace(/[\u0591-\u05C7'"׳״\-\s.()]/g,"");
+const prog=id=>PROGRAMS.find(p=>p.id===id)||{id,name:id,c:"#888"};
+const pill=id=>{const p=prog(id);return `<span class="pill pc-${esc(p.id)}"><i></i>${esc(p.name)}</span>`};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let B=[],cat="הכל",off=new Set(store.get("off",[])),map,layer,me,stores=[];
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fmtDate=s=>s?s.split("-").reverse().join("/"):"";
 const active=()=>B.filter(b=>!off.has(b.program)&&(!b.validUntil||b.validUntil>=today()));
-function dealsFor(name){const n=norm(name);if(n.length<2)return[];return active().filter(b=>[b.merchant,...(b.keywords||[])].some(k=>{const m=norm(k);return m.length>1&&(n.includes(m)||m.includes(n))})).sort((a,b)=>(b.value||0)-(a.value||0))}
-function card(title,sub,deals){const d=deals[0];return `<article class="it"><div><h3>${esc(title)}</h3><div class="m">${sub}</div></div>${d?`<div class="best"><b>${esc(d.discount)}</b><span>${esc(pname(d.program))}</span></div>`:""}${deals.length?`<details><summary>${deals.length>1?deals.length+" הטבות, איך מממשים":"איך מממשים"}</summary>${deals.map(x=>`<p><span class="tag">${esc(pname(x.program))}</span><b>${esc(x.discount)}</b> ${esc(x.details)}${x.validUntil?" · עד "+esc(x.validUntil.split("-").reverse().join("/")):""}${x.stacking?`<br><b>כפל מבצעים:</b> ${esc(x.stacking)}`:""}${x.limits?`<br><b>מגבלות:</b> ${esc(x.limits)}`:""}${x.howToRedeem?`<br><b>איך מממשים:</b> ${esc(x.howToRedeem)}`:""}${x.online!=null?`<br><span class="tag">${x.online?"גם אונליין":"בחנות בלבד"}</span>`:""}${/^https:\/\//.test(x.url||"")?` <a href="${esc(x.url)}">לפרטים</a>`:""}</p>`).join("")}</details>`:""}</article>`}
-function renderAll(){const q=norm($("q").value);let r=active();if(q)r=r.filter(b=>norm([b.merchant,b.title,b.category,b.details,(b.keywords||[]).join(" ")].join(" ")).includes(q));
+const byValue=(a,b)=>(b.value||0)-(a.value||0);
+function dealsFor(names){const ns=names.map(norm).filter(n=>n.length>1);if(!ns.length)return[];
+ return active().filter(b=>[b.merchant,...(b.keywords||[])].some(k=>{const m=norm(k);return m.length>1&&ns.some(n=>n.includes(m)||m.includes(n))})).sort(byValue)}
+let sheetData=[];
+function item(i,title,sub,deals){const d=deals[0];
+ return `<button type="button" class="it${d?"":" none"}" data-i="${i}" ${d?"":"disabled"}><div><h3>${esc(title)}</h3><div class="m">${sub}</div></div>${d?`<div class="best"><b>${esc(d.discount)}</b>${pill(d.program)}</div>`:""}</button>`}
+function openSheet(title,deals){
+ $("sheetBody").innerHTML=`<h3>${esc(title)}</h3>`+deals.map((x,k)=>{const u=safeUrl(x.url);return `<div class="deal"><div>${pill(x.program)} ${k===0&&deals.length>1?'<span class="pill">הכי משתלם</span>':""}</div><div class="v">${esc(x.discount)}</div><div>${esc(x.title||"")}</div><dl>
+ ${x.details?`<dt>פרטים</dt><dd>${esc(x.details)}</dd>`:""}
+ ${x.howToRedeem?`<dt>איך מממשים</dt><dd>${esc(x.howToRedeem)}</dd>`:""}
+ ${x.stacking?`<dt>כפל מבצעים</dt><dd>${esc(x.stacking)}</dd>`:""}
+ ${x.limits?`<dt>מגבלות</dt><dd>${esc(x.limits)}</dd>`:""}
+ ${x.online!=null?`<dt>איפה</dt><dd>${x.online?"בחנות וגם אונליין":"בחנות בלבד"}</dd>`:""}
+ ${x.validUntil?`<dt>בתוקף עד</dt><dd>${esc(fmtDate(x.validUntil))}</dd>`:""}
+ </dl>${u?`<p><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">לעמוד ההטבה באתר המקורי</a></p>`:""}</div>`}).join("");
+ $("sheet").showModal()}
+function renderAll(){const q=norm($("q").value);let r=active();
+ if(cat!=="הכל")r=r.filter(b=>b.category===cat);
+ if(q)r=r.filter(b=>norm([b.merchant,b.title,b.category,b.details,(b.keywords||[]).join(" ")].join(" ")).includes(q));
  const by={};r.forEach(b=>(by[b.merchant]=by[b.merchant]||[]).push(b));
- const keys=Object.keys(by).sort((a,b)=>(by[b][0].value||0)-(by[a][0].value||0));
- $("all").innerHTML=keys.length?keys.map(k=>card(k,esc(by[k][0].category||""),by[k].sort((a,b)=>(b.value||0)-(a.value||0)))).join(""):`<div class="empty">${B.length?"לא נמצאה הטבה":"עוד לא היה סנכרון ראשון של ההטבות."}</div>`}
-function renderNear(){const q=norm($("q").value);let s=stores.map(x=>({...x,deals:dealsFor(x.name)})).filter(x=>!q||norm(x.name).includes(q)||x.deals.some(d=>norm(d.category).includes(q)));
- s.sort((a,b)=>(b.deals.length>0)-(a.deals.length>0)||a.dist-b.dist);
- $("near").innerHTML=s.length?s.slice(0,80).map(x=>card(x.name,`${Math.round(x.dist)} מ' · ${esc(x.kind)}`,x.deals)).join(""):"";
- if(layer){layer.clearLayers();s.forEach(x=>L.circleMarker([x.lat,x.lon],{radius:x.deals.length?8:4,color:x.deals.length?"#e8251a":"#777",fillOpacity:.8}).bindPopup(esc(x.name)+(x.deals[0]?"<br>"+esc(x.deals[0].discount)+" · "+esc(pname(x.deals[0].program)):"")).addTo(layer))}}
-function renderWallet(){$("wallet").innerHTML=PROGRAMS.map(([id,n])=>`<label>${esc(n)} <span class="m">${B.filter(b=>b.program===id).length} הטבות</span><input type="checkbox" data-p="${id}" ${off.has(id)?"":"checked"}></label>`).join("")}
-const dist=(a,b,c,d)=>{const R=6371e3,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*R};
-async function locate(){
- $("nstat").textContent="מאתר מיקום...";
+ const keys=Object.keys(by).sort((a,b)=>byValue(by[a].sort(byValue)[0],by[b].sort(byValue)[0]));
+ sheetData=keys.map(k=>[k,by[k]]);
+ $("all").innerHTML=keys.length?keys.map((k,i)=>item("a"+i,k,`${esc(by[k][0].category||"")}${by[k].length>1?" · "+by[k].length+" הטבות":""}`,by[k])).join(""):`<div class="empty">${B.length?"לא נמצאה הטבה מתאימה":"ההטבות יופיעו כאן אחרי הסנכרון הראשון."}</div>`}
+let nearData=[];
+function renderNear(){const q=norm($("q").value);
+ let s=stores.map(x=>({...x,deals:dealsFor(x.names)})).filter(x=>!q||x.names.some(n=>norm(n).includes(q))||x.deals.some(d=>norm(d.category).includes(q)));
+ s.sort((a,b)=>(b.deals.length>0)-(a.deals.length>0)||byValue(a.deals[0]||{},b.deals[0]||{})||a.dist-b.dist);
+ nearData=s.slice(0,100);
+ $("near").innerHTML=nearData.map((x,i)=>item("n"+i,x.name,`${x.dist<1000?Math.round(x.dist)+" מ'":(x.dist/1000).toFixed(1)+' ק"מ'}`,x.deals)).join("");
+ const top=nearData.find(x=>x.deals.length);
+ $("hero").hidden=!top;
+ if(top)$("hero").innerHTML=`<small>ההטבה הכי טובה לידך</small><div><h3>${esc(top.name)}</h3><div>${pill(top.deals[0].program)} · ${Math.round(top.dist)} מ'</div></div><div class="v">${esc(top.deals[0].discount)}</div>`;
+ if(layer){layer.clearLayers();nearData.forEach(x=>L.circleMarker([x.lat,x.lon],{radius:x.deals.length?9:4,color:x.deals.length?"#e8251a":"#6b7680",weight:2,fillOpacity:x.deals.length?.9:.5}).on("click",()=>x.deals.length&&openSheet(x.name,x.deals)).addTo(layer))}}
+function renderWallet(){const cnt={};B.forEach(b=>cnt[b.program]=(cnt[b.program]||0)+1);
+ $("wallet").innerHTML=PROGRAMS.map(p=>`<label class="cc pc-${p.id}${off.has(p.id)?" off":""}"><input type="checkbox" data-p="${p.id}" ${off.has(p.id)?"":"checked"} aria-label="${esc(p.name)}"><span>${esc(p.kind)}</span><div><div class="n">${cnt[p.id]||0}</div><b>${esc(p.name)}</b></div></label>`).join("")}
+const dist=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*6371e3};
+function locate(){
+ if(!navigator.geolocation){$("nstat").textContent="המכשיר לא תומך באיתור מיקום.";return}
+ $("nstat").textContent="מאתר מיקום...";$("loc").disabled=true;
  navigator.geolocation.getCurrentPosition(async p=>{
-  const {latitude:la,longitude:lo}=p.coords;
-  if(!map){map=L.map("map").setView([la,lo],16);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);layer=L.layerGroup().addTo(map)}else map.setView([la,lo],16);
-  L.circle([la,lo],{radius:12,color:"#1f6feb"}).addTo(map);
-  $("nstat").textContent="מחפש חנויות בסביבה...";
-  const q=`[out:json][timeout:20];(nwr(around:900,${la},${lo})[name][shop];nwr(around:900,${la},${lo})[name][amenity~"restaurant|cafe|fast_food|fuel|cinema|pharmacy|bar"];);out center 400;`;
-  try{const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(q)});const j=await r.json();
-   stores=j.elements.map(e=>{const t=e.tags,y=e.lat??e.center?.lat,x=e.lon??e.center?.lon;return{name:t["name:he"]||t.name||t.brand,kind:t.shop||t.amenity,lat:y,lon:x,dist:dist(la,lo,y,x),alt:[t.brand,t["name:en"],t.name]}}).filter(s=>s.lat);
-   stores.forEach(s=>{if(!dealsFor(s.name).length){const a=s.alt.find(n=>n&&dealsFor(n).length);if(a)s.name=s.name+" ("+a+")"}});
-   const n=stores.filter(s=>dealsFor(s.name).length).length;
-   $("nstat").textContent=`${stores.length} עסקים בטווח 900 מ', ב-${n} מהם יש לך הטבה.`;renderNear()}
-  catch(e){$("nstat").textContent="לא הצלחתי לטעון את מפת החנויות. נסה שוב."}
- },()=>{$("nstat").textContent="אין הרשאת מיקום. אפשר לאשר בהגדרות הטלפון."},{enableHighAccuracy:true,timeout:15000});
+  const la=p.coords.latitude,lo=p.coords.longitude;
+  if(!map){map=L.map("map",{zoomControl:false}).setView([la,lo],16);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);layer=L.layerGroup().addTo(map)}else map.setView([la,lo],16);
+  if(me)me.remove();me=L.marker([la,lo],{icon:L.divIcon({className:"me",iconSize:[16,16]})}).addTo(map);
+  $("nstat").textContent="מחפש עסקים בסביבה...";
+  const q=`[out:json][timeout:20];(nwr(around:1000,${la.toFixed(5)},${lo.toFixed(5)})[name][shop];nwr(around:1000,${la.toFixed(5)},${lo.toFixed(5)})[name][amenity~"^(restaurant|cafe|fast_food|fuel|cinema|pharmacy|bar|ice_cream)$"];nwr(around:1000,${la.toFixed(5)},${lo.toFixed(5)})[name][leisure~"^(fitness_centre|bowling_alley)$"];);out center 500;`;
+  try{const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:new URLSearchParams({data:q}),referrerPolicy:"no-referrer"});
+   if(!r.ok)throw 0;const j=await r.json();
+   stores=(j.elements||[]).map(e=>{const t=e.tags||{},y=e.lat??e.center?.lat,x=e.lon??e.center?.lon;return{name:String(t["name:he"]||t.name||t.brand||""),names:[t.name,t["name:he"],t["name:en"],t.brand,t["brand:he"]].filter(Boolean).map(String),lat:y,lon:x,dist:dist(la,lo,y,x)}}).filter(s=>s.lat&&s.name);
+   const n=stores.filter(s=>dealsFor(s.names).length).length;
+   $("nstat").textContent=`${stores.length} עסקים ברדיוס קילומטר. ב-${n} מהם יש לך הטבה.`;renderNear()}
+  catch{$("nstat").textContent="שירות המפות לא זמין כרגע. נסה שוב בעוד רגע."}
+  finally{$("loc").disabled=false;$("loc").textContent="רענן מיקום"}
+ },()=>{$("loc").disabled=false;$("nstat").textContent="אין הרשאת מיקום. אפשר להפעיל בהגדרות > פרטיות > שירותי מיקום > ספארי."},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
 }
-document.querySelector("nav").addEventListener("click",e=>{const v=e.target.dataset.v;if(!v)return;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));if(v==="near"&&map)map.invalidateSize()});
+function chips(){$("chips").innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+function show(v){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));if(v==="near"&&map)setTimeout(()=>map.invalidateSize(),0);store.set("tab",v)}
+document.querySelector(".tabs").addEventListener("click",e=>{const v=e.target.closest("button")?.dataset.v;if(v)show(v)});
+$("chips").addEventListener("click",e=>{const c=e.target.closest("button")?.dataset.c;if(c){cat=c;chips();renderAll()}});
 $("loc").addEventListener("click",locate);
 $("q").addEventListener("input",()=>{renderAll();renderNear()});
-$("wallet").addEventListener("change",e=>{const p=e.target.dataset.p;e.target.checked?off.delete(p):off.add(p);localStorage.setItem("off",JSON.stringify([...off]));renderAll();renderNear();renderWallet()});
-fetch("benefits.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{B=j.benefits||[];$("stat").textContent=j.lastSync?"עודכן: "+new Date(j.lastSync).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"}):"ממתין לסנכרון ראשון";renderAll();renderWallet();renderNear()});
+$("wallet").addEventListener("change",e=>{const p=e.target.dataset.p;if(!p)return;e.target.checked?off.delete(p):off.add(p);store.set("off",[...off]);renderWallet();renderAll();renderNear()});
+document.addEventListener("click",e=>{const b=e.target.closest(".it[data-i]");if(!b)return;const i=b.dataset.i,k=+i.slice(1);
+ if(i[0]==="a"&&sheetData[k])openSheet(sheetData[k][0],sheetData[k][1]);
+ if(i[0]==="n"&&nearData[k])openSheet(nearData[k].name,nearData[k].deals)});
+$("close").addEventListener("click",()=>$("sheet").close());
+$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))$("sheet").close()});
+chips();renderWallet();renderAll();show(["near","all","wallet","info"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
+fetch("benefits.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
+ B=(Array.isArray(j.benefits)?j.benefits:[]).filter(b=>b&&typeof b.merchant==="string"&&typeof b.program==="string");
+ const s=$("sync");
+ if(j.lastSync){s.textContent="עודכן "+new Date(j.lastSync).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"})+" · "+B.length+" הטבות";s.classList.add("ok")}else s.textContent="ממתין לסנכרון ראשון";
+ $("meta").textContent=j.lastSync?"סנכרון אחרון: "+new Date(j.lastSync).toLocaleString("he-IL"):"";
+ renderWallet();renderAll();renderNear()}).catch(()=>{$("sync").textContent="שגיאה בטעינת ההטבות"});
 }
