@@ -572,3 +572,16 @@ html[dir=ltr] .install{padding:14px 44px 14px 16px}
 .sh .x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:13px;min-width:32px;min-height:32px}
 .pwdlg form{display:grid;gap:10px}.pwdlg input{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--s2);color:var(--ink);padding:0 12px;font:inherit}
 .pwdlg .err{color:#ff9a93;min-height:1em;margin:0}
+.ith{display:flex;gap:12px;align-items:flex-start;min-width:0}.ith>div{min-width:0}
+.av{flex:none;position:relative;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.25);overflow:visible}
+.av b{font-size:16px;font-weight:800;color:#fff;letter-spacing:.5px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.av i{position:absolute;inset-block-end:-6px;inset-inline-end:-6px;font-style:normal;font-size:13px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--s2);border:1px solid var(--line)}
+.av.img{background:#fff;padding:5px;overflow:hidden}.av.img img{width:100%;height:100%;object-fit:contain}
+.av.big{width:60px;height:60px;border-radius:18px}.av.big b{font-size:22px}
+.shh{display:flex;align-items:center;gap:14px;margin-bottom:8px}.shh h3{margin:0}
+.hue0{background:linear-gradient(135deg,#3a5a8c,#1f2f4f)}.hue1{background:linear-gradient(135deg,#7a4a8c,#3e2451)}.hue2{background:linear-gradient(135deg,#8c4a5a,#4f1f2e)}
+.hue3{background:linear-gradient(135deg,#2f7a6a,#16403a)}.hue4{background:linear-gradient(135deg,#8c6a3a,#4f3a1a)}.hue5{background:linear-gradient(135deg,#4a6a8c,#22364f)}
+.hue6{background:linear-gradient(135deg,#5a7a3a,#2c401a)}.hue7{background:linear-gradient(135deg,#8c3a6a,#4f1a3a)}.hue8{background:linear-gradient(135deg,#3a7a8c,#1a3f4f)}
+.hue9{background:linear-gradient(135deg,#6a5a8c,#33294f)}.hue10{background:linear-gradient(135deg,#8c5a3a,#4f2c1a)}.hue11{background:linear-gradient(135deg,#4a8c6a,#1f4f38)}
+.ith>div{flex:1}
+.it .best{max-width:42vw;min-width:0}.it .best b{overflow-wrap:anywhere;font-size:clamp(18px,5.4vw,26px);line-height:1.1}

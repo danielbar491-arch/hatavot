@@ -86,9 +86,17 @@ const tpill=t=>`<span class="pill tp tp-${esc(TYPES[t]?t:"other")}">${esc(typeNa
 const srcName=x=>x.program!=="other"&&prog(x.program)?.name||x.source||"";
 function perProg(deals){const seen=new Set();return deals.filter(d=>!seen.has(d.program)&&seen.add(d.program))}
 const chipsRow=deals=>deals.length?`<div class="dchips">${perProg(deals).map((d,k)=>`<span class="dchip pc-${esc(d.program)}${k===0?" win":""}"><i></i>${esc(srcName(d))} <b>${esc(d.discount)}</b></span>`).join("")}</div>`:"";
+const CEMO={"אופנה":"👗","מסעדות":"🍽️","סופר":"🛒","דלק ורכב":"⛽","בילוי ותרבות":"🎬","חופשות וטיסות":"✈️","אלקטרוניקה":"📱","בית":"🛋️","בריאות ויופי":"💄","אונליין":"🌐"};
+function logoOf(title,deals){const l=(deals||[]).map(d=>d.logo).find(u=>typeof u==="string"&&/^logos\/[a-z0-9_-]+\.(webp|png|jpg)$/.test(u));return l||""}
+function avatar(title,deals,big){const t=String(title||"").trim();const l=logoOf(t,deals);
+ if(l)return `<span class="av${big?" big":""} img"><img src="${esc(l)}" alt="" loading="lazy" decoding="async"></span>`;
+ let h=0;for(const ch of t)h=(h*31+ch.codePointAt(0))>>>0;const w=t.replace(/["'׳״.]/g,"").split(/\s+/).filter(Boolean);
+ const ini=(w.length>1&&/[\u0590-\u05FFA-Za-z]/.test(w[1][0])?w[0][0]+w[1][0]:[...(w[0]||"?")].slice(0,2).join("")).toUpperCase();
+ const cat=(deals||[]).map(d=>d.category).find(c=>CEMO[c]);
+ return `<span class="av${big?" big":""} hue${h%12}"><b>${esc(ini)}</b>${cat?`<i>${CEMO[cat]}</i>`:""}</span>`}
 function item(i,title,sub,deals){const d=deals[0],hasC=sub.includes("cbadge");
  const more=deals.length>1?`<span class="more">+${deals.length-1} הטבות נוספות</span>`:"";
- return `<button type="button" class="it${d||hasC?"":" none"}${d?" pc-"+esc(d.program):""}" data-i="${i}" ${d||hasC?"":"disabled"}><div><h3>${esc(title)}</h3><div class="m">${sub}</div>${d?`<div class="tps">${tpill(d.type)}${more}</div>`:""}</div>${d?`<div class="best"><b>${esc(d.discount)}</b><span class="pill pc-${esc(d.program)}"><i></i>${esc(srcName(d))}</span></div>`:""}${chipsRow(deals)}</button>`}
+ return `<button type="button" class="it${d||hasC?"":" none"}${d?" pc-"+esc(d.program):""}" data-i="${i}" ${d||hasC?"":"disabled"}><div class="ith">${avatar(title,deals)}<div><h3>${esc(title)}</h3><div class="m">${sub}</div>${d?`<div class="tps">${tpill(d.type)}${more}</div>`:""}</div></div>${d?`<div class="best"><b>${esc(d.discount)}</b><span class="pill pc-${esc(d.program)}"><i></i>${esc(srcName(d))}</span></div>`:""}${chipsRow(deals)}</button>`}
 
 // ---- favorites, expiring soon, savings calculator & tracker (all on-device) ----
 const fkey=b=>[b.program,b.merchant,b.title].join("|");
@@ -137,7 +145,7 @@ function dealHtml(x,best){const u=safeUrl(x.url);
 function openSheet(title,deals,names,info){
  const cr=creditsFor(names||[title]);
  const types=[...new Set(deals.map(d=>typeName(d.type)))];
- sheetDeals=deals;sheetTitle=title;$("sheetBody").innerHTML=`<h3>${esc(title)}</h3><p class="sub">${deals.length===1?"הטבה אחת":deals.length+" הטבות"} בחנות הזו · ${esc(types.join(", "))}</p>`+(cr.length?`<div class="banner">יש לך כאן זיכוי: ${cr.map(c=>esc(nis(c.amount))+(c.note?" ("+esc(c.note)+")":"")).join(", ")}</div>`:"")+cardsFor(title).map(([x,k])=>`<button type="button" class="ccquick" data-cc="${k}">הצג כרטיס מועדון: ${esc(x.name)}</button>`).join("")+`<div class="calc"><label for="calcAmt">כמה אתה עומד לשלם?</label><input id="calcAmt" type="number" inputmode="decimal" min="0" step="1" placeholder="₪"><div class="quick">${[50,100,250,500].map(n=>`<button type="button" data-amt="${n}">${n} ₪</button>`).join("")}</div><div id="calcRes" class="calcres"></div></div>`+deals.map((x,k)=>dealHtml(x,k===0)).join("")+infoHtml(info)+`<div class="brbox"><button type="button" class="ghost brbtn" data-br="${esc(title)}">סניפים קרובים, שעות וניווט</button><div class="brlist"></div></div>`;
+ sheetDeals=deals;sheetTitle=title;$("sheetBody").innerHTML=`<div class="shh">${avatar(title,deals,1)}<h3>${esc(title)}</h3></div><p class="sub">${deals.length===1?"הטבה אחת":deals.length+" הטבות"} בחנות הזו · ${esc(types.join(", "))}</p>`+(cr.length?`<div class="banner">יש לך כאן זיכוי: ${cr.map(c=>esc(nis(c.amount))+(c.note?" ("+esc(c.note)+")":"")).join(", ")}</div>`:"")+cardsFor(title).map(([x,k])=>`<button type="button" class="ccquick" data-cc="${k}">הצג כרטיס מועדון: ${esc(x.name)}</button>`).join("")+`<div class="calc"><label for="calcAmt">כמה אתה עומד לשלם?</label><input id="calcAmt" type="number" inputmode="decimal" min="0" step="1" placeholder="₪"><div class="quick">${[50,100,250,500].map(n=>`<button type="button" data-amt="${n}">${n} ₪</button>`).join("")}</div><div id="calcRes" class="calcres"></div></div>`+deals.map((x,k)=>dealHtml(x,k===0)).join("")+infoHtml(info)+`<div class="brbox"><button type="button" class="ghost brbtn" data-br="${esc(title)}">סניפים קרובים, שעות וניווט</button><div class="brlist"></div></div>`;
  $("sheet").showModal();$("sheet").scrollTop=0}
 function renderOnline(){const q=norm($("q").value);let r=active().filter(b=>b.online===true||b.category==="אונליין"||b.site);
  if(q)r=r.filter(b=>norm([b.merchant,b.site,b.title,b.details].join(" ")).includes(q));
