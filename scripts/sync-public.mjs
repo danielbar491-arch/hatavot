@@ -80,13 +80,14 @@ const sources = {
       await more.click().catch(() => {}); await page.waitForTimeout(1500);
     }
     const rows = await page.$$eval("a[href*='/hacartis/']", els => els.map(a => ({ h: a.href, t: a.innerText })));
-    const CATS = { fashion: "אופנה", culture: "בילוי ותרבות", tourism: "תיירות ונופש", restaurants: "מסעדות", food: "מסעדות", home: "בית", electric: "חשמל ותקשורת", insurance: "ביטוח" };
+    const CATS = { fashion: "אופנה", culture: "בילוי ותרבות", tourism: "חופשות וטיסות", restautants: "מסעדות", restaurants: "מסעדות", home: "בית", elctricity: "אלקטרוניקה", electricity: "אלקטרוניקה", insurance: "ביטוח" };
     const out = [], seen = new Set();
     for (const r of rows) {
       const m = r.h.match(/\/hacartis\/([a-z-]+)\/([^/?#]+)\/?$/); if (!m || seen.has(r.h)) continue;
       const lines = r.t.split("\n").map(clean).filter(l => l && !/^(קוד הטבה|רוצה את ההטבה|שחזור קוד)$/.test(l) && !/הקופונים למבצע נגמרו/.test(l));
-      if (lines.length < 2) continue; seen.add(r.h);
-      const merchant = lines[0], offer = lines.slice(1).join(" ");
+      if (lines.length < 2 || /^כתום/.test(lines[0])) continue; seen.add(r.h);
+      const only = m[1] === "katom-isracard" ? " (רק בכרטיס ישראכרט של הבנק)" : m[1] === "katom-max" ? " (רק בכרטיס מקס של הבנק)" : "";
+      const merchant = lines[0], offer = lines.slice(1).join(" ").replace(/\s*למחזיקי MAX$/, "") + only;
       const t = merchant + " " + offer;
       let value = 0, discount = "";
       const pm = offer.match(/(\d+(?:\.\d+)?)\s*%/);
@@ -100,6 +101,20 @@ const sources = {
         category: CATS[m[1]] || catOf(t), howToRedeem: "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
         source: "מזרחי-טפחות - הכרטיס", url: r.h, online: /אונליין|באתר|eSIM|online/i.test(t) });
     }
+    // fixed discounts page: blocks of "name / description / N%"
+    try {
+      await page.goto("https://www.mizrahi-tefahot.co.il/hacartis/fixeddiscounts-all/", { waitUntil: "domcontentloaded", timeout: 60000 });
+      await page.waitForTimeout(4000); await autoScroll(page);
+      const L = (await page.evaluate(() => document.body.innerText)).split("\n").map(clean).filter(Boolean);
+      for (let i = 2; i < L.length; i++) {
+        if (!/^\d+(\.\d+)?%$/.test(L[i])) continue;
+        const merchant = L[i - 2], desc = L[i - 1], value = num(L[i]);
+        if (merchant.length > 40 || /^(הנחות קבועות|נמצאו)/.test(merchant)) continue;
+        out.push({ program: "mizrahi", merchant, title: `${value}% הנחה קבועה. ${desc}`, discount: `${value}% הנחה`, value, type: "club",
+          category: catOf(merchant + " " + desc), howToRedeem: "הנחה קבועה ללקוחות מזרחי-טפחות: משלמים בכרטיס האשראי של הבנק ומציגים אותו בקופה או מזמינים דרך אתר המועדון.",
+          source: "מזרחי-טפחות - הכרטיס", url: "https://www.mizrahi-tefahot.co.il/hacartis/fixeddiscounts-all/", online: false });
+      }
+    } catch (e) { console.log("mizrahi fixed failed:", e.message.slice(0, 80)); }
     return out;
   },
 };

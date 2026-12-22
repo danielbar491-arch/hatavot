@@ -26930,7 +26930,7 @@
    "discount": "20% הנחה",
    "value": 20,
    "type": "coupon",
-   "category": "תיירות ונופש",
+   "category": "חופשות וטיסות",
    "howToRedeem": "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
    "source": "מזרחי-טפחות - הכרטיס",
    "url": "https://www.mizrahi-tefahot.co.il/hacartis/tourism/airalo-hot-0926/",
@@ -26948,7 +26948,7 @@
    "discount": "15% הנחה",
    "value": 15,
    "type": "club",
-   "category": "תיירות ונופש",
+   "category": "חופשות וטיסות",
    "howToRedeem": "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
    "source": "מזרחי-טפחות - הכרטיס",
    "url": "https://www.mizrahi-tefahot.co.il/hacartis/tourism/esimo-hot-0525/",
@@ -26966,7 +26966,7 @@
    "discount": "30% הנחה",
    "value": 30,
    "type": "club",
-   "category": "תיירות ונופש",
+   "category": "חופשות וטיסות",
    "howToRedeem": "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
    "source": "מזרחי-טפחות - הכרטיס",
    "url": "https://www.mizrahi-tefahot.co.il/hacartis/tourism/nisim-esim-hot-0726/",
@@ -26984,7 +26984,7 @@
    "discount": "14% הנחה",
    "value": 14,
    "type": "club",
-   "category": "תיירות ונופש",
+   "category": "חופשות וטיסות",
    "howToRedeem": "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
    "source": "מזרחי-טפחות - הכרטיס",
    "url": "https://www.mizrahi-tefahot.co.il/hacartis/tourism/katom-abroad-hertz/",
@@ -27002,7 +27002,7 @@
    "discount": "מחיר מיוחד",
    "value": 0,
    "type": "coupon",
-   "category": "תיירות ונופש",
+   "category": "חופשות וטיסות",
    "howToRedeem": "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
    "source": "מזרחי-טפחות - הכרטיס",
    "url": "https://www.mizrahi-tefahot.co.il/hacartis/tourism/sky360-athens-kosher-hot-1026/",
@@ -27020,7 +27020,7 @@
    "discount": "מחיר מיוחד",
    "value": 0,
    "type": "coupon",
-   "category": "תיירות ונופש",
+   "category": "חופשות וטיסות",
    "howToRedeem": "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
    "source": "מזרחי-טפחות - הכרטיס",
    "url": "https://www.mizrahi-tefahot.co.il/hacartis/tourism/afunu-hot-1226/",
@@ -27033,26 +27033,8 @@
   },
   {
    "program": "mizrahi",
-   "merchant": "כתום. למחזיקי ישראכרט",
-   "title": "אתר חדש של הטבות",
-   "discount": "מחיר מיוחד",
-   "value": 0,
-   "type": "club",
-   "category": "בית",
-   "howToRedeem": "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
-   "source": "מזרחי-טפחות - הכרטיס",
-   "url": "https://www.mizrahi-tefahot.co.il/hacartis/katom-isracard/katom-isracard-hot-1126/",
-   "online": false,
-   "keywords": [
-    "כתום. למחזיקי ישראכרט"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-22"
-  },
-  {
-   "program": "mizrahi",
    "merchant": "rebar",
-   "title": "שייק בגודל L ב-7 ₪",
+   "title": "שייק בגודל L ב-7 ₪ (רק בכרטיס ישראכרט של הבנק)",
    "discount": "מחיר מיוחד",
    "value": 0,
    "type": "club",
@@ -27070,7 +27052,7 @@
   {
    "program": "mizrahi",
    "merchant": "Midea",
-   "title": "מפזר חום קרמי ב-485 ₪ כולל משלוח",
+   "title": "מפזר חום קרמי ב-485 ₪ כולל משלוח (רק בכרטיס ישראכרט של הבנק)",
    "discount": "מחיר מיוחד",
    "value": 0,
    "type": "club",
@@ -27088,7 +27070,7 @@
   {
    "program": "mizrahi",
    "merchant": "הטבת PREMIUM ב-Wolt",
-   "title": "שובר קנייה ב-25 ₪ בשווי 100 ₪",
+   "title": "שובר קנייה ב-25 ₪ בשווי 100 ₪ (רק בכרטיס ישראכרט של הבנק)",
    "discount": "מחיר מיוחד",
    "value": 0,
    "type": "club",
@@ -27106,7 +27088,7 @@
   {
    "program": "mizrahi",
    "merchant": "הטבת PREMIUM בקפה קפה",
-   "title": "ארוחת בוקר ישראלי זוגי ב-60 ₪",
+   "title": "ארוחת בוקר ישראלי זוגי ב-60 ₪ (רק בכרטיס ישראכרט של הבנק)",
    "discount": "מחיר מיוחד",
    "value": 0,
    "type": "club",
@@ -27124,7 +27106,7 @@
   {
    "program": "mizrahi",
    "merchant": "אצה",
-   "title": "שובר לרכישה ב-89 ₪ למימוש בשווי 150 ₪ למחזיקי MAX",
+   "title": "שובר לרכישה ב-89 ₪ למימוש בשווי 150 ₪ (רק בכרטיס מקס של הבנק)",
    "discount": "מחיר מיוחד",
    "value": 0,
    "type": "club",
@@ -27142,7 +27124,7 @@
   {
    "program": "mizrahi",
    "merchant": "בורגרים",
-   "title": "ארוחת שמיניית בורגרים + 2 תוספות ב- 120 ₪ למחזיקי MAX",
+   "title": "ארוחת שמיניית בורגרים + 2 תוספות ב- 120 ₪ (רק בכרטיס מקס של הבנק)",
    "discount": "מחיר מיוחד",
    "value": 0,
    "type": "club",
@@ -27160,7 +27142,7 @@
   {
    "program": "mizrahi",
    "merchant": "נוף מדבר",
-   "title": "נופש בצימרים בנוף המדברי ב-1,099 ₪ למחזיקי MAX",
+   "title": "נופש בצימרים בנוף המדברי ב-1,099 ₪ (רק בכרטיס מקס של הבנק)",
    "discount": "מחיר מיוחד",
    "value": 0,
    "type": "club",
@@ -27178,7 +27160,7 @@
   {
    "program": "mizrahi",
    "merchant": "מאפה נאמן",
-   "title": "2 עוגות פס שמרים קראנץ ב-39 ₪ למחזיקי MAX",
+   "title": "2 עוגות פס שמרים קראנץ ב-39 ₪ (רק בכרטיס מקס של הבנק)",
    "discount": "מחיר מיוחד",
    "value": 0,
    "type": "club",
@@ -27196,7 +27178,7 @@
   {
    "program": "mizrahi",
    "merchant": "Sherlocked",
-   "title": "חדרי בריחה עד 4 משתתפים ב–320 ₪ למחזיקי MAX",
+   "title": "חדרי בריחה עד 4 משתתפים ב–320 ₪ (רק בכרטיס מקס של הבנק)",
    "discount": "מחיר מיוחד",
    "value": 0,
    "type": "club",
@@ -27866,7 +27848,7 @@
    "discount": "מחיר מיוחד",
    "value": 0,
    "type": "club",
-   "category": "בית",
+   "category": "אלקטרוניקה",
    "howToRedeem": "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
    "source": "מזרחי-טפחות - הכרטיס",
    "url": "https://www.mizrahi-tefahot.co.il/hacartis/elctricity/voye-hot-0626/",
@@ -27884,7 +27866,7 @@
    "discount": "10% הנחה",
    "value": 10,
    "type": "coupon",
-   "category": "בית",
+   "category": "אלקטרוניקה",
    "howToRedeem": "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
    "source": "מזרחי-טפחות - הכרטיס",
    "url": "https://www.mizrahi-tefahot.co.il/hacartis/elctricity/alam-hot-1126/",
@@ -27902,7 +27884,7 @@
    "discount": "7% הנחה",
    "value": 7,
    "type": "club",
-   "category": "תיירות ונופש",
+   "category": "חופשות וטיסות",
    "howToRedeem": "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
    "source": "מזרחי-טפחות - הכרטיס",
    "url": "https://www.mizrahi-tefahot.co.il/hacartis/tourism/avis/",
@@ -27920,7 +27902,7 @@
    "discount": "18% הנחה",
    "value": 18,
    "type": "club",
-   "category": "תיירות ונופש",
+   "category": "חופשות וטיסות",
    "howToRedeem": "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
    "source": "מזרחי-טפחות - הכרטיס",
    "url": "https://www.mizrahi-tefahot.co.il/hacartis/tourism/shlomo-sixt/",
@@ -27938,7 +27920,7 @@
    "discount": "3% הנחה",
    "value": 3,
    "type": "club",
-   "category": "תיירות ונופש",
+   "category": "חופשות וטיסות",
    "howToRedeem": "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
    "source": "מזרחי-טפחות - הכרטיס",
    "url": "https://www.mizrahi-tefahot.co.il/hacartis/tourism/kishrey/",
@@ -27956,7 +27938,7 @@
    "discount": "3% הנחה",
    "value": 3,
    "type": "club",
-   "category": "תיירות ונופש",
+   "category": "חופשות וטיסות",
    "howToRedeem": "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
    "source": "מזרחי-טפחות - הכרטיס",
    "url": "https://www.mizrahi-tefahot.co.il/hacartis/tourism/discovery-tours/",
@@ -27974,7 +27956,7 @@
    "discount": "3% הנחה",
    "value": 3,
    "type": "club",
-   "category": "תיירות ונופש",
+   "category": "חופשות וטיסות",
    "howToRedeem": "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
    "source": "מזרחי-טפחות - הכרטיס",
    "url": "https://www.mizrahi-tefahot.co.il/hacartis/tourism/derechhahofesh/",
@@ -27992,7 +27974,7 @@
    "discount": "10% הנחה",
    "value": 10,
    "type": "club",
-   "category": "תיירות ונופש",
+   "category": "חופשות וטיסות",
    "howToRedeem": "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
    "source": "מזרחי-טפחות - הכרטיס",
    "url": "https://www.mizrahi-tefahot.co.il/hacartis/tourism/tal-limozine/",
@@ -28010,7 +27992,7 @@
    "discount": "7% הנחה",
    "value": 7,
    "type": "club",
-   "category": "תיירות ונופש",
+   "category": "חופשות וטיסות",
    "howToRedeem": "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
    "source": "מזרחי-טפחות - הכרטיס",
    "url": "https://www.mizrahi-tefahot.co.il/hacartis/tourism/autoeurope/",
@@ -28665,6 +28647,1595 @@
    "online": true,
    "keywords": [
     "קסטרו"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "Wolt",
+   "title": "שובר 100 ₪ ב-80 ₪. ועוד 25 נקודות Wonder",
+   "discount": "20% (שובר 100 ₪ ב-80 ₪)",
+   "value": 20,
+   "type": "voucher",
+   "category": "מסעדות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": true,
+   "keywords": [
+    "Wolt",
+    "מסעדה",
+    "וולט",
+    "משלוחים"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "מקדונלד'ס",
+   "title": "ארוחת ילדים ב-15 ₪ במקום 31 ₪. ועוד 25 נקודות Wonder",
+   "discount": "52% (ארוחת ילדים ב-15 ₪ במקום 31 ₪)",
+   "value": 52,
+   "type": "voucher",
+   "category": "מסעדות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "מקדונלד'ס"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "KFC",
+   "title": "שובר 150 ₪ ב-129 ₪",
+   "discount": "14% (שובר 150 ₪ ב-129 ₪)",
+   "value": 14,
+   "type": "voucher",
+   "category": "מסעדות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "KFC"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "EatZone",
+   "title": "שובר 150 ₪ ב-119 ₪. ועוד 25 נקודות Wonder. מסעדות משתתפות",
+   "discount": "21% (שובר 150 ₪ ב-119 ₪)",
+   "value": 21,
+   "type": "voucher",
+   "category": "מסעדות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": true,
+   "keywords": [
+    "EatZone"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "רמי לוי",
+   "title": "שובר 600 ₪ ב-535 ₪. ועוד 50 נקודות Wonder. התו המלא",
+   "discount": "11% (שובר 600 ₪ ב-535 ₪)",
+   "value": 11,
+   "type": "voucher",
+   "category": "סופר",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "רמי לוי",
+    "סופרמרקט"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "קרפור",
+   "title": "שובר 300 ₪ ב-259 ₪. ועוד 50 נקודות Wonder",
+   "discount": "14% (שובר 300 ₪ ב-259 ₪)",
+   "value": 14,
+   "type": "voucher",
+   "category": "סופר",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "קרפור",
+    "סופרמרקט"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "בנדיקט",
+   "title": "שובר 200 ₪ ב-165 ₪. ועוד 50 נקודות Wonder",
+   "discount": "18% (שובר 200 ₪ ב-165 ₪)",
+   "value": 18,
+   "type": "voucher",
+   "category": "מסעדות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "בנדיקט"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "סינמה סיטי",
+   "title": "זוג כרטיסים ב-49 ₪ במקום 100 ₪. ועוד 25 נקודות Wonder",
+   "discount": "51% (זוג כרטיסים ב-49 ₪ במקום 100 ₪)",
+   "value": 51,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "סינמה סיטי",
+    "קולנוע",
+    "סרט"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "פלאנט",
+   "title": "זוג כרטיסים ב-48 ₪ במקום 92 ₪. ועוד 25 נקודות Wonder",
+   "discount": "48% (זוג כרטיסים ב-48 ₪ במקום 92 ₪)",
+   "value": 48,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "פלאנט",
+    "קולנוע",
+    "סרט",
+    "yes",
+    "planet"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "רב חן",
+   "title": "זוג כרטיסים ב-48 ₪ במקום 92 ₪. ועוד 25 נקודות Wonder",
+   "discount": "48% (זוג כרטיסים ב-48 ₪ במקום 92 ₪)",
+   "value": 48,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "רב חן",
+    "קולנוע",
+    "סרט"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "הוט סינמה",
+   "title": "זוג כרטיסים ב-46 ₪ במקום 92 ₪. ועוד 25 נקודות Wonder",
+   "discount": "50% (זוג כרטיסים ב-46 ₪ במקום 92 ₪)",
+   "value": 50,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "הוט סינמה",
+    "קולנוע",
+    "סרט"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "קולנוע לב",
+   "title": "זוג כרטיסים ב-45 ₪ במקום 84 ₪. ועוד 25 נקודות Wonder",
+   "discount": "46% (זוג כרטיסים ב-45 ₪ במקום 84 ₪)",
+   "value": 46,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "קולנוע לב",
+    "קולנוע",
+    "סרט"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "קולנוע אילת",
+   "title": "כרטיס ב-19 ₪ במקום 32 ₪. ועוד 15 נקודות Wonder",
+   "discount": "41% (כרטיס ב-19 ₪ במקום 32 ₪)",
+   "value": 41,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "קולנוע אילת",
+    "קולנוע",
+    "סרט"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "תיאטרון הקאמרי",
+   "title": "זוג כרטיסים ב-119 ₪ במקום 440 ₪. ועוד 35 נקודות Wonder. בהצגות משתתפות",
+   "discount": "73% (זוג כרטיסים ב-119 ₪ במקום 440 ₪)",
+   "value": 73,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "תיאטרון הקאמרי",
+    "תיאטרון"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "קומי",
+   "title": "50 ₪ הנחה לכרטיס. ועוד 100 נקודות Wonder",
+   "discount": "50 ₪ הנחה לכרטיס",
+   "value": 0,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "קומי",
+    "סטנדאפ"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "מועדוני גריי",
+   "title": "50 ₪ הנחה לכרטיס. ועוד 100 נקודות Wonder",
+   "discount": "50 ₪ הנחה לכרטיס",
+   "value": 0,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "מועדוני גריי",
+    "סטנדאפ"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "ספארי רמת גן",
+   "title": "כניסה ב-79 ₪ במקום 129 ₪. ועוד 79 נקודות Wonder",
+   "discount": "39% (כניסה ב-79 ₪ במקום 129 ₪)",
+   "value": 39,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "ספארי רמת גן"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "אייסמול אילת",
+   "title": "החלקה חצי שעה ב-45 ₪ במקום 87 ₪. ועוד 25 נקודות Wonder",
+   "discount": "48% (החלקה חצי שעה ב-45 ₪ במקום 87 ₪)",
+   "value": 48,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "אייסמול אילת"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "שביל התפוזים",
+   "title": "ילד 77 ₪ במקום 99 ₪. מבוגר 52 ₪ במקום 66 ₪",
+   "discount": "ילד 77 ₪ במקום 99 ₪",
+   "value": 0,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "שביל התפוזים"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "גרביטי פארק עכו",
+   "title": "כניסה ב-46 ₪ במקום 59 ₪",
+   "discount": "22% (כניסה ב-46 ₪ במקום 59 ₪)",
+   "value": 22,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "גרביטי פארק עכו"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "GiftZone",
+   "title": "שובר 300 ₪ ב-259 ₪",
+   "discount": "14% (שובר 300 ₪ ב-259 ₪)",
+   "value": 14,
+   "type": "voucher",
+   "category": "אופנה",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "GiftZone",
+    "תו",
+    "קנייה"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "LOVE GIFT CARD",
+   "title": "שובר 150 ₪ ב-115 ₪. ועוד 25 נקודות Wonder",
+   "discount": "23% (שובר 150 ₪ ב-115 ₪)",
+   "value": 23,
+   "type": "voucher",
+   "category": "אופנה",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "LOVE GIFT CARD",
+    "תו",
+    "קנייה"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "DREAM CARD",
+   "title": "שובר 150 ₪ ב-109 ₪. ועוד 25 נקודות Wonder",
+   "discount": "27% (שובר 150 ₪ ב-109 ₪)",
+   "value": 27,
+   "type": "voucher",
+   "category": "אופנה",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "DREAM CARD",
+    "תו",
+    "קנייה",
+    "דרים",
+    "קארד"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "קסטרו",
+   "title": "שובר 150 ₪ ב-115 ₪. ועוד 25 נקודות Wonder",
+   "discount": "23% (שובר 150 ₪ ב-115 ₪)",
+   "value": 23,
+   "type": "voucher",
+   "category": "אופנה",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "קסטרו"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "SOHO",
+   "title": "שובר 200 ₪ ב-149 ₪. ועוד 50 נקודות Wonder",
+   "discount": "26% (שובר 200 ₪ ב-149 ₪)",
+   "value": 26,
+   "type": "voucher",
+   "category": "בית",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "SOHO"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "סולתם",
+   "title": "שובר 100 ₪ ב-60 ₪. ועוד 25 נקודות Wonder",
+   "discount": "40% (שובר 100 ₪ ב-60 ₪)",
+   "value": 40,
+   "type": "voucher",
+   "category": "בית",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "סולתם"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "ורדינון",
+   "title": "שובר 100 ₪ ב-65 ₪. ועוד 25 נקודות Wonder",
+   "discount": "35% (שובר 100 ₪ ב-65 ₪)",
+   "value": 35,
+   "type": "voucher",
+   "category": "בית",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "ורדינון"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "כיתן",
+   "title": "שובר 150 ₪ ב-109 ₪. ועוד 25 נקודות Wonder. בחנות בלבד",
+   "discount": "27% (שובר 150 ₪ ב-109 ₪)",
+   "value": 27,
+   "type": "voucher",
+   "category": "בית",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "כיתן"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "גולף קידס",
+   "title": "שובר 150 ₪ ב-109 ₪. ועוד 25 נקודות Wonder. בחנות בלבד",
+   "discount": "27% (שובר 150 ₪ ב-109 ₪)",
+   "value": 27,
+   "type": "voucher",
+   "category": "אופנה",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "גולף קידס"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "אינטימה",
+   "title": "שובר 150 ₪ ב-109 ₪. ועוד 25 נקודות Wonder. בחנות בלבד",
+   "discount": "27% (שובר 150 ₪ ב-109 ₪)",
+   "value": 27,
+   "type": "voucher",
+   "category": "אופנה",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "אינטימה"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "מיי בייבי ירכא",
+   "title": "כרטיס 150 ₪ ב-75 ₪. ועוד 15 נקודות Wonder",
+   "discount": "50% (כרטיס 150 ₪ ב-75 ₪)",
+   "value": 50,
+   "type": "voucher",
+   "category": "אופנה",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "מיי בייבי ירכא"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "Gifta",
+   "title": "שובר 200 ₪ ב-180 ₪. ועוד 25 נקודות Wonder",
+   "discount": "10% (שובר 200 ₪ ב-180 ₪)",
+   "value": 10,
+   "type": "voucher",
+   "category": "אופנה",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "Gifta",
+    "תו",
+    "קנייה"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "poalimwonder",
+   "merchant": "מוזיאון האשליות",
+   "title": "50 ₪ הנחה לכרטיס (119 ₪). תמורת 25 נקודות Wonder",
+   "discount": "50 ₪ הנחה לכרטיס (119 ₪)",
+   "value": 0,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "קונים את השובר באפליקציית Poalim Wonder (חלק מההטבות דורשות גם נקודות Wonder) ומממשים בבית העסק.",
+   "source": "Poalim Wonder",
+   "url": "https://www.bankhapoalim.co.il/he/Poalim-Wonder",
+   "online": false,
+   "keywords": [
+    "מוזיאון האשליות"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "תיאטרון הקאמרי",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "תיאטרון הקאמרי"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "אברהם טורס",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "אברהם טורס"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "סקצ'רס",
+   "title": "5% הנחה אוטומטית בחיוב. לא בסניפי עודפים",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "אופנה",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "סקצ'רס"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "טבע נאות",
+   "title": "4% הנחה אוטומטית בחיוב. בסניפים ובאתר",
+   "discount": "4% הנחה",
+   "value": 4.0,
+   "type": "credit",
+   "category": "אופנה",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "טבע נאות"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "בוניטה דה מאס",
+   "title": "5% הנחה אוטומטית בחיוב. לא בעודפים, מחסנים ואתר",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "אופנה",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "בוניטה דה מאס"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "אייס קיוב",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "אופנה",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "אייס קיוב"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "הוויאנס",
+   "title": "7% הנחה אוטומטית בחיוב. לא במחסנים ובכמה סניפים",
+   "discount": "7% הנחה",
+   "value": 7.0,
+   "type": "credit",
+   "category": "אופנה",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "הוויאנס"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "אפרודיטה",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "אופנה",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "אפרודיטה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "לאב-סי אנד שלס",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "אופנה",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "לאב-סי אנד שלס"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "מגה ספורט",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "אופנה",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "מגה ספורט"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "אופטיקה הלפרין",
+   "title": "4% הנחה אוטומטית בחיוב",
+   "discount": "4% הנחה",
+   "value": 4.0,
+   "type": "credit",
+   "category": "בריאות ויופי",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "אופטיקה הלפרין"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "זהבי עצמון",
+   "title": "3% הנחה אוטומטית בחיוב",
+   "discount": "3% הנחה",
+   "value": 3.0,
+   "type": "credit",
+   "category": "בית",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "זהבי עצמון"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "מועדון הכותנה",
+   "title": "5% הנחה אוטומטית בחיוב. רק באתר",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "בית",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": true,
+   "keywords": [
+    "מועדון הכותנה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "בודי שופ",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "בריאות ויופי",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "בודי שופ"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "הום סטייל",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "בית",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "הום סטייל"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "TAKE A NAP",
+   "title": "4% הנחה אוטומטית בחיוב",
+   "discount": "4% הנחה",
+   "value": 4.0,
+   "type": "credit",
+   "category": "בית",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "TAKE A NAP"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "אולימפיה",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "בית",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "אולימפיה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "פרשופ",
+   "title": "4% הנחה אוטומטית בחיוב",
+   "discount": "4% הנחה",
+   "value": 4.0,
+   "type": "credit",
+   "category": "מסעדות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "פרשופ"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "מאפיית לה פרינה",
+   "title": "8% הנחה אוטומטית בחיוב",
+   "discount": "8% הנחה",
+   "value": 8.0,
+   "type": "credit",
+   "category": "מסעדות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "מאפיית לה פרינה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "פיצה עגבניה",
+   "title": "4% הנחה אוטומטית בחיוב",
+   "discount": "4% הנחה",
+   "value": 4.0,
+   "type": "credit",
+   "category": "מסעדות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "פיצה עגבניה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "לחם ארז",
+   "title": "4% הנחה אוטומטית בחיוב",
+   "discount": "4% הנחה",
+   "value": 4.0,
+   "type": "credit",
+   "category": "מסעדות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "לחם ארז"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "קנסאי",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "מסעדות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "קנסאי"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "בורגראנץ'",
+   "title": "4% הנחה אוטומטית בחיוב",
+   "discount": "4% הנחה",
+   "value": 4.0,
+   "type": "credit",
+   "category": "מסעדות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "בורגראנץ'"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "מיסטר פרצלס",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "מסעדות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "מיסטר פרצלס"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "AVIS",
+   "title": "5% הנחה אוטומטית בחיוב. ועוד 6% בהזמנה באתר או בטלפון כלקוח דיסקונט (השכרת רכב בחו\"ל)",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "AVIS"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "טרקלין חשמל",
+   "title": "2% הנחה אוטומטית בחיוב",
+   "discount": "2% הנחה",
+   "value": 2.0,
+   "type": "credit",
+   "category": "אלקטרוניקה",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "טרקלין חשמל"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "סאני תקשורת - סמסונג",
+   "title": "4.5% הנחה אוטומטית בחיוב",
+   "discount": "4.5% הנחה",
+   "value": 4.5,
+   "type": "credit",
+   "category": "אלקטרוניקה",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "סאני תקשורת - סמסונג"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "ברלינגטון אינגליש",
+   "title": "5% הנחה אוטומטית בחיוב. לימודי אנגלית",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "בית",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "ברלינגטון אינגליש"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "הולמס פלייס ספא",
+   "title": "4% הנחה אוטומטית בחיוב",
+   "discount": "4% הנחה",
+   "value": 4.0,
+   "type": "credit",
+   "category": "בריאות ויופי",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "הולמס פלייס ספא"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "רשת מלונות בראון",
+   "title": "5% הנחה אוטומטית בחיוב. במלונות נבחרים",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "רשת מלונות בראון"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "דליטקס",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "סופר",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "דליטקס"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "תכשיטי צבאן",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "אופנה",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "תכשיטי צבאן"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "Eye Glow",
+   "title": "8% הנחה אוטומטית בחיוב. רק באתר",
+   "discount": "8% הנחה",
+   "value": 8.0,
+   "type": "credit",
+   "category": "אופנה",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": true,
+   "keywords": [
+    "Eye Glow"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "מלונות איביס ירושלים",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "מלונות איביס ירושלים"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "מלון מדיסון נהריה",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "מלון מדיסון נהריה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "מלון מטרופוליטן",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "מלון מטרופוליטן"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "אברהם הוסטל",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "אברהם הוסטל"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "מלון מיוז",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "מלון מיוז"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "מלונות ישראל קנדה",
+   "title": "5% הנחה אוטומטית בחיוב. בהזמנה באתר או בטלפון",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "מלונות ישראל קנדה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "עגליס",
+   "title": "5% הנחה אוטומטית בחיוב. מוצרי תינוקות",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "בית",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "עגליס"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "LEE",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "אופנה",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "LEE"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "רהיטי קיסר",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "בית",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "רהיטי קיסר"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "BRADEX",
+   "title": "10% הנחה אוטומטית בחיוב",
+   "discount": "10% הנחה",
+   "value": 10.0,
+   "type": "credit",
+   "category": "בית",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "BRADEX"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "Highwood",
+   "title": "5% הנחה אוטומטית בחיוב. רק באתר",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "בית",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": true,
+   "keywords": [
+    "Highwood"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "Sweetweet",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "מסעדות",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "Sweetweet"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "דונה ויקטוריה",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "אופנה",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "דונה ויקטוריה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "WRANGLER",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "אופנה",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "WRANGLER"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "NEW ERA",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "אופנה",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "NEW ERA"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "איל מקיאג'",
+   "title": "5% הנחה אוטומטית בחיוב",
+   "discount": "5% הנחה",
+   "value": 5.0,
+   "type": "credit",
+   "category": "בריאות ויופי",
+   "howToRedeem": "משלמים בכרטיס מפתח דיסקונט וההנחה ניתנת אוטומטית בחיוב.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/discount_key-participating_businesses",
+   "online": false,
+   "keywords": [
+    "איל מקיאג'"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "חניה בכחול-לבן (פנגו)",
+   "title": "עד 3 שעות חניה חינם ביום, חמישי 17:00 עד מוצאי שבת, עד 15 פעמים בחודש. מותנה בחיוב חודשי מינימלי בכרטיס (1,250 ₪ לסטודנטים עד גיל 25, 5,500 ₪ מגיל 26). מפעילים דרך פנגו.",
+   "discount": "חניה חינם עד 3 שעות",
+   "value": 0,
+   "type": "credit",
+   "category": "דלק ורכב",
+   "howToRedeem": "משלמים על החניה דרך פנגו עם כרטיס מפתח דיסקונט.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/key-saving/",
+   "online": false,
+   "keywords": [
+    "חניה",
+    "פנגו",
+    "כחול לבן"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "discountkey",
+   "merchant": "חניונים משתתפים (פנגו)",
+   "title": "חניה עד 50 ₪ ליום חינם: א'-ד' מ-17:00, ומחמישי 17:00 כל סוף השבוע, עד 31 פעמים בחודש. מותנה בחיוב חודשי מינימלי בכרטיס.",
+   "discount": "חניה חינם עד 50 ₪",
+   "value": 0,
+   "type": "credit",
+   "category": "דלק ורכב",
+   "howToRedeem": "משלמים על החניון דרך פנגו עם כרטיס מפתח דיסקונט.",
+   "source": "מפתח דיסקונט",
+   "url": "https://www.discountbank.co.il/private/credit-cards/discount-key/key-saving/",
+   "online": false,
+   "keywords": [
+    "חניה",
+    "חניון",
+    "פנגו"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "leumibonus",
+   "merchant": "תו בונוס למזון ופארם",
+   "title": "תוספת של 7.5% עד 20% לשובר למזון ופארם, לפי הדרגה בבנק. עד 1,000 ₪ לבית עסק בחודש.",
+   "discount": "עד 20% תוספת",
+   "value": 20,
+   "type": "voucher",
+   "category": "סופר",
+   "howToRedeem": "רוכשים את התו באתר לאומי בונוס בעזרת הבונוסים שנצברים מהחיובים בכרטיס.",
+   "source": "לאומי בונוס",
+   "url": "https://leumi.co.il/he/bonus",
+   "online": false,
+   "keywords": [
+    "סופר",
+    "סופרמרקט",
+    "פארם",
+    "תו"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "leumi",
+   "merchant": "ביטוח נסיעות לחו\"ל (AIG)",
+   "title": "5 ימי ביטוח נסיעות חינם בכרטיסי ויזה של לאומי, כולל כרטיס הסטודנטים.",
+   "discount": "5 ימים חינם",
+   "value": 0,
+   "type": "credit",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "מפעילים את ההטבה דרך לאומי לפני הנסיעה.",
+   "source": "בנק לאומי",
+   "url": "https://www.leumi.co.il/he/credit-cards",
+   "online": true,
+   "keywords": [
+    "ביטוח",
+    "חול",
+    "נסיעות"
    ],
    "validUntil": "",
    "seen": "2026-12-22"
