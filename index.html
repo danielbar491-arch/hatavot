@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07090c">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
-<link rel="stylesheet" href="styles.css?v=71de69b390">
+<link rel="stylesheet" href="styles.css?v=e8e5b04603">
 </head>
 <body>
 <header class="top">
@@ -57,6 +57,7 @@
   <section id="v-all" class="view" aria-label="כל ההטבות">
     <p class="paylbl">איך מממשים?</p><div id="paychips" class="chips paychips"></div>
     <div id="chips" class="chips"></div>
+    <div id="prodbox" class="prodbox" hidden></div>
     <div id="all" class="list"></div>
   </section>
 
@@ -70,6 +71,7 @@
     <div id="savebox" class="savebox"></div>
     <p class="hint">בכל חנות: הקלד את סכום הקנייה, ולחץ "מימשתי את ההטבה". החיסכון נרשם רק בטלפון שלך.</p>
     <div id="savedetail" class="savedetail"></div>
+    <div id="monthrep" class="monthrep"></div>
     <h2>הזיכויים שלי</h2>
     <p class="hint">זיכויים, שוברים וכרטיסי מתנה. כשתהיה ליד החנות, תקפוץ לך תזכורת. נשמר רק בטלפון שלך.</p>
     <form id="cform" class="cform" autocomplete="off">
@@ -128,6 +130,10 @@
       <button type="button" class="hubi" data-go="guide"><span class="hic hic-book" aria-hidden="true"></span><span><b>מדריך למשתמש</b><small>איך משתמשים בכל מסך</small></span></button>
       <button type="button" class="hubi" data-go="info"><span class="hic hic-lock" aria-hidden="true"></span><span><b>אבטחה ופרטיות</b><small>נעילת אפליקציה ואיך המידע שלך מוגן</small></span></button>
     </div>
+    <div class="dispset"><h3>🎨 תצוגה</h3>
+      <p class="dl">מצב מסך</p><div class="seg" id="themeSeg"><button type="button" data-th="auto">אוטומטי</button><button type="button" data-th="dark">כהה</button><button type="button" data-th="light">בהיר</button></div>
+      <p class="dl">גודל טקסט</p><div class="seg" id="sizeSeg"><button type="button" data-ts="1">רגיל</button><button type="button" data-ts="1.12">גדול</button><button type="button" data-ts="1.25">גדול מאוד</button></div>
+    </div>
     <div class="move"><h3>📲 מעבר לטלפון חדש</h3><ol><li>בטלפון הישן: לחץ "גבה עכשיו" ושלח את הקובץ לעצמך (Drive, וואטסאפ או מייל).</li><li>בטלפון החדש: התקן את האפליקציה, ובמסך הפתיחה לחץ "שחזר מגיבוי" ובחר את הקובץ.</li><li>הכל עובר: הכרטיסים שבחרת, זיכויים, BuyMe, כרטיסי מועדון, ימי חיוב, מועדפים, חיסכון והשם שלך.</li></ol><div class="io"><button type="button" class="cta" data-bk2>גבה עכשיו</button><label for="c-import" class="ghost">שחזר מגיבוי</label></div><p class="hint">הקובץ נשמר אצלך בלבד ולא עובר דרך שום שרת שלנו. שמור אותו במקום בטוח.</p></div>
   </section>
   <section id="v-feedback" class="view" aria-label="הערות ושיפורים">
@@ -185,6 +191,6 @@
 
 <script src="vendor/leaflet/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
 <script src="i18n.js?v=86fe507759"></script>
-<script src="app.js?v=da3574c314"></script>
+<script src="app.js?v=90261b5d44"></script>
 </body>
 </html>

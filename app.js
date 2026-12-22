@@ -115,13 +115,29 @@ function saveFor(x,amt){const v=pctOf(x);if(!v||!(amt>0))return null;if(+x.minSp
 let saved=store.get("saved",[]);
 const ym=()=>today().slice(0,7);
 function savedSum(pfx){return saved.filter(s=>s.date.startsWith(pfx)).reduce((t,s)=>t+s.saved,0)}
-function renderSaved(){const e=$("savebox");if(!e)return;const m=savedSum(ym()),y=savedSum(today().slice(0,4));
+function renderSaved(){monthReport();const e=$("savebox");if(!e)return;const m=savedSum(ym()),y=savedSum(today().slice(0,4));
  e.innerHTML=`<div class="sv"><b>${esc(nis(m))}</b><span>חסכת החודש</span></div><div class="sv"><b>${esc(nis(y))}</b><span>חסכת השנה</span></div><div class="sv"><b>${saved.length}</b><span>פעמים שמימשת הטבה</span></div>`;
  const s=$("st-s");if(s)s.textContent=nis(m);
  const dd=$("savedetail");if(!dd)return;const mm=saved.filter(x=>x.date.startsWith(ym()));const by={};mm.forEach(x=>{const n=srcNameP(x.program);by[n]=(by[n]||0)+x.saved});
  const rows=Object.entries(by).sort((p,q)=>q[1]-p[1]);
  dd.innerHTML=(rows.length?`<h3>החודש לפי כרטיס</h3><div class="sbars">${rows.map(([n,v])=>`<div class="sbar"><span>${esc(n)}</span><i data-w="${Math.max(6,Math.round(v/rows[0][1]*100))}"></i><b>${esc(nis(v))}</b></div>`).join("")}</div>`:"")+
  (saved.length?`<h3>מימושים אחרונים</h3><div class="shist">${saved.map((x,k)=>[x,k]).slice(-8).reverse().map(([x,k])=>`<div class="sh"><div><b>${esc(x.store)}</b><span class="m">${esc(fmtDate(x.date))} · ${esc(srcNameP(x.program))} · קנייה של ${esc(nis(x.amount))}</span></div><b class="g">${esc(nis(x.saved))}</b><button type="button" class="x" data-sdel="${k}" aria-label="מחק רישום">✕</button></div>`).join("")}</div><p class="hint">החיסכון מחושב לפי תנאי ההטבה וסכום הקנייה שהקלדת, ולכן הוא הערכה.</p>`:"");dd.querySelectorAll("[data-w]").forEach(i=>i.style.setProperty("--w",i.dataset.w+"%"))}
+function monthReport(){const el=$("monthrep");if(!el)return;
+ const cur=ym(),d=new Date(cur+"-01T12:00:00");d.setMonth(d.getMonth()-1);const prev=d.toISOString().slice(0,7);
+ const m=savedSum(cur),p=savedSum(prev);const mm=saved.filter(x=>x.date.startsWith(cur));
+ const byStore={};mm.forEach(x=>byStore[x.store]=(byStore[x.store]||0)+x.saved);const top=Object.entries(byStore).sort((a,b)=>b[1]-a[1])[0];
+ const months={};saved.forEach(x=>{const k=x.date.slice(0,7);months[k]=(months[k]||0)+x.saved});const best=Object.entries(months).sort((a,b)=>b[1]-a[1])[0];
+ const used=new Set(saved.map(x=>norm(x.store)));
+ const seen=new Set();const unused=active().filter(b=>(b.value||0)>=15&&!used.has(norm(b.merchant))).sort(byValue).filter(b=>{const k=norm(b.merchant);if(seen.has(k))return false;seen.add(k);return true}).slice(0,6);
+ const delta=p?Math.round((m-p)/p*100):null;
+ el.innerHTML=`<h3>📊 הדוח החודשי</h3><div class="mr-grid">
+  <div class="mr"><small>החודש</small><b>${esc(nis(m))}</b>${delta!=null?`<em class="${delta>=0?"up":"down"}">${delta>=0?"▲":"▼"} ${Math.abs(delta)}% מהחודש שעבר</em>`:`<em>${p?"":"אין עדיין נתונים מהחודש שעבר"}</em>`}</div>
+  <div class="mr"><small>החודש שעבר</small><b>${esc(nis(p))}</b></div>
+  <div class="mr"><small>החנות שבה חסכת הכי הרבה החודש</small><b>${top?esc(top[0]):"עוד אין"}</b>${top?`<em>${esc(nis(top[1]))}</em>`:""}</div>
+  <div class="mr"><small>החודש הכי טוב שלך</small><b>${best?esc(fmtDate(best[0]+"-01").slice(3)):"עוד אין"}</b>${best?`<em>${esc(nis(best[1]))}</em>`:""}</div></div>
+  ${unused.length?`<h3>💡 הטבות שוות שעוד לא ניצלת</h3><div class="mr-un">${unused.map(b=>`<button type="button" class="mr-u" data-um="${esc(b.merchant)}"><span><b>${esc(b.merchant)}</b><small>${esc(srcName(b))}</small></span><b class="pb-v">${esc(b.discount||"")}</b></button>`).join("")}</div>`:""}
+  <p class="hint">הדוח מחושב מהמימושים שסימנת ב"מימשתי את ההטבה", ונשמר רק בטלפון שלך.</p>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-um]");if(!b)return;const n=b.dataset.um;openSheet(n,active().filter(d=>d.merchant===n).sort(byValue))});
 function srcNameP(p){const q=PROGRAMS.find(z=>z.id===p);return q?q.name:p}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-sdel]");if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="בטוח?";return}saved.splice(+b.dataset.sdel,1);store.set("saved",saved);renderSaved()});
 let sheetDeals=[],sheetTitle="";
@@ -161,7 +177,7 @@ function renderOnline(){const q=norm($("q").value);let r=active().filter(b=>b.on
  const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch{return""}};
  $("online").innerHTML=keys.length?keys.map((k,i)=>item("o"+i,k,esc(host(by[k].find(b=>b.site)?.site||"")||by[k][0].category||"אונליין"),by[k])).join(""):`<div class="empty">${B.length?"אין כרגע הטבות אונליין":"הטבות האונליין יופיעו כאן אחרי הסנכרון."}</div>`}
 let onlineData=[];
-function renderAll(){renderOnline();const q=norm($("q").value);let r=active();
+function renderAll(){renderOnline();monthReport();const q=norm($("q").value);let r=active();
  if(cat==="★ מועדפים")r=r.filter(b=>fav.has(fkey(b)));else if(cat==="נגמר בקרוב")r=r.filter(soon);else if(cat!=="הכל")r=r.filter(b=>b.category===cat);
  {const pt=(PAYS.find(p=>p[0]===pay)||[])[1];if(pt)r=r.filter(b=>pt.includes(b.type))}
  if(q)r=r.filter(b=>norm([b.merchant,b.title,b.category,b.details,(b.keywords||[]).join(" ")].join(" ")).includes(q));
@@ -169,6 +185,47 @@ function renderAll(){renderOnline();const q=norm($("q").value);let r=active();
  const keys=Object.keys(by).sort((a,b)=>byValue(by[a].sort(byValue)[0],by[b].sort(byValue)[0]));
  sheetData=keys.map(k=>[k,by[k]]);
  $("all").innerHTML=keys.length?keys.map((k,i)=>item("a"+i,k,`${esc(by[k][0].category||"")}${by[k].length>1?" · "+by[k].length+" הטבות":""}`,by[k])).join(""):`<div class="empty">${B.length?"לא נמצאה הטבה מתאימה":"ההטבות יופיעו כאן אחרי הסנכרון הראשון."}</div>`}
+// ---- search by product: "נעלי ספורט" -> relevant stores, best deal, best card, nearest branch ----
+const PRODUCTS=[
+ {w:["נעל","נעליים","סניקרס","shoes","sneakers"],cat:"אופנה",b:["נייקי","nike","אדידס","adidas","פומה","puma","foot locker","פוטלוקר","סקופ","נעלי","אלדו","aldo","mega sport","מגה ספורט","אלוף ספורט","שוז","skechers","סקצ'רס","new balance","ניו באלאנס","קרוקס","crocs","ספורט"]},
+ {w:["ספורט","כושר","ריצה","אימון"],cat:"אופנה",b:["ספורט","nike","adidas","puma","מגה ספורט","אלוף ספורט","decathlon","דקטלון","הולמס פלייס","כושר","gym","fitness"]},
+ {w:["בגד","בגדים","חולצ","מכנס","שמל","ג'ינס","הלבשה"],cat:"אופנה",b:[]},
+ {w:["פיצה","pizza"],cat:"מסעדות",b:["פיצה","pizza","דומינוס","domino","פיצה האט","pizza hut","פאפא ג'ונס","papa john"]},
+ {w:["המבורגר","בורגר","burger"],cat:"מסעדות",b:["בורגר","burger","מקדונלד","mcdonald","בורגר קינג","burger king","בורגראנץ","מוזס","agadir","אגדיר","BBB","גולדה"]},
+ {w:["סושי","sushi","אסייתי"],cat:"מסעדות",b:["סושי","sushi","ג'פניקה","japanika","גיראף","giraffe","מוזס","wok","ווק"]},
+ {w:["קפה","coffee","בית קפה"],cat:"מסעדות",b:["קפה","cafe","coffee","ארומה","aroma","קפה קפה","לנדוור","landwer","גרג","greg","רולדין","roladin","קפה ג'ו","joe"]},
+ {w:["גלידה","ice cream"],cat:"מסעדות",b:["גלידה","גולדה","ויקטורי","ice","אניטה","anita","בן אנד","ben &"]},
+ {w:["מסעדה","ארוחה","אוכל"],cat:"מסעדות",b:[]},
+ {w:["סרט","קולנוע","cinema"],cat:"בילוי ותרבות",b:["סינמה","cinema","יס פלאנט","yes planet","לב","רב חן","סינמה סיטי","הוט סינמה","סרט","קולנוע"]},
+ {w:["הופעה","הצגה","תיאטרון","מופע"],cat:"בילוי ותרבות",b:["תיאטרון","הצגה","מופע","הופעה","קומדי","בר"]},
+ {w:["דלק","בנזין","תדלוק","סולר"],cat:"דלק ורכב",b:["סונול","sonol","פז","paz","דלק","delek","דור אלון","ten","טן","yellow","ילו"]},
+ {w:["טלפון","סלולרי","אייפון","מחשב","לפטופ","טלוויזיה","אוזניות","חשמל"],cat:"אלקטרוניקה",b:["ksp","באג","bug","איביי","מחסני חשמל","payngo","שקם","אלקטריק","idigital","איי דיגיטל","מעבדת","סלולר","אופיס דיפו","טרקלין חשמל","ביג אלקטריק"]},
+ {w:["רהיט","ספה","מיטה","מזרן","כלי בית","מצעים","מטבח"],cat:"בית",b:["איקאה","ikea","הום סנטר","ace","אייס","fox home","פוקס הום","ורדינון","זארה הום","גולברי","ריהוט","עמינח","ד\"ר גב","סלטו","כלי בית","הסטוק","ביתילי","לאגו"]},
+ {w:["צעצוע","צעצועים","משחק","ילדים","תינוק"],cat:"בית",b:["toys","טויס","שילב","שגב","מוצצים","קרטר","carter","בייבי","baby","כפר השעשועים","משחקים"]},
+ {w:["ספר","ספרים"],cat:"בילוי ותרבות",b:["סטימצקי","steimatzky","צומת ספרים","ספר","ספרים"]},
+ {w:["משקפיים","עדשות","אופטיקה"],cat:"בריאות ויופי",b:["אופטיקה","הלפרין","אופטי","עדשות","משקפ"]},
+ {w:["קוסמטיקה","בושם","איפור","טיפוח"],cat:"בריאות ויופי",b:["סופר פארם","super-pharm","סופר-פארם","בי","be","לאליין","laline","סבון","sabon","מאק","mac","בושם","קוסמטיק","קיקו"]},
+ {w:["תרופות","פארם","בית מרקחת"],cat:"בריאות ויופי",b:["סופר פארם","סופר-פארם","be","גוד פארם","good pharm","פארם"]},
+ {w:["סופר","קניות","מכולת","מזון"],cat:"סופר",b:[]},
+ {w:["מלון","צימר","חופשה","נופש"],cat:"חופשות וטיסות",b:["מלון","hotel","צימר","ישרוטל","isrotel","פתאל","fattal","דן","dan","booking","בוקינג","hotels.com"]},
+ {w:["טיסה","טיסות","כרטיס טיסה"],cat:"חופשות וטיסות",b:["אל על","el al","ישראייר","israir","ארקיע","arkia","טיסה","טיסות","issta","איסתא"]},
+];
+function productHit(q){const n=norm(q);if(n.length<2)return null;return PRODUCTS.find(p=>p.w.some(w=>{const m=norm(w);return n.includes(m)||(n.length>=3&&m.startsWith(n))}))}
+async function renderProduct(){const el=$("prodbox");if(!el)return;const q=$("q").value.trim();const P=productHit(q);
+ if(!P){el.hidden=true;el.innerHTML="";return}
+ if(!$("v-all").classList.contains("on"))show("all");
+ const bn=P.b.map(norm).filter(x=>x.length>1),wn=P.w.map(norm);
+ const rel=active().filter(d=>{const t=norm([d.merchant,d.title,d.details,(d.keywords||[]).join(" ")].join(" "));
+  return wn.some(w=>t.includes(w))||bn.some(b=>norm(d.merchant).includes(b))||(!bn.length&&d.category===P.cat)});
+ const by={},nm={};rel.forEach(d=>{const k=norm(d.merchant);nm[k]=nm[k]||d.merchant;(by[k]=by[k]||[]).push(d)});
+ let rows=Object.entries(by).map(([k,ds])=>({m:nm[k],ds:ds.sort(byValue)}));
+ const here=lastLL;let br={};if(here){try{const Pl=await places();for(const r of rows){const k=Object.keys(Pl.br).find(x=>norm(x)===norm(r.m));if(k){let best=1e9;for(const b of Pl.br[k]){const d=dist(here[0],here[1],b[0],b[1]);if(d<best)best=d}r.d=best}}}catch{}}
+ const near=r=>(r.d??9e9)<3000?1:0;rows.sort((x,y)=>near(y)-near(x)||byValue(x.ds[0],y.ds[0]));
+ rows=rows.slice(0,8);
+ if(!rows.length){el.hidden=true;return}
+ sheetData.push(...rows.map(r=>[r.m,r.ds]));const base=sheetData.length-rows.length;
+ el.hidden=false;el.innerHTML=`<div class="pb-h"><span class="pb-ic" aria-hidden="true">🛍️</span><div><b>הכי משתלם לקנות ${esc(q)}</b><small>${here?"לפי ההנחה והמרחק ממך":"לפי גובה ההנחה. אשר מיקום כדי לראות גם מה קרוב"}</small></div></div>`+
+  rows.map((r,i)=>{const d=r.ds[0];return `<button type="button" class="pb-r" data-i="a${base+i}"><span class="pb-n"><b>${esc(r.m)}</b><small>${r.d!=null&&r.d<50000?"סניף ב-"+distTxt(r.d)+" · ":""}${r.ds.length>1?r.ds.length+" הטבות":"הטבה אחת"}</small></span><span class="pill pc-${esc(d.program)}"><i></i>${esc(srcName(d))}</span><b class="pb-v">${esc(d.discount||"")}</b></button>`}).join("")}
 let nearData=[];
 
 let mapLocked=true;
@@ -397,9 +454,9 @@ $("replayPick").addEventListener("click",()=>openPicker());
 $("paychips").addEventListener("click",e=>{const p=e.target.closest("button")?.dataset.p;if(p){pay=p;payChips();renderAll()}});
 $("chips").addEventListener("click",e=>{const c=e.target.closest("button")?.dataset.c;if(c){cat=c;chips();renderAll()}});
 $("loc").addEventListener("click",locate);
-$("q").addEventListener("input",()=>{renderAll();renderNear()});
+$("q").addEventListener("input",()=>{renderAll();renderNear();renderProduct()});
 $("wallet").addEventListener("change",e=>{const p=e.target.dataset.p;if(!p)return;e.target.checked?off.delete(p):off.add(p);store.set("off",[...off]);renderWallet();renderAll();renderNear()});
-document.addEventListener("click",e=>{const b=e.target.closest(".it[data-i],.nt-r[data-i]");if(!b)return;const i=b.dataset.i,k=+i.slice(1);
+document.addEventListener("click",e=>{const b=e.target.closest(".it[data-i],.nt-r[data-i],.pb-r[data-i]");if(!b)return;const i=b.dataset.i,k=+i.slice(1);
  if(i[0]==="a"&&sheetData[k])openSheet(sheetData[k][0],sheetData[k][1]);
  if(i[0]==="o"&&onlineData[k])openSheet(onlineData[k][0],onlineData[k][1]);
  if(i[0]==="n"&&nearData[k])openSheet(nearData[k].name,nearData[k].deals,nearData[k].names,nearData[k].info)});
@@ -611,6 +668,15 @@ $("lockT").addEventListener("change",e=>lockToggle(e.target.checked));
 $("lockBtn").addEventListener("click",unlock);
 if(store.get("lockId",null)){document.body.classList.add("locked");$("lockscr").hidden=false;unlock()}
 let hiddenAt=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)hiddenAt=Date.now();else if(store.get("lockId",null)&&Date.now()-hiddenAt>120000){document.body.classList.add("locked");$("lockscr").hidden=false;$("lockMsg").textContent="";unlock()}});
+function applyDisplay(){const th=store.get("theme","auto"),ts=+store.get("tsize",1)||1;const light=th==="light"||(th==="auto"&&matchMedia("(prefers-color-scheme: light)").matches);
+ document.documentElement.dataset.theme=light?"light":"dark";document.documentElement.style.setProperty("--tz",String(ts));document.documentElement.classList.toggle("tz",ts!==1);
+ document.querySelector('meta[name="theme-color"]')?.setAttribute("content",light?"#f4f1ea":"#07090c");
+ document.querySelectorAll("#themeSeg [data-th]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.th===th));document.querySelectorAll("#sizeSeg [data-ts]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.ts===ts));
+ if(map)setTimeout(()=>map.invalidateSize(),50)}
+$("themeSeg")?.addEventListener("click",e=>{const b=e.target.closest("[data-th]");if(b){store.set("theme",b.dataset.th);applyDisplay()}});
+$("sizeSeg")?.addEventListener("click",e=>{const b=e.target.closest("[data-ts]");if(b){store.set("tsize",+b.dataset.ts);applyDisplay()}});
+matchMedia("(prefers-color-scheme: light)").addEventListener?.("change",applyDisplay);
+applyDisplay();
 chips();renderWallet();renderAll();renderSaved();renderHello();renderClubCards();renderPriv();billBanner();if(!store.get("mine",null))openPicker();show(["near","all","online","credits","wallet","info","guide","feedback","help"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 fetch("benefits.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
