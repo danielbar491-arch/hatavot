@@ -40,7 +40,8 @@ const sources = {
           if (!r.t) continue;
           const pay = (r.r.match(/₪\s*([\d.,]+)/) || [])[1], worth = (r.r.match(/(?:בשווי|במקום)\s*₪\s*([\d.,]+)/) || [])[1];
           const p = num(pay), w = num(worth); let pct = p && w && p < w ? Math.round((1 - p / w) * 100) : 0;
-          const pm = (r.r + " " + r.t).replace(/100\s*%/g, "").match(/(\d+(?:\.\d+)?)\s*%/); // "100% cotton/vegan" is not a discount if (!pct && pm) pct = num(pm[1]);
+          const pm = (r.r + " " + r.t).replace(/100\s*%/g, "").match(/(\d+(?:\.\d+)?)\s*%/);
+          if (!pct && pm) pct = num(pm[1]); // "100% cotton/vegan" is not a discount
           if (!pct) continue; // listing without a stated discount
           out.push({ program: "corporate", merchant: clean(r.t).replace(/^(.{3,40}?)\s+-\s+.*$/, "$1"), title: clean(r.t + " - " + r.r), discount: p && w && p < w ? `${pct}% (${w} ₪ ב-${p} ₪)` : `${pct}% הנחה`, value: pct, type: p && w && p < w ? "voucher" : "club",
             category: catOf(cat, r.t), howToRedeem: "רוכשים באתר מועדון Corporate.", source: "מועדון Corporate", url: "https://www.mycorporate.co.il/", online: false });
