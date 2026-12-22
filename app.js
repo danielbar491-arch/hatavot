@@ -239,7 +239,7 @@ function acceptFor(names){const ns=withAlias(names).filter(n=>norm(n).length>1),
  r=[...by.values()];if(accMemo.size>3000)accMemo.clear();accMemo.set(key,r);return r}
 const ACCNOTE={behatzdaaload:1,dreamcard:1};
 function acceptHtml(names){const ns=withAlias(names),rows=new Map();
- for(const a of acceptFor(names))rows.set(a.id,{id:a.id,note:[a.as&&"ברשימה: "+a.as,ACCNOTE[a.id]&&a.c.join(" · "),a.on&&a.id!=="bit"?"גם באונליין":"",ACC[a.id]?.unofficial?"לא מרשימה רשמית":""].filter(Boolean).join(" · "),d:null,ok:1});
+ for(const a of acceptFor(names))rows.set(a.id,{id:a.id,note:[a.as&&"ברשימה: "+a.as,ACCNOTE[a.id]&&a.c.join(" · "),a.on?a.id==="bit"?"באתר של העסק":"גם באונליין":"",ACC[a.id]?.unofficial?"לא מרשימה רשמית":""].filter(Boolean).join(" · "),d:null,ok:1});
  for(const b of B){if(b.validUntil&&b.validUntil<today())continue;if(!ns.some(n=>sameName(n,b.merchant)))continue;const o=rows.get(b.program);if(!o)rows.set(b.program,{id:b.program,note:daysText(b),d:b});else if(!o.d||byValue(o.d,b)>0){o.d=b;if(!o.ok)o.note=daysText(b)}}
  if(!rows.size)return"";const all=[...rows.values()].sort((x,y)=>(y.d?.value||0)-(x.d?.value||0)),mine=all.filter(x=>!off.has(x.id)),rest=all.filter(x=>off.has(x.id));
  const row=x=>`<li class="pc-${esc(x.id)}"><span class="ac-n"><b>${esc(prog(x.id).name)}</b><small>${x.ok?"<span>מכבדים כאן</span>":"<span>יש הטבה לכרטיס הזה</span>"}${x.note?` · <span>${esc(x.note)}</span>`:""}</small></span>${x.d?dnum(x.d.discount,"ac-v"):`<span class="ac-ok" aria-hidden="true">✓</span>`}</li>`;
@@ -266,7 +266,7 @@ function aboutHtml(id){const a=ABOUT[id];return a?`<div class="abt"><p>${esc(a[0
 let accList=[],accShown=60;
 function accRows(){const q=norm($("aq")?.value||""),r=accList.filter(x=>!q||norm(x.n+" "+x.c).includes(q));
  $("aqN").textContent=q?`${r.length} תוצאות`:"";
- $("aqL").innerHTML=r.slice(0,accShown).map(x=>`<button type="button" class="exr" data-ex="${esc(x.n)}">${avatar(x.n,[])}<span><b>${esc(x.n)}</b><small>${[x.c&&`<span>${esc(x.c)}</span>`,x.on&&x.id!=="bit"&&"<span>גם באונליין</span>"].filter(Boolean).join(" · ")}</small></span></button>`).join("")+(r.length>accShown?`<button type="button" class="ghost" data-amore>הצג עוד</button>`:"")||`<p class="hint">לא נמצא עסק בשם הזה ברשימה</p>`}
+ $("aqL").innerHTML=r.slice(0,accShown).map(x=>`<button type="button" class="exr" data-ex="${esc(x.n)}">${avatar(x.n,[])}<span><b>${esc(x.n)}</b><small>${[x.c&&`<span>${esc(x.c)}</span>`,x.on&&`<span>${x.id==="bit"?"באתר של העסק":"גם באונליין"}</span>`].filter(Boolean).join(" · ")}</small></span></button>`).join("")+(r.length>accShown?`<button type="button" class="ghost" data-amore>הצג עוד</button>`:"")||`<p class="hint">לא נמצא עסק בשם הזה ברשימה</p>`}
 function accHtml(id){const c=ACC[id];accList=accFlat.filter(x=>x.id===id).sort((x,y)=>x.n.localeCompare(y.n,"he"));accShown=60;if(!accList.length)return"";const u=safeUrl(c.url);
  return `<h2 class="vsub">איפה מכבדים <span class="vn">${accList.length.toLocaleString("en-US")}</span></h2><input id="aq" class="vq" type="search" maxlength="40" placeholder="חפש עסק" aria-label="חפש עסק שמכבד את הכרטיס" autocomplete="off"><p class="hint" id="aqN" aria-live="polite"></p><div class="exl" id="aqL"></div><p class="m"><span>עודכן</span> <span>${esc(fmtDate(c.date))}</span>${u?` · <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">למקור</a>`:""}</p>`}
 $("vbody").addEventListener("input",e=>{if(e.target.id==="aq"){accShown=60;accRows()}});
