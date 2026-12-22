@@ -1044,3 +1044,22 @@ input[type=number]{appearance:textfield;-moz-appearance:textfield}input[type=num
 .nt-r .pill{white-space:normal;text-align:start}
 .deal.top{position:relative !important;z-index:auto !important}
 .lockrow{background:var(--s1) !important;border:1px solid var(--line) !important}
+
+/* who accepts what */
+.acc{margin:18px 0;padding-top:16px;border-top:1px solid var(--line)}
+.acc h4{margin:0 0 6px;font-size:17px}
+.acc ul{list-style:none;margin:0;padding:0}
+.acc li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.ac-n{min-width:0}.ac-n b{display:block;font-weight:600;font-size:15px}.ac-n small{color:var(--mute);font-size:13px}
+.ac-v{flex:none;max-width:45%}.ac-ok{flex:none;color:var(--ok);font-size:20px;font-weight:700}
+.acc details{margin-top:10px}.acc summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
+.acc summary b{color:var(--ink)}
+.dayl{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);margin:4px 0 8px}.dayl.on,.dayl b{color:var(--ok)}
+.exh{margin:22px 0 4px;font-size:17px}
+.exl{display:flex;flex-direction:column}
+.exr{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:9px 2px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.exr .av{flex:none;width:38px;height:38px}.exr>span:last-child{min-width:0}
+.exr b{display:block;font-weight:600;font-size:15px}.exr small{color:var(--mute);font-size:13px}
+.abt p{margin:0 0 8px;line-height:1.55}.abt .m{color:var(--mute);font-size:13px}
+.vsub .vn{font-family:"JetBrains Mono",monospace;font-size:.7em;color:var(--mute);font-weight:500}
+.abadge{color:var(--mute)}

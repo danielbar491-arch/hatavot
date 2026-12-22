@@ -36617,18 +36617,1097 @@
    ],
    "validUntil": "",
    "seen": "2026-12-22"
+  },
+  {
+   "program": "mastercard",
+   "merchant": "מקדונלד'ס",
+   "title": "ארוחות נבחרות ב-50% הנחה, עד 19:00",
+   "discount": "50% על ארוחות נבחרות",
+   "value": 0,
+   "type": "credit",
+   "category": "מסעדות",
+   "details": "ארוחות נבחרות ב-50% הנחה, עד 19:00",
+   "howToRedeem": "מזמינים בעמדה הדיגיטלית בסניף ומשלמים בכרטיס Mastercard, עד השעה 19:00.",
+   "online": false,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "McDonald's"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "days": [
+    10
+   ],
+   "partial": 1
+  },
+  {
+   "program": "mastercard",
+   "merchant": "משלוחה",
+   "title": "30 ₪ ללקוח חדש, 10 ₪ ללקוח קיים",
+   "discount": "10 ₪ הנחה",
+   "value": 0,
+   "type": "coupon",
+   "category": "מסעדות",
+   "details": "לקוחות קיימים: 10 ₪ עם הקוד MASTERCARDAY. לקוחות חדשים: 30 ₪ עם הקוד NEWMASTERCARD.",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "משלוחה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ],
+   "minSpend": 50
+  },
+  {
+   "program": "mastercard",
+   "merchant": "דומינו'ס פיצה",
+   "title": "2 פיצות משפחתיות ב-85 ₪ באיסוף",
+   "discount": "2 משפחתיות ב-85 ₪",
+   "value": 0,
+   "type": "coupon",
+   "category": "מסעדות",
+   "details": "2 פיצות משפחתיות ב-85 ₪ באיסוף",
+   "howToRedeem": "מזינים את הקוד MDAY85 ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Domino's",
+    "דומינוס"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MDAY85",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "SweetWeet",
+   "title": "15% הנחה",
+   "discount": "15% הנחה",
+   "value": 15,
+   "type": "coupon",
+   "category": "מסעדות",
+   "details": "15% הנחה",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "SweetWeet"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "גולדה",
+   "title": "קילו גלידה ו-2 רטבים ב-89 ₪",
+   "discount": "קילו גלידה ב-89 ₪",
+   "value": 0,
+   "type": "coupon",
+   "category": "מסעדות",
+   "details": "קילו גלידה ו-2 רטבים ב-89 ₪",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Golda"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "yellow",
+   "title": "גלידת בן אנד ג'ריס ב-10 ₪",
+   "discount": "גלידה ב-10 ₪",
+   "value": 0,
+   "type": "coupon",
+   "category": "סופר",
+   "details": "גלידת בן אנד ג'ריס ב-10 ₪",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": false,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "ילו"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "ריבאר",
+   "title": "10 ₪ הנחה",
+   "discount": "10 ₪ הנחה",
+   "value": 0,
+   "type": "coupon",
+   "category": "מסעדות",
+   "details": "10 ₪ הנחה",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY12 ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "rebar"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY12",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "עלית קפה",
+   "title": "50 ₪ הנחה בקנייה מעל 250 ₪",
+   "discount": "50 ₪ הנחה מעל 250 ₪",
+   "value": 20,
+   "type": "coupon",
+   "category": "סופר",
+   "details": "50 ₪ הנחה בקנייה מעל 250 ₪",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Elite Coffee"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ],
+   "minSpend": 250
+  },
+  {
+   "program": "mastercard",
+   "merchant": "דרך היין",
+   "title": "30 ₪ הנחה בקנייה מעל 200 ₪",
+   "discount": "30 ₪ הנחה מעל 200 ₪",
+   "value": 15,
+   "type": "coupon",
+   "category": "סופר",
+   "details": "30 ₪ הנחה בקנייה מעל 200 ₪",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY12 ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "דרך היין"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY12",
+   "days": [
+    10
+   ],
+   "minSpend": 200
+  },
+  {
+   "program": "mastercard",
+   "merchant": "adidas",
+   "title": "20% הנחה נוספת",
+   "discount": "20% הנחה נוספת",
+   "value": 20,
+   "type": "coupon",
+   "category": "אופנה",
+   "details": "20% הנחה נוספת",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "אדידס"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "מיננה",
+   "title": "20% הנחה",
+   "discount": "20% הנחה",
+   "value": 20,
+   "type": "coupon",
+   "category": "בית",
+   "details": "20% הנחה",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Minene"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "אפרודיטה",
+   "title": "18% הנחה",
+   "discount": "18% הנחה",
+   "value": 18,
+   "type": "coupon",
+   "category": "אופנה",
+   "details": "18% הנחה",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Afrodita"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "B-unique",
+   "title": "20% הנחה",
+   "discount": "20% הנחה",
+   "value": 20,
+   "type": "coupon",
+   "category": "אופנה",
+   "details": "20% הנחה",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "B Unique"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "אמפוריום",
+   "title": "15% הנחה",
+   "discount": "15% הנחה",
+   "value": 15,
+   "type": "coupon",
+   "category": "אופנה",
+   "details": "15% הנחה",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Emporium"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "ALDO",
+   "title": "20% הנחה",
+   "discount": "20% הנחה",
+   "value": 20,
+   "type": "coupon",
+   "category": "אופנה",
+   "details": "20% הנחה",
+   "howToRedeem": "מזינים את הקוד MDAY20 ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "אלדו"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MDAY20",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "Nine West",
+   "title": "20% הנחה",
+   "discount": "20% הנחה",
+   "value": 20,
+   "type": "coupon",
+   "category": "אופנה",
+   "details": "20% הנחה",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "ניין ווסט"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "לי קופר",
+   "title": "20% הנחה",
+   "discount": "20% הנחה",
+   "value": 20,
+   "type": "coupon",
+   "category": "אופנה",
+   "details": "20% הנחה",
+   "howToRedeem": "מזינים את הקוד MASTER20 ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Lee Cooper"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTER20",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "גלי",
+   "title": "20% הנחה",
+   "discount": "20% הנחה",
+   "value": 20,
+   "type": "coupon",
+   "category": "אופנה",
+   "details": "20% הנחה",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY1 ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Gali"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY1",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "נאוטיקה",
+   "title": "15% הנחה",
+   "discount": "15% הנחה",
+   "value": 15,
+   "type": "coupon",
+   "category": "אופנה",
+   "details": "15% הנחה",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Nautica"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "טימברלנד",
+   "title": "15% הנחה",
+   "discount": "15% הנחה",
+   "value": 15,
+   "type": "coupon",
+   "category": "אופנה",
+   "details": "15% הנחה",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Timberland"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "Guess",
+   "title": "15% הנחה באתר Global Online",
+   "discount": "15% הנחה",
+   "value": 15,
+   "type": "coupon",
+   "category": "אופנה",
+   "details": "15% הנחה באתר Global Online",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "גס",
+    "Global Online"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "עמנואל",
+   "title": "20% הנחה על מותגי הבית",
+   "discount": "20% הנחה על מותגי הבית",
+   "value": 20,
+   "type": "coupon",
+   "category": "אופנה",
+   "details": "20% הנחה על מותגי הבית",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Emanuel"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ],
+   "partial": 1
+  },
+  {
+   "program": "mastercard",
+   "merchant": "TERMINAL X",
+   "title": "50 ₪ הנחה בקנייה מעל 250 ₪",
+   "discount": "50 ₪ הנחה מעל 250 ₪",
+   "value": 20,
+   "type": "coupon",
+   "category": "אופנה",
+   "details": "50 ₪ הנחה בקנייה מעל 250 ₪",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY12 ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "טרמינל איקס"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY12",
+   "days": [
+    10
+   ],
+   "minSpend": 250
+  },
+  {
+   "program": "mastercard",
+   "merchant": "הולנדיה",
+   "title": "Tempur Pro ב-4,847 ₪ במקום 12,427 ₪",
+   "discount": "4,847 ₪ במקום 12,427 ₪",
+   "value": 0,
+   "type": "coupon",
+   "category": "בית",
+   "details": "Tempur Pro ב-4,847 ₪ במקום 12,427 ₪",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Hollandia"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10,
+    11
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "עברית",
+   "title": "15% הנחה על ספרים דיגיטליים",
+   "discount": "15% הנחה על ספרים",
+   "value": 15,
+   "type": "coupon",
+   "category": "בילוי ותרבות",
+   "details": "15% הנחה על ספרים דיגיטליים",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "e-vrit"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "סולתם",
+   "title": "15% הנחה",
+   "discount": "15% הנחה",
+   "value": 15,
+   "type": "coupon",
+   "category": "בית",
+   "details": "15% הנחה",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Soltam"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "SOHO",
+   "title": "25% הנחה",
+   "discount": "25% הנחה",
+   "value": 25,
+   "type": "coupon",
+   "category": "בית",
+   "details": "25% הנחה",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "סוהו"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "לאסט פרייס",
+   "title": "10% הנחה נוספת",
+   "discount": "10% הנחה נוספת",
+   "value": 10,
+   "type": "coupon",
+   "category": "אלקטרוניקה",
+   "details": "10% הנחה נוספת",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Last Price"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "BUG",
+   "title": "עד 30% הנחה, החל מ-10:00",
+   "discount": "עד 30% הנחה",
+   "value": 30,
+   "type": "coupon",
+   "category": "אלקטרוניקה",
+   "details": "עד 30% הנחה, החל מ-10:00",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "באג"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "Lenovo",
+   "title": "10% הנחה",
+   "discount": "10% הנחה",
+   "value": 10,
+   "type": "coupon",
+   "category": "אלקטרוניקה",
+   "details": "10% הנחה",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "לנובו"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "וואלה שופס",
+   "title": "10% הנחה",
+   "discount": "10% הנחה",
+   "value": 10,
+   "type": "coupon",
+   "category": "אלקטרוניקה",
+   "details": "10% הנחה",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Walla Shops"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "KSP",
+   "title": "10% הנחה על מוצרי חורף",
+   "discount": "10% הנחה על מוצרי חורף",
+   "value": 10,
+   "type": "coupon",
+   "category": "אלקטרוניקה",
+   "details": "10% הנחה על מוצרי חורף",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "KSP"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ],
+   "partial": 1
+  },
+  {
+   "program": "mastercard",
+   "merchant": "אונטופו",
+   "title": "שובר מסעדות של 600 ₪ ב-500 ₪, נמכר ב-KSP",
+   "discount": "שובר 600 ₪ ב-500 ₪",
+   "value": 16.7,
+   "type": "voucher",
+   "category": "מסעדות",
+   "details": "שובר מתנה של Ontopo בשווי 600 ₪ במחיר 500 ₪, נמכר ב-KSP. ב-10 וב-11 בדצמבר 2026 וב-10 וב-11 בינואר 2027.",
+   "howToRedeem": "קונים את השובר ב-KSP ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Ontopo"
+   ],
+   "validUntil": "2027-01-11",
+   "seen": "2026-12-22",
+   "days": [
+    10,
+    11
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "עולם הקולנוע CWC",
+   "title": "15% הנחה על מוצרי חימום",
+   "discount": "15% הנחה על חימום",
+   "value": 15,
+   "type": "coupon",
+   "category": "אלקטרוניקה",
+   "details": "15% הנחה על מוצרי חימום. בחנויות עצמן הקוד הוא MASTERCARDCWC.",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "עולם הקולנוע CWC"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ],
+   "partial": 1
+  },
+  {
+   "program": "mastercard",
+   "merchant": "iHerb",
+   "title": "15$ הנחה, החל מ-08:00",
+   "discount": "15$ הנחה",
+   "value": 0,
+   "type": "coupon",
+   "category": "בריאות ויופי",
+   "details": "15$ הנחה, החל מ-08:00",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY1 ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "iHerb"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY1",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "קרליין",
+   "title": "20% הנחה",
+   "discount": "20% הנחה",
+   "value": 20,
+   "type": "coupon",
+   "category": "בריאות ויופי",
+   "details": "20% הנחה",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Careline"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "אופטיקנה",
+   "title": "10% הנחה",
+   "discount": "10% הנחה",
+   "value": 10,
+   "type": "coupon",
+   "category": "בריאות ויופי",
+   "details": "10% הנחה",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Opticana"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "Airalo",
+   "title": "20% הנחה על eSIM ב-10 וב-11 לחודש, 15% בשאר החודש",
+   "discount": "20% הנחה",
+   "value": 20,
+   "type": "coupon",
+   "category": "חופשות וטיסות",
+   "details": "20% הנחה על eSIM ב-10 וב-11 לחודש, 15% בשאר החודש",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Airalo"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10,
+    11
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "Airalo",
+   "title": "15% הנחה על eSIM בכל ימות החודש",
+   "discount": "15% הנחה",
+   "value": 15,
+   "type": "coupon",
+   "category": "חופשות וטיסות",
+   "details": "15% הנחה על eSIM בכל ימות החודש",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "Airalo"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY"
+  },
+  {
+   "program": "mastercard",
+   "merchant": "VOYE",
+   "title": "25% הנחה על eSIM ב-10 לחודש",
+   "discount": "25% הנחה",
+   "value": 25,
+   "type": "coupon",
+   "category": "חופשות וטיסות",
+   "details": "25% הנחה על eSIM ב-10 לחודש",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "VOYE"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "VOYE",
+   "title": "18% הנחה על eSIM בכל ימות החודש",
+   "discount": "18% הנחה",
+   "value": 18,
+   "type": "coupon",
+   "category": "חופשות וטיסות",
+   "details": "18% הנחה על eSIM בכל ימות החודש",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "VOYE"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY"
+  },
+  {
+   "program": "mastercard",
+   "merchant": "Booking.com",
+   "title": "4% החזר לארנק באתר, כל החודש",
+   "discount": "4% החזר לארנק",
+   "value": 4,
+   "type": "cashback",
+   "category": "חופשות וטיסות",
+   "details": "4% החזר לארנק באתר, כל החודש",
+   "howToRedeem": "נכנסים ל-Booking.com דרך הקישור בדף ההטבות של Mastercard, מזמינים ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "בוקינג"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22"
+  },
+  {
+   "program": "mastercard",
+   "merchant": "Amazon",
+   "title": "10% הנחה בקנייה מעל 49$, עד 10$ הנחה",
+   "discount": "עד 10$ הנחה",
+   "value": 0,
+   "type": "coupon",
+   "category": "אונליין",
+   "details": "10% הנחה בקנייה מעל 49$, עד 10$ הנחה",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "אמזון"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "AliExpress",
+   "title": "5$ הנחה בקנייה מעל 35$",
+   "discount": "5$ הנחה מעל 35$",
+   "value": 0,
+   "type": "coupon",
+   "category": "אונליין",
+   "details": "5$ הנחה בקנייה מעל 35$",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "עלי אקספרס"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "EV-Edge",
+   "title": "10 קוט\"ש מתנה ברכישת חבילה ב-175 ₪",
+   "discount": "10 קוט\"ש מתנה",
+   "value": 0,
+   "type": "gift",
+   "category": "דלק ורכב",
+   "details": "10 קוט\"ש מתנה ברכישת חבילה ב-175 ₪",
+   "howToRedeem": "מזינים את הקוד MASTERCARDAY ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "EV-Edge"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-22",
+   "code": "MASTERCARDAY",
+   "days": [
+    10
+   ]
+  },
+  {
+   "program": "mastercard",
+   "merchant": "Gett",
+   "title": "20 ₪ הנחה על נסיעה לנתב\"ג",
+   "discount": "20 ₪ הנחה לנתב\"ג",
+   "value": 0,
+   "type": "coupon",
+   "category": "חופשות וטיסות",
+   "details": "20 ₪ הנחה על נסיעה לנתב\"ג",
+   "howToRedeem": "מזינים את הקוד Mastercard_natbag_dec ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "גט"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22",
+   "code": "Mastercard_natbag_dec"
+  },
+  {
+   "program": "mastercard",
+   "merchant": "Gett",
+   "title": "20 ₪ הנחה על נסיעה בחו\"ל",
+   "discount": "20 ₪ הנחה בחו\"ל",
+   "value": 0,
+   "type": "coupon",
+   "category": "חופשות וטיסות",
+   "details": "20 ₪ הנחה על נסיעה בחו\"ל",
+   "howToRedeem": "מזינים את הקוד Mastercard_travel_dec ומשלמים בכרטיס Mastercard.",
+   "online": true,
+   "url": "https://www.mastercard.com/il/he/%D7%90%D7%99%D7%A9%D7%99/find-a-card/card-benefits/mastercard-day.html",
+   "source": "Mastercard Day",
+   "keywords": [
+    "גט"
+   ],
+   "validUntil": "2026-12-31",
+   "seen": "2026-12-22",
+   "code": "Mastercard_travel_dec"
   }
  ],
  "cards": {
-  "kranot": {
-   "cardName": "כרטיס מקס קרנות השוטרים",
-   "fxFee": 2.25,
-   "monthlyFee": "0 ₪ (פטור עד הודעה חדשה)",
-   "otherFees": "",
-   "abroad": [],
-   "source": "financa.co.il",
-   "checked": "2026-11-29"
-  },
   "hot": {
    "cardName": "כרטיס ישראכרט HOT",
    "fxFee": 1,
@@ -36666,6 +37745,15 @@
     "how": "בכל עסקה בכרטיס",
     "calc": "האחוז יורד אחרי השנה הראשונה, ועל תשלום חשבונות מקבלים פחות"
    }
+  },
+  "kranotcc": {
+   "cardName": "כרטיס מקס קרנות השוטרים",
+   "fxFee": 2.25,
+   "monthlyFee": "0 ₪ (פטור עד הודעה חדשה)",
+   "otherFees": "משיכת מזומן בחו\"ל 3%",
+   "abroad": [],
+   "source": "financa.co.il",
+   "checked": "2026-11-29"
   }
  }
 }
