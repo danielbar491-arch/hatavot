@@ -88,7 +88,9 @@ for (const e of shopEls) {
   }
   if (!hit) continue;
   const f = info(e); if (!f.y) continue;
-  (branches[hit] ||= []).push([f.y, f.x, f.n, f.a, f.p, f.h, f.w]);
+  // the map sometimes holds one shop as both a point and a building
+  if ((branches[hit] ||= []).some(r => Math.hypot((r[0] - f.y) * 111200, (r[1] - f.x) * 94200) < 25)) continue;
+  branches[hit].push([f.y, f.x, f.n, f.a, f.p, f.h, f.w]);
 }
 // 3) Directory of every named place inside each mall (within 220 m of its center)
 const R = 220, toRad = d => d * Math.PI / 180;
