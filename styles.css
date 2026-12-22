@@ -922,3 +922,51 @@ input:focus,select:focus,textarea:focus{outline:none !important;border-color:var
 .calc .eilat{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:8px 0 2px}
 .mtable{border:1px solid var(--line);border-radius:14px;padding:4px 12px 10px;margin-bottom:16px;background:var(--s1)}
 .mtable h3{color:var(--ink)}
+
+/* ================= Design v6: Atelier Porcelain (Daniel's spec, 2026-12-22) ================= */
+@font-face{font-family:Frank;font-weight:500;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-500-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Frank;font-weight:600 900;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Frank;font-weight:500;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Frank;font-weight:600 900;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--spring:cubic-bezier(.22,1,.36,1)}
+html[data-theme="light"]{--bg:#F6F3EC;--s1:#FFFFFF;--s2:#EFEBE2;--s3:#E8E3D8;--ink:#171512;--mute:#6C655B;--mute2:#8A8378;--line:rgba(23,21,18,.10);--line2:rgba(23,21,18,.22);
+ --acc:#9C7A3C;--acc-ink:#FFFFFF;--acc-soft:rgba(156,122,60,.11);--badge-bg:#171512;--badge-ink:#E6CFA0;--nav-bg:rgba(255,255,255,.92);
+ --card-bg:linear-gradient(142deg,#27231C 0%,#15130F 54%,#2B251B 100%);--card-ink:#F8F3E8;--elev:0 1px 2px rgba(20,18,14,.04),0 8px 24px -12px rgba(20,18,14,.09);--shadow:var(--elev);--gold:#9C7A3C}
+html[data-theme="dark"],:root{--bg:#171614;--s1:#211F1C;--s2:#2A2723;--s3:#332F2A;--ink:#F3EFE7;--mute:#A39B8F;--mute2:#857D72;--line:rgba(243,239,231,.10);--line2:rgba(200,170,110,.42);
+ --acc:#C8AA6E;--acc-ink:#171614;--acc-soft:rgba(200,170,110,.14);--badge-bg:#C8AA6E;--badge-ink:#171614;--nav-bg:rgba(28,26,23,.94);
+ --card-bg:linear-gradient(142deg,#2D2820 0%,#1A1712 56%,#332C21 100%);--card-ink:#F8F3E8;--elev:0 1px 0 rgba(255,255,255,.05) inset,0 12px 26px -14px rgba(0,0,0,.65);--shadow:var(--elev);--gold:#C8AA6E}
+html[data-theme="black"]{--bg:#000000;--s1:#0C0C0D;--s2:#151517;--s3:#1C1C1F;--ink:#F7F4ED;--mute:#8E8980;--mute2:#6F6A62;--line:rgba(255,255,255,.10);--line2:rgba(212,180,117,.48);
+ --acc:#D4B475;--acc-ink:#000000;--acc-soft:rgba(212,180,117,.15);--badge-bg:#D4B475;--badge-ink:#000000;--nav-bg:rgba(8,8,9,.95);
+ --card-bg:linear-gradient(142deg,#1E1A14 0%,#0A0907 58%,#262118 100%);--card-ink:#FAF6EE;--elev:0 0 0 1px rgba(255,255,255,.04) inset;--shadow:var(--elev);--gold:#D4B475}
+body{transition:background-color .28s var(--spring),color .28s var(--spring)}
+/* type: serif for headings + hero numbers */
+h1,h2,.mch h3,.bal .bv,.brand b,#monthrep h3,.mtable h3,.shh h3,.paydlg h3,.pickhead h2{font-family:Frank,Georgia,serif !important;font-weight:600 !important;letter-spacing:-.005em !important}
+.bal .bv{font-size:50px !important;font-variant-numeric:lining-nums tabular-nums}
+.ccbill,.mcd b,.cnt,.exp,time,.fx b{font-family:Mono,ui-monospace,monospace}
+/* surfaces */
+.bal,.it,.deal,.mr,.mtable,.credit,.calc,.monthrep,#neartable,.nt-r,.mr-u,.panel{box-shadow:var(--elev) !important}
+.bal,.it,.deal,.mr,.mtable,.credit,.monthrep{border-radius:18px !important}
+.tabs{background:var(--nav-bg) !important;box-shadow:var(--elev) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+.tabs button[aria-selected=true]{color:var(--acc) !important}
+.tabs button[aria-selected=true] .ic{background:var(--acc) !important}
+.tabs button[aria-selected=true]::after{background:var(--acc) !important}
+/* accent + badges */
+.qa button:first-child .qi{background:var(--acc) !important;border-color:var(--acc) !important}
+.qa button:first-child .qi .i{color:var(--acc-ink) !important}
+.qa .qi{border-radius:14px !important;transition:transform .16s var(--spring)}
+.it .best b,.pb-v,.nt-v{background:var(--badge-bg) !important;color:var(--badge-ink) !important;-webkit-text-fill-color:var(--badge-ink)}
+.cta,.btn-primary{background:var(--ink) !important;color:var(--bg) !important;border-radius:12px !important;transition:transform .16s var(--spring)}
+.cta:active,button:active{transform:scale(.98)}
+.logo{background:var(--acc) !important}
+a,.src,.mchall{color:var(--acc)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !important;box-shadow:0 0 0 3px var(--acc-soft)}
+.tog input,input[type=checkbox]{accent-color:var(--acc)}
+/* cards: holographic */
+.mc,.mc:nth-child(3n+2),.mc:nth-child(3n),.cc,.cc:nth-child(3n+2),.cc:nth-child(3n){background:url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E") center/240px,var(--card-bg) !important;color:var(--card-ink) !important;border:0 !important;box-shadow:var(--elev),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.32),inset 0 0 0 1px rgba(255,255,255,.12) !important;background-blend-mode:soft-light,normal !important}
+.mc::after,.cc::after{content:"" !important;position:absolute;inset:0;pointer-events:none;border-radius:inherit;border-top:0 !important;opacity:.48;mix-blend-mode:overlay;
+ background:radial-gradient(circle at var(--mx,28%) var(--my,24%),rgba(255,255,255,.28) 0%,rgba(216,184,118,.14) 22%,rgba(148,197,255,.08) 38%,transparent 62%) !important}
+.mc::before,.ccchip{background:linear-gradient(135deg,#E9D3A0,#B8924E 55%,#E2C68C) !important;box-shadow:inset 0 0 0 1px rgba(80,56,20,.45) !important;border-radius:5px !important}
+.mc .mcn,.cc b{color:var(--card-ink) !important}
+.mc.add{background:transparent !important;box-shadow:none !important;border:1.5px dashed var(--line2) !important;color:var(--mute) !important}
+.mc.add::after,.mc.add::before{display:none}
+html[data-theme="light"] .mc{border:0 !important}

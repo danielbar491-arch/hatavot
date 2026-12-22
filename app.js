@@ -682,8 +682,8 @@ $("lockBtn").addEventListener("click",unlock);
 if(store.get("lockId",null)){document.body.classList.add("locked");$("lockscr").hidden=false;unlock()}
 let hiddenAt=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)hiddenAt=Date.now();else if(store.get("lockId",null)&&Date.now()-hiddenAt>120000){document.body.classList.add("locked");$("lockscr").hidden=false;$("lockMsg").textContent="";unlock()}});
 function applyDisplay(){const th=store.get("theme","auto"),ts=+store.get("tsize",1)||1;const light=th==="light"||(th==="auto"&&matchMedia("(prefers-color-scheme: light)").matches);
- document.documentElement.dataset.theme=light?"light":"dark";document.documentElement.style.setProperty("--tz",String(ts));document.documentElement.classList.toggle("tz",ts!==1);
- document.querySelector('meta[name="theme-color"]')?.setAttribute("content",light?"#f4f1ea":"#07090c");
+ document.documentElement.dataset.theme=th==="black"?"black":light?"light":"dark";document.documentElement.style.setProperty("--tz",String(ts));document.documentElement.classList.toggle("tz",ts!==1);
+ document.querySelector('meta[name="theme-color"]')?.setAttribute("content",th==="black"?"#000000":light?"#F6F3EC":"#171614");
  document.querySelectorAll("#themeSeg [data-th]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.th===th));document.querySelectorAll("#sizeSeg [data-ts]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.ts===ts));
  if(map)setTimeout(()=>map.invalidateSize(),50)}
 $("themeSeg")?.addEventListener("click",e=>{const b=e.target.closest("[data-th]");if(b){store.set("theme",b.dataset.th);applyDisplay()}});
@@ -721,6 +721,9 @@ $("bknag").addEventListener("click",e=>{if(e.target.closest("[data-bk]"))$("c-ex
 renderBackupNag();
 
 
+// ---- holographic sheen follows finger / mouse on wallet cards ----
+document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".mc,.cc");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",((e.clientX-r.left)/r.width*100).toFixed(1)+"%");c.style.setProperty("--my",((e.clientY-r.top)/r.height*100).toFixed(1)+"%")},{passive:true});
+try{matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>store.get("theme","auto")==="auto"&&applyDisplay())}catch{}
 // ---- "I'm at the register": one answer (credits first, then best card for the rest). Uses only deal data + credits the user typed; no card access ----
 let payNames=null;
 function openPay(){const d=$("paydlg");payNames=null;$("payStore").value="";$("payAmt").value="";$("payRes").innerHTML="";$("payOpen").hidden=true;
