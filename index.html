@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07090c">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
-<link rel="stylesheet" href="styles.css?v=9a2b43ce6b">
+<link rel="stylesheet" href="styles.css?v=b9fb97f41d">
 </head>
 <body>
 <header class="top">
@@ -25,7 +25,6 @@
 <main>
   <section id="v-near" class="view on" aria-label="לידי">
     <div id="hello" class="hello"></div>
-    <div id="today" class="today" hidden></div>
     <div id="install" class="install" hidden></div>
     <div id="bknag" class="install" hidden><b>כדאי לגבות את הנתונים</b><p>הזיכויים וכרטיסי המועדון שמורים רק בטלפון. גיבוי שולח קובץ ל-Drive או לוואטסאפ, למקרה שתחליף טלפון.</p><button type="button" class="cta" data-bk>גבה עכשיו</button><button type="button" class="x" data-x aria-label="אחר כך">×</button></div>
     <div id="billnext" class="billnext" hidden></div>
@@ -40,8 +39,21 @@
           <div class="hrow"><span class="hp">ההטבות שלי</span><span class="hv">%</span></div>
         </article>
       </div>
-      <div id="stats" class="stats"><button type="button" data-go="all"><b id="st-b">0</b><span>הטבות פעילות</span></button><button type="button" data-go="credits"><b id="st-s">₪0</b><span>חסכת החודש</span></button><button type="button" data-go="credits"><b id="st-c">0</b><span>זיכויים</span></button></div>
-      <button id="loc" class="cta" type="button"><i class="ic near"></i>מצא הטבות לידי</button>
+      <div id="stats" class="bal">
+        <span class="bl">חסכת החודש</span>
+        <b id="st-s" class="bv">₪0</b>
+        <div class="bm"><button type="button" data-go="all"><b id="st-b">0</b> הטבות פעילות</button><button type="button" data-go="credits"><b id="st-c">0</b> זיכויים</button></div>
+      </div>
+      <div class="qa" id="qa">
+        <button type="button" data-qa="near"><span class="qi"><i class="i i-pin" aria-hidden="true"></i></span><span>לידי</span></button>
+        <button type="button" data-qa="mall"><span class="qi"><i class="i i-store" aria-hidden="true"></i></span><span>קניונים</span></button>
+        <button type="button" data-qa="search"><span class="qi"><i class="i i-search" aria-hidden="true"></i></span><span>חיפוש</span></button>
+        <button type="button" data-qa="credits"><span class="qi"><i class="i i-gift" aria-hidden="true"></i></span><span>זיכויים</span></button>
+      </div>
+      <div class="mch"><h3>הכרטיסים שלך</h3><button type="button" data-go="wallet" class="mchall">הכל</button></div>
+      <div id="mycards" class="mycards"></div>
+      <div id="today" class="today" hidden></div>
+      <button id="loc" class="cta locbtn" type="button"><i class="ic near"></i>מצא הטבות לידי</button>
       <button id="mallBtn" class="ghost mallbtn" type="button"><i class="i i-store" aria-hidden="true"></i>קניונים: מפה, הטבות ודרכי הגעה</button>
       <div id="abroad" class="abroad" hidden></div>
       <div id="expiring" class="banner" hidden></div>
@@ -190,7 +202,7 @@
 <dialog id="sheet" class="sheet"><div id="sheetBody"></div><button id="close" class="close" type="button">סגור</button></dialog>
 
 <script src="vendor/leaflet/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
-<script src="i18n.js?v=696cd3df6e"></script>
-<script src="app.js?v=8a16298470"></script>
+<script src="i18n.js?v=2d3cf1a429"></script>
+<script src="app.js?v=67e8185a78"></script>
 </body>
 </html>

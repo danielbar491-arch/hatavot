@@ -259,12 +259,19 @@ function renderToday(){const el=$("today");if(!el||!B.length)return;
  const doy=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/864e5);const pick=top.length?top[doy%top.length]:null;
  const soon=liveCredits().filter(c=>{const d=daysLeft(c.exp);return d!=null&&d<=30}).sort((p,q)=>p.exp<q.exp?-1:1)[0];
  let html="";
- if(pick)html+=`<button type="button" class="tday rec" data-rec="${esc(pick.merchant)}"><span class="tl"><i class='i i-star' aria-hidden='true'></i>ההטבה המומלצת להיום</span><b>${esc(pick.discount)} · ${esc(pick.merchant)}</b><span class="m">${esc(srcName(pick))}</span></button>`;
+ if(pick)html+=`<button type="button" class="tday rec" data-rec="${esc(pick.merchant)}">${avatar(pick.merchant,[pick])}<span class="tl"><i class='i i-star' aria-hidden='true'></i>ההטבה המומלצת להיום</span><b>${esc(pick.discount)} · ${esc(pick.merchant)}</b><span class="m">${esc(srcName(pick))}</span></button>`;
  if(soon){const d=daysLeft(soon.exp);html+=`<button type="button" class="tday urg" data-go2="credits"><span class="tl"><i class='i i-clock' aria-hidden='true'></i>זיכוי שעומד לפוג</span><b>${esc(nis(soon.amount))} ב${esc(soon.store)}</b><span class="m">${d===0?"פג היום":"נשארו "+d+" ימים"}</span></button>`}
  el.innerHTML=html;el.hidden=!html}
 document.addEventListener("click",e=>{const r=e.target.closest("[data-rec]");if(r){const m=r.dataset.rec;openSheet(m,active().filter(x=>x.merchant===m));return}const g=e.target.closest("[data-go2]");if(g)show(g.dataset.go2)});
 function stats(){setTimeout(renderToday);const set=(i,v)=>{const e=$(i);if(e)e.textContent=v};set("st-b",active().length);set("st-p",PROGRAMS.length-off.size);set("st-c",typeof liveCredits==="function"?liveCredits().length:0)}
-function renderWallet(){stats();const cnt={};B.forEach(b=>cnt[b.program]=(cnt[b.program]||0)+1);
+function renderMyCards(){const el=$("mycards");if(!el)return;const cnt={};active().forEach(b=>cnt[b.program]=(cnt[b.program]||0)+1);
+ const mine=PROGRAMS.filter(p=>(!store.get("mine",null)||store.get("mine",[]).includes(p.id))&&!off.has(p.id)).sort((x,y)=>(cnt[y.id]||0)-(cnt[x.id]||0));
+ el.innerHTML=mine.length?mine.map(p=>`<button type="button" class="mc pc-${esc(p.id)}" data-open="${esc(p.id)}"><span class="mct">${ktype(p)[1]}</span><span class="mcn">${esc(p.name)}</span><span class="mcd"><b>${cnt[p.id]||0}</b> הטבות</span></button>`).join(""):`<button type="button" class="mc add" data-go="wallet"><span class="mcn">הוסף כרטיסים</span></button>`}
+document.addEventListener("click",e=>{const c=e.target.closest("#mycards [data-open]");if(c){openViewer(c.dataset.open);return}
+ const g=e.target.closest(".bal [data-go],.mch [data-go],#mycards [data-go]");if(g){show(g.dataset.go);return}
+ const q=e.target.closest("[data-qa]");if(!q)return;const k=q.dataset.qa;
+ if(k==="near")$("loc").click();else if(k==="mall")$("mallBtn").click();else if(k==="search"){$("q").focus();$("q").scrollIntoView({block:"center"})}else show(k)});
+function renderWallet(){stats();renderMyCards();const cnt={};B.forEach(b=>cnt[b.program]=(cnt[b.program]||0)+1);
  $("wallet").innerHTML=PROGRAMS.filter(p=>!store.get("mine",null)||store.get("mine",[]).includes(p.id)).map(p=>`<div class="cc pc-${p.id}${off.has(p.id)?" off":""}" role="button" tabindex="0" data-open="${p.id}" aria-label="הצג את ${esc(p.name)} בתלת-ממד"><label class="tog" aria-label="הצג הטבות של ${esc(p.name)}"><input type="checkbox" data-p="${p.id}" ${off.has(p.id)?"":"checked"}></label><div class="cctop"><span class="ccchip" aria-hidden="true"></span><span>${ktype(p)[1]}</span></div>${billDays[p.id]?`<span class="ccbill">חיוב בעוד ${nextBill(billDays[p.id]).left} ימים</span>`:""}<div><div class="n">${cnt[p.id]||0}<small>הטבות</small></div><b>${esc(p.name)}</b></div></div>`).join("")+balanceCards()}
 const dist=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*6371e3};
 
