@@ -340,7 +340,7 @@ h1{background:linear-gradient(90deg,#fff,#c9c2ff 60%,#8ff0ff);-webkit-background
 .wrow .ghost{flex:none}
 
 /* club colours */
-.pc-m1824{--c:#8a3cc2}.pc-ashmoret{--c:#1d5fbf}.pc-behatzdaa{--c:#5a6b2e}.pc-beyachad{--c:#8a3cc2}.pc-hever{--c:#0a84d6}.pc-yoter{--c:#1d5fbf}.pc-yachad{--c:#1d5fbf}.pc-kranot{--c:#2c4a86}.pc-clalpay{--c:#8a3cc2}.pc-hitechzone{--c:#00a396}.pc-maxbiz{--c:#8a3cc2}.pc-maxexec{--c:#8a3cc2}.pc-hot{--c:#e01b3c}.pc-tmura{--c:#8a3cc2}.pc-extralaw{--c:#1d5fbf}.pc-hibenefit{--c:#1d5fbf}.pc-p100{--c:#1d5fbf}.pc-wincard{--c:#8a3cc2}.pc-doublew{--c:#1d5fbf}.pc-shufersal{--c:#d0102b}.pc-cal365{--c:#00a396}.pc-dreamcard{--c:#8a3cc2}.pc-ho{--c:#111111}.pc-lifestyle{--c:#ff5a8a}.pc-powercard{--c:#00a396}.pc-superfly{--c:#f7a500}.pc-victory{--c:#e2231a}.pc-flycard{--c:#0d3b8c}.pc-tisot{--c:#00a396}.pc-flyall{--c:#00a7e1}.pc-milesmore{--c:#f5b800}.pc-skymax{--c:#0077c8}.pc-cashcal{--c:#00b386}.pc-cashcalpro{--c:#00a396}.pc-dinersextra{--c:#5f6b7a}.pc-maxback{--c:#a347d1}.pc-cashcalstud{--c:#00a396}.pc-tau{--c:#8a3cc2}.pc-istudent{--c:#f26b0f}.pc-aguda{--c:#5b5f8a}.pc-mycal{--c:#00a396}.pc-mymax{--c:#8a3cc2}.pc-top{--c:#1d5fbf}.pc-iai{--c:#4f7aa3}
+.pc-m1824{--c:#8a3cc2}.pc-ashmoret{--c:#1d5fbf}.pc-behatzdaa{--c:#5a6b2e}.pc-beyachad{--c:#8a3cc2}.pc-hever{--c:#0a84d6}.pc-yoter{--c:#1d5fbf}.pc-yachad{--c:#1d5fbf}.pc-kranot{--c:#2c4a86}.pc-clalpay{--c:#8a3cc2}.pc-hitechzone{--c:#00a396}.pc-maxbiz{--c:#8a3cc2}.pc-maxexec{--c:#8a3cc2}.pc-hot{--c:#e01b3c}.pc-tmura{--c:#8a3cc2}.pc-extralaw{--c:#1d5fbf}.pc-hibenefit{--c:#1d5fbf}.pc-p100{--c:#1d5fbf}.pc-wincard{--c:#8a3cc2}.pc-doublew{--c:#1d5fbf}.pc-shufersal{--c:#d0102b}.pc-cal365{--c:#00a396}.pc-dreamcard,.pc-dreamcardvip{--c:#8a3cc2}.pc-ho{--c:#111111}.pc-lifestyle{--c:#ff5a8a}.pc-powercard{--c:#00a396}.pc-superfly{--c:#f7a500}.pc-victory{--c:#e2231a}.pc-flycard{--c:#0d3b8c}.pc-tisot{--c:#00a396}.pc-flyall{--c:#00a7e1}.pc-milesmore{--c:#f5b800}.pc-skymax{--c:#0077c8}.pc-cashcal{--c:#00b386}.pc-cashcalpro{--c:#00a396}.pc-dinersextra{--c:#5f6b7a}.pc-maxback{--c:#a347d1}.pc-cashcalstud{--c:#00a396}.pc-tau{--c:#8a3cc2}.pc-istudent{--c:#f26b0f}.pc-aguda{--c:#5b5f8a}.pc-mycal{--c:#00a396}.pc-mymax{--c:#8a3cc2}.pc-top{--c:#1d5fbf}.pc-iai{--c:#4f7aa3}
 .pickq{width:100%;font:inherit;font-size:16px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--s1);color:var(--ink);padding:0 16px;margin-top:14px}
 .pickq:focus{outline:none;border-color:var(--cy)}
 .topup{margin-top:14px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(52,245,165,.14),var(--s1) 70%);border:1px solid rgba(52,245,165,.4);display:grid;gap:10px}
@@ -973,3 +973,11 @@ html[data-theme="light"] .mc{border:0 !important}
 
 .mc,.cc{transition:transform .14s ease-out}
 .today{background:none !important;border:0 !important;box-shadow:none !important}
+
+/* take a card out of the wallet, with undo */
+.cc .rmc{position:absolute;top:4px;inset-inline-end:4px;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;z-index:2;opacity:.75}
+.cc .rmc::before,.cc .rmc::after{content:"";position:absolute;left:14px;top:21px;width:16px;height:2px;border-radius:1px;background:currentColor;transform:rotate(45deg)}
+.cc .rmc::after{transform:rotate(-45deg)}.cc .rmc:hover{opacity:1}
+.undo{position:fixed;z-index:60;inset-inline:16px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:420px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:15px}
+.undo[hidden]{display:none}.undo button{min-height:44px;padding:0 12px;border:0;background:none;color:inherit;font:700 15px inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
+.fxold{color:var(--red)}

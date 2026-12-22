@@ -39,9 +39,9 @@ const PROGRAMS=[
  {id:"doublew",name:"דאבל יו (W)",kind:"מועדון של ישראכרט",g:"retail",issuer:"isracard"},
  {id:"shufersal",name:"שופרסל",kind:"מועדון של כאל",g:"retail",issuer:"cal"},
  {id:"cal365",name:"Cal365 VIP",kind:"מועדון של כאל",g:"retail",issuer:"cal"},
- {id:"dreamcard",name:"DREAM CARD VIP",kind:"מועדון של מקס",g:"retail",issuer:"max"},
+ {id:"dreamcardvip",name:"DREAM CARD VIP",kind:"מועדון של מקס",g:"retail",issuer:"max"},
  {id:"ho",name:"H&O",kind:"מועדון של כאל",g:"retail",issuer:"cal"},
- {id:"lifestyle",name:"LifeStyle",kind:"מועדון של ישראכרט",g:"retail",issuer:"isracard"},
+ 
  {id:"powercard",name:"PowerCard",kind:"מועדון של כאל",g:"retail",issuer:"cal"},
  {id:"superfly",name:"SuperFly",kind:"מועדון של ישראכרט",g:"retail",issuer:"isracard"},
  {id:"victory",name:"VICTORY",kind:"מועדון של מקס",g:"retail",issuer:"max"},
@@ -90,6 +90,14 @@ function sameName(place,key){const P=edges(place),K=edges(key);if(P[0].length<2|
   if(inKey&&st===i&&st>0){const pre=raw.slice(0,E.get(st)),lat=/[a-z]/i;if(!LEAD.test(pre)&&lat.test(S)===lat.test(pre))continue}
   return true}
  return false}
+// A card is "mine" only while it is in the wallet. Taking it out hides it and its deals everywhere;
+// "gone" remembers that choice, so a club card can't quietly bring its issuer back.
+const inWallet=p=>{const m=store.get("mine",null);return(!m||m.includes(p.id))&&!off.has(p.id)};
+function setMine(ids){const before=store.get("mine",null)||[],gone=new Set(store.get("gone",[]));
+ before.forEach(id=>{if(!ids.includes(id))gone.add(id)});ids.forEach(id=>gone.delete(id));
+ const act=new Set(ids);ids.forEach(id=>{const i=prog(id).issuer;if(i&&!gone.has(i))act.add(i)});
+ off=new Set(PROGRAMS.map(p=>p.id).filter(id=>!act.has(id)));store.set("mine",ids);store.set("gone",[...gone]);store.set("off",[...off])}
+function refreshCards(){renderWallet();renderAll();renderNear();renderFx();billBanner();if(!$("abroad").hidden)renderAbroad(true)}
 const prog=id=>PROGRAMS.find(p=>p.id===id)||{id,name:id,c:"#888"};
 const pill=id=>{const p=prog(id);return `<span class="pill pc-${esc(p.id)}"><i></i>${esc(p.name)}</span>`};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -304,16 +312,16 @@ function renderToday(){const el=$("today");if(!el||!B.length)return;
  if(soon){const d=daysLeft(soon.exp);html+=`<button type="button" class="tday urg" data-go2="credits"><span class="tl"><i class='i i-clock' aria-hidden='true'></i>זיכוי שעומד לפוג</span><b>${esc(nis(soon.amount))} ב${esc(soon.store)}</b><span class="m">${d===0?"פג היום":"נשארו "+d+" ימים"}</span></button>`}
  el.innerHTML=html;el.hidden=!html}
 document.addEventListener("click",e=>{const r=e.target.closest("[data-rec]");if(r){const m=r.dataset.rec;openSheet(m,active().filter(x=>x.merchant===m));return}const g=e.target.closest("[data-go2]");if(g)show(g.dataset.go2)});
-function stats(){setTimeout(renderToday);const set=(i,v)=>{const e=$(i);if(e)e.textContent=v};set("st-b",active().length);set("st-p",PROGRAMS.length-off.size);set("st-c",typeof liveCredits==="function"?liveCredits().length:0)}
+function stats(){setTimeout(renderToday);const set=(i,v)=>{const e=$(i);if(e)e.textContent=v};set("st-b",active().length);set("st-p",PROGRAMS.filter(inWallet).length);set("st-c",typeof liveCredits==="function"?liveCredits().length:0)}
 function renderMyCards(){const el=$("mycards");if(!el)return;const cnt={};active().forEach(b=>cnt[b.program]=(cnt[b.program]||0)+1);
- const mine=PROGRAMS.filter(p=>(!store.get("mine",null)||store.get("mine",[]).includes(p.id))&&!off.has(p.id)).sort((x,y)=>(cnt[y.id]||0)-(cnt[x.id]||0));
+ const mine=PROGRAMS.filter(inWallet).sort((x,y)=>(cnt[y.id]||0)-(cnt[x.id]||0));
  el.innerHTML=mine.length?mine.map(p=>`<button type="button" class="mc pc-${esc(p.id)}" data-open="${esc(p.id)}"><span class="mct">${ktype(p)[1]}</span><span class="mcn">${esc(p.name)}</span><span class="mcd"><b>${cnt[p.id]||0}</b> הטבות</span></button>`).join(""):`<button type="button" class="mc add" data-go="wallet"><span class="mcn">הוסף כרטיסים</span></button>`}
 document.addEventListener("click",e=>{const c=e.target.closest("#mycards [data-open]");if(c){openViewer(c.dataset.open);return}
  const g=e.target.closest(".bal [data-go],.mch [data-go],#mycards [data-go],#monthrep [data-go]");if(g){show(g.dataset.go);return}
  const q=e.target.closest("[data-qa]");if(!q)return;const k=q.dataset.qa;
  if(k==="pay")openPay();else if(k==="near")$("loc").click();else if(k==="mall")$("mallBtn").click();else if(k==="search"){$("q").focus();$("q").scrollIntoView({block:"center"})}else show(k)});
 function renderWallet(){stats();renderMyCards();const cnt={};B.forEach(b=>cnt[b.program]=(cnt[b.program]||0)+1);
- $("wallet").innerHTML=PROGRAMS.filter(p=>!store.get("mine",null)||store.get("mine",[]).includes(p.id)).map(p=>`<div class="cc pc-${p.id}${off.has(p.id)?" off":""}" role="button" tabindex="0" data-open="${p.id}" aria-label="הצג את ${esc(p.name)} בתלת-ממד"><label class="tog" aria-label="הצג הטבות של ${esc(p.name)}"><input type="checkbox" data-p="${p.id}" ${off.has(p.id)?"":"checked"}></label><div class="cctop"><span class="ccchip" aria-hidden="true"></span><span>${ktype(p)[1]}</span></div>${billDays[p.id]?`<span class="ccbill">חיוב בעוד ${nextBill(billDays[p.id]).left} ימים</span>`:""}<div><div class="n">${cnt[p.id]||0}<small>הטבות</small></div><b>${esc(p.name)}</b></div></div>`).join("")+balanceCards()}
+ $("wallet").innerHTML=(PROGRAMS.filter(inWallet).map(p=>`<div class="cc pc-${p.id}" role="button" tabindex="0" data-open="${p.id}" aria-label="הצג את ${esc(p.name)} בתלת-ממד"><button type="button" class="rmc" data-rm="${p.id}" aria-label="הוצא מהארנק"></button><div class="cctop"><span class="ccchip" aria-hidden="true"></span><span>${ktype(p)[1]}</span></div>${billDays[p.id]?`<span class="ccbill">חיוב בעוד ${nextBill(billDays[p.id]).left} ימים</span>`:""}<div><div class="n">${cnt[p.id]||0}<small>הטבות</small></div><b>${esc(p.name)}</b></div></div>`).join("")||`<p class="empty">הארנק ריק. לחץ על "ערוך כרטיסים" כדי להוסיף.</p>`)+balanceCards()}
 const dist=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*6371e3};
 
 // ---- abroad mode: detected from GPS (outside Israel) + the phone's time zone; no extra servers ----
@@ -336,7 +344,7 @@ let abroadCur=store.get("abroadCur",null);
 async function renderAbroad(show){const el=$("abroad");if(!el)return;if(!show){el.hidden=true;return}
  const cur=abroadCur||(lastLL&&boxCur(...lastLL))||tzCur()||"USD";el.hidden=false;
  el.innerHTML=`<div class="abh"><span class="abtag">מצב חו"ל</span><select id="abCur" aria-label="מטבע מקומי">${Object.keys(CUR).map(k=>`<option value="${k}"${k===cur?" selected":""}>${k} · ${esc(curName(k))}</option>`).join("")}</select></div><div id="abBody" class="abbody">טוען שער...</div>`;
- const r=await getRate(cur);const rows=PROGRAMS.filter(p=>!off.has(p.id)).map(p=>[p,feeInfo(p.id)]).filter(([,c])=>c&&typeof c.fxFee==="number").sort((x,y)=>x[1].fxFee-y[1].fxFee);
+ const r=await getRate(cur);const rows=PROGRAMS.filter(inWallet).map(p=>[p,feeInfo(p.id)]).filter(([,c])=>c&&typeof c.fxFee==="number").sort((x,y)=>x[1].fxFee-y[1].fxFee);
  const body=$("abBody");if(!body)return;
  if(!r){body.textContent="לא הצלחתי לטעון את שער המטבע כרגע.";return}
  const base=100*r.v;
@@ -503,7 +511,11 @@ $("paychips").addEventListener("click",e=>{const p=e.target.closest("button")?.d
 $("chips").addEventListener("click",e=>{const c=e.target.closest("button")?.dataset.c;if(c){cat=c;chips();renderAll()}});
 $("loc").addEventListener("click",locate);
 $("q").addEventListener("input",()=>{renderAll();renderNear();renderProduct()});
-$("wallet").addEventListener("change",e=>{const p=e.target.dataset.p;if(!p)return;e.target.checked?off.delete(p):off.add(p);store.set("off",[...off]);renderWallet();renderAll();renderNear()});
+let undoT=0;
+$("wallet").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;const id=b.dataset.rm,m=store.get("mine",null)||PROGRAMS.filter(inWallet).map(p=>p.id);
+ setMine(m.filter(x=>x!==id));refreshCards();
+ $("undo").innerHTML=`<span><b>${esc(prog(id).name)}</b> <span>יצא מהארנק</span></span><button type="button" data-undo="${esc(id)}">החזר</button>`;$("undo").hidden=false;clearTimeout(undoT);undoT=setTimeout(()=>{$("undo").hidden=true},7000)});
+$("undo").addEventListener("click",e=>{const id=e.target.dataset.undo;if(!id)return;setMine([...(store.get("mine",null)||[]),id]);$("undo").hidden=true;refreshCards()});
 document.addEventListener("click",e=>{const b=e.target.closest(".it[data-i],.nt-r[data-i],.pb-r[data-i]");if(!b)return;const i=b.dataset.i,k=+i.slice(1);
  if(i[0]==="a"&&sheetData[k])openSheet(sheetData[k][0],sheetData[k][1]);
  if(i[0]==="o"&&onlineData[k])openSheet(onlineData[k][0],onlineData[k][1]);
@@ -582,7 +594,7 @@ $("cform").addEventListener("submit",async e=>{e.preventDefault();
  saveCredits();renderCredits();renderNear()}));
 ["clist","carchList"].forEach(L=>$(L).addEventListener("change",async e=>{const i=e.target.closest("[data-pic]");if(!i||!i.files[0])return;const c=credits.find(x=>x.id===i.closest(".credit").dataset.id);if(!c)return;try{await photoPut(c.id,await shrinkImg(i.files[0]));c.photo=1;saveCredits();renderCredits()}catch{}}));
 $("clist").addEventListener("submit",e=>{e.preventDefault();const box=e.target.closest(".credit"),c=credits.find(x=>x.id===box.dataset.id),v=parseFloat(e.target.querySelector("input").value)||0;if(c&&v>0){c.orig=c.orig||c.amount;const used=Math.min(v,c.amount);(c.uses=c.uses||[]).push({d:today(),v:used});c.amount=Math.max(0,Math.round((c.amount-used)*100)/100);saveCredits();renderCredits();renderNear()}});
-const BK=["clubcards","billday","saved","fav","name","topups","mine","off","privB"];
+const BK=["clubcards","billday","saved","fav","name","topups","mine","off","gone","privB"];
 $("c-export").addEventListener("click",async()=>{const pw=await askPw("new");if(pw===null)return;let data={app:"hatavot",v:3,date:today(),credits};BK.forEach(k=>{const v=store.get(k,null);if(v!==null)data[k]=v});
  try{data.photos=await photoAll()}catch{}
  if(pw)data=await encJSON(data,pw);
@@ -619,8 +631,8 @@ $("vbody").addEventListener("input",e=>{if(e.target.id!=="vq")return;const q=nor
  $("vbody").querySelectorAll(".it[data-q]").forEach(b=>{const hit=!q||b.dataset.q.includes(q);b.hidden=!hit;if(hit)n++});
  $("vbody").querySelectorAll(".vcat").forEach(h=>{const l=h.nextElementSibling;h.hidden=l&&![...l.children].some(c=>!c.hidden)});
  let m=$("vqEmpty");if(!m){m=document.createElement("p");m.id="vqEmpty";m.className="hint";e.target.after(m)}m.textContent=q&&!n?"לא נמצא עסק בשם הזה בכרטיס":""});
-$("wallet").addEventListener("click",e=>{if(e.target.closest(".tog"))return;if(e.target.closest("[data-goc]")){show("credits");return}const c=e.target.closest("[data-open]");if(c)openViewer(c.dataset.open)});
-$("wallet").addEventListener("keydown",e=>{const c=e.target.closest("[data-open]");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openViewer(c.dataset.open)}});
+$("wallet").addEventListener("click",e=>{if(e.target.closest("[data-rm]"))return;if(e.target.closest("[data-goc]")){show("credits");return}const c=e.target.closest("[data-open]");if(c)openViewer(c.dataset.open)});
+$("wallet").addEventListener("keydown",e=>{if(e.target.closest("[data-rm]"))return;const c=e.target.closest("[data-open]");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openViewer(c.dataset.open)}});
 const sc=$("scene");
 sc.addEventListener("pointerdown",e=>{v3.drag=[e.clientX,e.clientY,v3.rx,v3.ry];v3.moved=0;sc.setPointerCapture(e.pointerId);$("card3d").classList.add("live")});
 sc.addEventListener("pointermove",e=>{if(!v3.drag)return;const dx=e.clientX-v3.drag[0],dy=e.clientY-v3.drag[1];v3.moved=Math.max(v3.moved,Math.abs(dx)+Math.abs(dy));v3.ry=v3.drag[3]+dx*.6;v3.rx=Math.max(-60,Math.min(60,v3.drag[2]-dy*.5));apply3d()});
@@ -640,19 +652,29 @@ $("vbody").addEventListener("click",e=>{const b=e.target.closest("[data-v3]");if
  st.addEventListener("pointerleave",()=>{$("hero").style.transform=""})}
 
 // ---- FX rates + card fees ----
-let FX=store.get("fx",null);
-async function getRate(base){const tries=[`https://api.frankfurter.dev/v2/rate/${base}/ILS?providers=boi`,`https://api.frankfurter.dev/v2/rate/${base}/ILS`,`https://api.frankfurter.dev/v1/latest?base=${base}&symbols=ILS`];
- for(const u of tries){try{const r=await fetch(u,{referrerPolicy:"no-referrer"});if(!r.ok)continue;const j=await r.json();const v=+(j.rate??j.rates?.ILS);if(v>0&&v<20)return{v,date:String(j.date||"").slice(0,10),boi:u.includes("boi")}}catch{}}return null}
-async function loadFx(){if(FX&&Date.now()-FX.t<3*36e5){renderFx();return}
- const[u,e]=await Promise.all([getRate("USD"),getRate("EUR")]);if(u&&e){FX={usd:u.v,eur:e.v,date:u.date,boi:u.boi,t:Date.now()};store.set("fx",FX)}renderFx()}
+// Two sources: rates.json (Bank of Israel, saved by our server job) and a public rates service. The newer date wins;
+// on the same date the Bank of Israel's own figure is used. Refreshed whenever the app is opened or returned to.
+let FX=store.get("fx",null),fxBusy=null,BOI=null;
+async function loadBoi(){try{const r=await fetch("rates.json",{cache:"no-store"});if(r.ok){const j=await r.json();if(j&&/^\d{4}-\d\d-\d\d$/.test(j.date)&&j.rates)BOI=j}}catch{}return BOI}
+async function getRate(base){const own=BOI||await loadBoi(),mine=own&&+own.rates[base]>0?{v:+own.rates[base],date:own.date,time:own.time||"",boi:true}:null;
+ if(mine&&mine.date>=isoToday())return mine;
+ const tries=[`https://api.frankfurter.dev/v2/rate/${base}/ILS?providers=boi`,`https://api.frankfurter.dev/v2/rate/${base}/ILS`,`https://api.frankfurter.dev/v1/latest?base=${base}&symbols=ILS`];
+ for(const u of tries){try{const r=await fetch(u,{cache:"no-store",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(8000)});if(!r.ok)continue;const j=await r.json();const v=+(j.rate??j.rates?.ILS);
+  if(v>0&&v<20){const o={v,date:String(j.date||"").slice(0,10),time:"",boi:u.includes("boi")};return mine&&mine.date>=o.date?mine:o}}catch{}}return mine}
+const isoToday=()=>new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Jerusalem"});
+function loadFx(){return fxBusy=fxBusy||(async()=>{try{await loadBoi();const[u,e]=await Promise.all([getRate("USD"),getRate("EUR")]);
+  if(u&&e&&!(FX&&FX.date>u.date)){FX={usd:u.v,eur:e.v,date:u.date,time:u.time,boi:u.boi&&e.boi,t:Date.now()};store.set("fx",FX)}}finally{fxBusy=null;renderFx()}})()}
+const fxOld=()=>!!FX&&(Date.parse(isoToday())-Date.parse(FX.date))/864e5>4;
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(!FX||Date.now()-FX.t>10*6e4))loadFx()});
+setInterval(()=>{if(!document.hidden)loadFx()},30*6e4);
 const r2=n=>n.toLocaleString("he-IL",{minimumFractionDigits:2,maximumFractionDigits:3});
 const topups=store.get("topups",{});
 function topupUrl(id){const u=(topups[id]||feeInfo(id)?.topup||"");return safeUrl(u)}
 function topupHtml(){return ""}
 function feeInfo(id){const c=CARDS[id];return c&&typeof c==="object"?c:null}
 function renderFx(){const el=$("fx");if(!el)return;
- const rows=PROGRAMS.filter(p=>!off.has(p.id)).map(p=>[p,feeInfo(p.id)]).filter(([,c])=>c&&typeof c.fxFee==="number").sort((a,b)=>a[1].fxFee-b[1].fxFee);
- el.innerHTML=(FX?`<div class="fxr"><div><span>דולר</span><b>₪${esc(r2(FX.usd))}</b></div><div><span>יורו</span><b>₪${esc(r2(FX.eur))}</b></div></div><p class="fxs">${FX.boi?"שער יציג, בנק ישראל":"שער בינלאומי (ECB)"}${FX.date?" · "+esc(fmtDate(FX.date)):""}</p>`:`<p class="fxs">לא הצלחתי לטעון שערי מטבע כרגע.</p>`)+
+ const rows=PROGRAMS.filter(inWallet).map(p=>[p,feeInfo(p.id)]).filter(([,c])=>c&&typeof c.fxFee==="number").sort((a,b)=>a[1].fxFee-b[1].fxFee);
+ el.innerHTML=(FX?`<div class="fxr"><div><span>דולר</span><b>₪${esc(r2(FX.usd))}</b></div><div><span>יורו</span><b>₪${esc(r2(FX.eur))}</b></div></div><p class="fxs">${FX.boi?"שער יציג, בנק ישראל":"שער בינלאומי (ECB)"}${FX.date?" · "+esc(fmtDate(FX.date))+(FX.time?" "+esc(FX.time):""):""}</p>${fxOld()?`<p class="fxs fxold">השער לא מהימים האחרונים. בדוק חיבור לאינטרנט.</p>`:""}`:`<p class="fxs">לא הצלחתי לטעון שערי מטבע כרגע.</p>`)+
  (rows.length?`<h3>הכי משתלם בחו"ל</h3><div class="fxlist">${rows.map(([p,c],k)=>`<div class="fxrow pc-${p.id}${k===0?" win":""}"><i></i><b>${esc(p.name)}</b><span>עמלת המרה ${esc(c.fxFee)}%</span>${FX?`<em>$100 = ₪${esc(Math.round(FX.usd*100*(1+c.fxFee/100)))}</em>`:""}</div>`).join("")}</div>`:"");
 }
 
@@ -662,7 +684,7 @@ function cbHtml(id){const k=feeInfo(id)?.cashback;if(!k||typeof k!=="object")ret
 function nextBill(day){const n=new Date(),y=n.getFullYear(),m=n.getMonth();const mk=(yy,mm)=>new Date(yy,mm,Math.min(day,new Date(yy,mm+1,0).getDate()));let d=mk(y,m);const t=new Date(y,m,n.getDate());if(d<t)d=mk(y,m+1);return{d,left:Math.round((d-t)/864e5)}}
 function billHtml(id){const v=billDays[id]||"";const nb=v?nextBill(+v):null;
  return `<h3 class="vcat">יום החיוב</h3><div class="feebox billbox"><label>החיוב יורד בכל חודש ב-<select data-bill="${esc(id)}"><option value="">לא הוגדר</option>${Array.from({length:31},(_,k)=>`<option value="${k+1}"${+v===k+1?" selected":""}>${k+1}</option>`).join("")}</select> לחודש</label>${nb?`<div class="bcount"><b>${nb.left===0?"היום":nb.left}</b><span>${nb.left===0?"יום החיוב":nb.left===1?"יום לחיוב הבא":"ימים לחיוב הבא"}</span><em>${esc(nb.d.toLocaleDateString("he-IL"))}</em></div>`:""}</div>`}
-function billBanner(){const el=$("billnext");if(!el)return;const l=Object.entries(billDays).filter(([id,d])=>d&&!off.has(id)).map(([id,d])=>({id,...nextBill(+d)})).sort((x,y)=>x.left-y.left);
+function billBanner(){const el=$("billnext");if(!el)return;const l=Object.entries(billDays).filter(([id,d])=>d&&inWallet({id})).map(([id,d])=>({id,...nextBill(+d)})).sort((x,y)=>x.left-y.left);
  if(!l.length||l[0].left>3){el.hidden=true;return}const x=l[0];el.hidden=false;el.innerHTML=`<span>החיוב הבא</span><b>${esc(prog(x.id).name)}</b><em>${x.left===0?"היום":"בעוד "+x.left+" ימים"}</em>`}
 
 function balanceCards(){const l=(typeof liveCredits==="function"?liveCredits():[]).filter(c=>c.kind&&c.kind!=="credit");if(!l.length)return"";
@@ -684,14 +706,14 @@ loadFx();
 // ---- onboarding: each user picks their own cards and clubs (stored on device only) ----
 const ktype=p=>p.loadable?["load","<i class='i i-prepaid' aria-hidden='true'></i>כרטיס נטען"]:/אפליקצי|ארנק/.test(p.kind||"")?["cb","<i class='i i-mobile' aria-hidden='true'></i>ארנק דיגיטלי"]:(p.g==="card"||/כרטיס אשראי/.test(p.kind||""))?["cc","<i class='i i-card' aria-hidden='true'></i>כרטיס אשראי"]:p.g==="cash"?["cb","<i class='i i-back' aria-hidden='true'></i>קאשבק"]:["club","<i class='i i-star' aria-hidden='true'></i>מועדון"];
 const ktag=p=>{const k=ktype(p);return `<em class="ktype kt-${k[0]}">${k[1]}</em>`};
-function renderPicker(){const sel=new Set(PROGRAMS.filter(p=>!off.has(p.id)).map(p=>p.id));
- const grp=(g,t)=>`<h3 class="pg">${t}</h3><div class="pick">${PROGRAMS.filter(p=>p.g===g).map(p=>`<button type="button" class="pk pc-${p.id}" aria-pressed="${store.get("mine",null)?sel.has(p.id):false}" data-pk="${p.id}"><span class="pkc" aria-hidden="true"></span><b>${esc(p.name)}</b>${ktag(p)}<span>${esc(p.kind)}${p.closed?" · לחברים":""}</span></button>`).join("")}</div>`;
+function renderPicker(){const sel=new Set(store.get("mine",null)||[]);
+ const grp=(g,t)=>`<h3 class="pg">${t}</h3><div class="pick">${PROGRAMS.filter(p=>p.g===g).map(p=>`<button type="button" class="pk pc-${p.id}" aria-pressed="${sel.has(p.id)}" data-pk="${p.id}"><span class="pkc" aria-hidden="true"></span><b>${esc(p.name)}</b>${ktag(p)}<span>${esc(p.kind)}${p.closed?" · לחברים":""}</span></button>`).join("")}</div>`;
  $("pickBody").innerHTML=`<label class="pname"><span>איך לקרוא לך?</span><input id="pickName" type="text" maxlength="30" autocomplete="given-name" placeholder="השם שלך (לא חובה)" value="${esc(store.get("name","")||"")}"></label><input id="pickQ" class="pickq" type="search" placeholder="חפש כרטיס או מועדון" autocomplete="off">`+GROUPS.map(([g,t])=>grp(g,t)).join("");updPick()}
 function updPick(){const n=document.querySelectorAll('.pk[aria-pressed="true"]').length;$("pickGo").disabled=!n;$("pickGo").textContent=n?`המשך עם ${n} ${n===1?"כרטיס":"כרטיסים ומועדונים"}`:"בחר לפחות כרטיס אחד"}
 $("pickBody").addEventListener("input",e=>{if(e.target.id!=="pickQ")return;const q=norm(e.target.value);document.querySelectorAll(".pk").forEach(b=>{b.hidden=!!q&&!norm(b.textContent).includes(q)});document.querySelectorAll(".pg").forEach(h=>{h.hidden=!!q&&![...h.nextElementSibling.children].some(b=>!b.hidden)})});
 $("pickBody").addEventListener("click",e=>{const b=e.target.closest(".pk");if(!b)return;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");updPick()});
 $("pickGo").addEventListener("click",()=>{store.set("name",($("pickName")?.value||"").trim().slice(0,30));renderHello();const sel=[...document.querySelectorAll('.pk[aria-pressed="true"]')].map(b=>b.dataset.pk);
- store.set("mine",sel);const act=new Set(sel);sel.forEach(id=>{const p=prog(id);if(p.issuer)act.add(p.issuer)});off=new Set(PROGRAMS.map(p=>p.id).filter(id=>!act.has(id)));store.set("off",[...off]);$("pick").close();renderWallet();renderAll();renderNear();renderFx()});
+ setMine(sel);$("pick").close();refreshCards()});
 function openPicker(){renderPicker();$("pick").showModal()}
 $("editCards").addEventListener("click",openPicker);
 $("pick").addEventListener("cancel",e=>{if(!store.get("mine",null))e.preventDefault()});
@@ -725,6 +747,8 @@ $("themeSeg")?.addEventListener("click",e=>{const b=e.target.closest("[data-th]"
 $("sizeSeg")?.addEventListener("click",e=>{const b=e.target.closest("[data-ts]");if(b){store.set("tsize",+b.dataset.ts);applyDisplay()}});
 matchMedia("(prefers-color-scheme: light)").addEventListener?.("change",applyDisplay);
 applyDisplay();
+// cards that were only switched off in the old wallet (grey) are now really out
+{const m=store.get("mine",null);if(m&&m.some(id=>off.has(id)))setMine(m.filter(id=>!off.has(id)))}
 chips();renderWallet();renderAll();renderSaved();renderHello();renderClubCards();renderPriv();billBanner();if(!store.get("mine",null))openPicker();show(["near","all","online","credits","wallet","info","guide","feedback","help"].includes(location.hash.slice(1))?location.hash.slice(1):store.get("tab","near"));
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 fetch("benefits.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
