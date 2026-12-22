@@ -1,0 +1,25 @@
+name: Refresh who accepts what
+on:
+  schedule:
+    - cron: "10 2 * * 2"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sync-accept
+  cancel-in-progress: false
+jobs:
+  accept:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/sync-accept.mjs
+      - name: Commit if changed
+        run: |
+          git add accept.json
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git config user.name "kardio-sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Auto refresh accepted cards ($(date -u +%F\ %H:%M) UTC)"
+          git pull --rebase origin main && git push
