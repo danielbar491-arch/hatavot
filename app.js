@@ -67,11 +67,29 @@ const PROGRAMS=[
 ];
 const GROUPS=[["card", "חברות כרטיסי אשראי"], ["bank", "בנקים ומועדוני בנקים"], ["load", "כרטיסים דיגיטליים נטענים"], ["idf", "צה\"ל, משטרה ושב\"ס"], ["org", "ארגונים ומקומות עבודה"], ["pro", "מקצועיים"], ["retail", "רשתות וסופרמרקטים"], ["travel", "טיסות ונוסע מתמיד"], ["cash", "החזר כספי"], ["student", "סטודנטים"], ["other", "כלליים ואחרים"]];
 const PAYS=[["הכל",null],["💳 בכרטיס אשראי",["credit","installments","points"]],["🎟️ שוברים ותווי קנייה",["voucher","gift"]],["🏷️ קופונים",["coupon"]],["💸 קאשבק",["cashback"]],["👥 חבר מועדון",["club","member","storeclub"]],["🏪 מבצעי החנות",["store"]]];let pay="הכל";
-const CATS=["הכל","★ מועדפים","נגמר בקרוב","אופנה","מסעדות","סופר","דלק ורכב","בילוי ותרבות","חופשות וטיסות","אלקטרוניקה","בית","בריאות ויופי","אונליין"];
+const CATS=["הכל","★ מועדפים","נגמר בקרוב","אופנה","מסעדות","סופר","דלק ורכב","בילוי ותרבות","חופשות וטיסות","אלקטרוניקה","בית","בריאות ויופי","ביטוח","אונליין"];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>{try{const x=new URL(u);return x.protocol==="https:"?x.href:""}catch{return""}};
 const norm=s=>String(s||"").toLowerCase().replace(/[\u0591-\u05C7'"׳״\-\s.()]/g,"");
+// ---- same business? whole words only, so "ACE" never matches "The North Face" ----
+const GENERIC=new Set(["מלון","מלונות","מסעדה","מסעדות","קנייה","קניה","תו","תוקנייה","שובר","בורגר","קפה","פיצה","שוק","בושם","מכולת","סופר","ביתמרקחת","מאפייה","קולנוע","סרט","סרטים","הצגה","תיאטרון","טיסה","טיסות","חופשה","נופש","משלוחים","משלוח","דלק","אופנה","ספורט","נעליים","גלידה","ספא","קארד","card","home","kids","shop","store","burger","pizza","cafe","market","מרקט","סושי","אופטיקה","תכשיטים","ביג","big","max","מקס","outlet","אאוטלט","אילת","ישראל","מספרה","בית","מתנה","giftcard","סופרמרקט","מינימרקט","סנדוויץבר","פלייס","כוכב","סטודיו","איטליה","זמן","קיוסק","פאב","bar","בר"]);
+const SUBBRAND=/(^|[\s\-&])(home|הום|kids|קידס|ילדים|baby|junior|ג'וניור|co|אנד קו|men|women)(?=$|[\s\-,.])/i;
+const LEAD=/(קנייה|קניה|שובר|רשת|אתר|נעלי|קפה|מסעדת|מותגי|חנויות|סניפי|אופנת|מלונות|[-–/])\s*[בל]?-?\s*$/;
+const _edges=new Map();
+function edges(s){s=String(s||"");let r=_edges.get(s);if(r)return r;let n="";const e=new Map([[0,0]]);let i=0;for(const ch of s.toLowerCase()){const k=norm(ch);
+  if(!k){if(/[\s\-.()]/.test(ch))e.set(n.length,i+1)}else if(/[,/:+|–]/.test(k)){e.set(n.length,i);n+=k;e.set(n.length,i+1)}else n+=k;i+=ch.length}
+ e.set(n.length,s.length);r=[n,e,s];if(_edges.size>20000)_edges.clear();_edges.set(s,r);return r}
+function sameName(place,key){const P=edges(place),K=edges(key);if(P[0].length<2||K[0].length<2)return false;
+ if(P[0]===K[0])return !GENERIC.has(P[0])||P[0]==="max"||P[0]==="מקס";
+ const inKey=P[0].length<K[0].length,[S,big]=inKey?[P[0],K]:[K[0],P],[L,E,raw]=big;
+ if(S.length<3||GENERIC.has(S)||!L.includes(S)||SUBBRAND.test(P[2])!==SUBBRAND.test(K[2]))return false;
+ for(let i=L.indexOf(S);i>=0;i=L.indexOf(S,i+1)){const j=i+S.length;
+  const st=E.has(i)?i:S.length>=4&&E.has(i-1)&&"בלהומ".includes(L[i-1])?i-1:-1;if(st<0)continue;
+  if(!(E.has(j)||(S.length>=6&&E.has(j+1))))continue;
+  if(inKey&&st===i&&st>0){const pre=raw.slice(0,E.get(st)),lat=/[a-z]/i;if(!LEAD.test(pre)&&lat.test(S)===lat.test(pre))continue}
+  return true}
+ return false}
 const prog=id=>PROGRAMS.find(p=>p.id===id)||{id,name:id,c:"#888"};
 const pill=id=>{const p=prog(id);return `<span class="pill pc-${esc(p.id)}"><i></i>${esc(p.name)}</span>`};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -84,7 +102,7 @@ let LAST_SYNC="";
 const active=()=>B.filter(b=>!off.has(b.program)&&(!b.validUntil||b.validUntil>=today()));
 const byValue=(a,b)=>(b.value||0)-(a.value||0);
 function dealsFor(names){const ns=names.map(norm).filter(n=>n.length>1);if(!ns.length)return[];
- return active().filter(b=>[b.merchant,...(b.keywords||[])].some(k=>{const m=norm(k);return m.length>1&&ns.some(n=>n.includes(m)||m.includes(n))})).sort(byValue)}
+ return active().filter(b=>[b.merchant,...(b.keywords||[])].some(k=>names.some(n=>sameName(n,k)))).sort(byValue)}
 let sheetData=[];
 const TYPES={credit:"הנחת אשראי",club:"חבר מועדון",coupon:"קופון",cashback:"החזר כספי",points:"נקודות / מיילים",installments:"תשלומים ללא ריבית",voucher:"שובר / תו מוזל",gift:"מתנה",member:"הטבת חבר",store:"מבצע כללי של החנות",storeclub:"מבצע לחברי מועדון החנות",other:"הטבה"};
 const typeName=t=>TYPES[t]||TYPES.other;
@@ -109,9 +127,18 @@ function item(i,title,sub,deals){const d=deals[0],hasC=sub.includes("cbadge");
 const fkey=b=>[b.program,b.merchant,b.title].join("|");
 let fav=new Set(store.get("fav",[]));
 const soon=b=>{if(!b.validUntil)return false;const d=(new Date(b.validUntil)-new Date(today()))/864e5;return d>=0&&d<=7};
-function pctOf(x){const s=String(x.discount||"")+" "+String(x.title||"");const p=s.match(/(\d+(?:\.\d+)?)\s*%/);if(p)return{p:+p[1]};
- const ds=String(x.discount||"");if(!/הנחה|זיכוי|החזר|קאשבק|הטבה של/.test(ds))return null;const f=ds.match(/₪\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*₪/);if(f)return{f:+(f[1]||f[2])};return null}
-function saveFor(x,amt){const v=pctOf(x);if(!v||!(amt>0))return null;if(+x.minSpend>0&&amt<+x.minSpend)return 0;let s=v.p!=null?Math.round(amt*v.p)/100:Math.min(v.f,amt);if(+x.cap>0)s=Math.min(s,+x.cap);return s}
+const num=s=>+String(s).replace(/,/g,"");
+// how a deal turns into money: {p} percent, {f} fixed sum, {w,c} voucher worth w that costs c, {item:1} a specific product (no general saving)
+function pctOf(x){const d=String(x.discount||""),t=String(x.title||""),all=d+" "+t;if(/עמל/.test(d))return null;
+ const N="(\\d[\\d,]*(?:\\.\\d+)?)",S="₪?\\s*",E="\\s*₪?";
+ const m1=d.match(new RegExp(S+N+E+"\\s*ב-\\s*"+S+N)),m2=d.match(new RegExp(S+N+E+"\\s*במקום\\s*"+S+N));
+ if(m1||m2){const w=num(m1?m1[1]:m2[2]),c=num(m1?m1[2]:m2[1]);return /שובר|תו קני|תווי קני|תו ב|תו דיגיטלי|תו מתנה|גיפט|gift/i.test(all)&&w>c?{w,c}:{item:1}}
+ if(/1\s*\+\s*1/.test(d))return{item:1};
+ const p=d.match(/(\d+(?:\.\d+)?)\s*%/);if(p)return{p:Math.min(100,+p[1])};
+ if(!/הנחה|זיכוי|החזר|קאשבק|הטבה/.test(d)||/החל מ/.test(d))return null;const f=d.match(/₪\s*(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?)\s*₪/);return f?{f:num(f[1]||f[2])}:null}
+function saveFor(x,amt){const v=pctOf(x);if(!v||v.item||!(amt>0))return null;if(+x.minSpend>0&&amt<+x.minSpend)return 0;
+ let s=v.w?(amt>=v.w?v.w-v.c:null):v.p!=null?amt*v.p/100:Math.min(v.f,amt);if(s==null)return null;if(+x.cap>0)s=Math.min(s,+x.cap);return Math.round(s*100)/100}
+function whyNot(x){const v=pctOf(x);return v&&v.w?"השובר מתאים לקנייה מ-"+nis(v.w)+" ומעלה":v&&v.item?"מחיר מיוחד למוצר מסוים, לא הנחה על כל הקנייה":"לא ניתן לחשב אוטומטית"}
 let saved=store.get("saved",[]);
 const ym=()=>today().slice(0,7);
 function savedSum(pfx){return saved.filter(s=>s.date.startsWith(pfx)).reduce((t,s)=>t+s.saved,0)}
@@ -147,7 +174,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-sdel]");if
 let sheetDeals=[],sheetTitle="";
 function calcPaint(){const raw=+($("calcAmt")?.value||0);const eil=!!$("calcEilat")?.checked;const amt=eil?Math.round(raw/(1+VAT)*100)/100:raw;
  document.querySelectorAll("#sheetBody .deal").forEach((el,k)=>{const o=el.querySelector(".save");if(!o)return;const v=saveFor(sheetDeals[k],amt);
-  o.innerHTML=amt>0?(v===0&&+sheetDeals[k].minSpend>0?`<span>מינימום קנייה ${esc(nis(+sheetDeals[k].minSpend))}</span>`:v!=null?`<span>תחסוך</span> ${esc(nis(v))} · <span>תשלם</span> ${esc(nis(amt-v))}`:"<span>לא ניתן לחשב אוטומטית</span>"):""});
+  o.innerHTML=amt>0?(v===0&&+sheetDeals[k].minSpend>0?`<span>מינימום קנייה ${esc(nis(+sheetDeals[k].minSpend))}</span>`:v!=null?`<span>תחסוך</span> ${esc(nis(v))} · <span>תשלם</span> ${esc(nis(Math.round((amt-v)*100)/100))}`:`<span>${esc(whyNot(sheetDeals[k]))}</span>`):""});
  const best=amt>0?sheetDeals.map((x,k)=>[saveFor(x,amt),k]).filter(z=>z[0]!=null).sort((p,q)=>q[0]-p[0])[0]:null;
  const r=$("calcRes");if(r)r.textContent=(eil&&raw>0?"באילת המחיר בלי מע\"מ הוא "+nis(amt)+" (במקום "+nis(raw)+"). ":"")+(best?"הכי משתלם בקנייה הזו: "+srcName(sheetDeals[best[1]])+", חיסכון של "+nis(best[0])+(eil?" נוסף על החיסכון במע\"מ":""):"")}
 const VAT=0.18;
@@ -348,7 +375,7 @@ async function places(){if(PLACES)return PLACES;
  PLACES={malls:m?.malls||[],br:b?.branches||{}};return PLACES}
 const brInfo=r=>({phone:r[4]||"",hours:r[5]||"",web:r[6]||"",addr:r[3]||"",lat:r[0],lon:r[1]});
 async function cachedBranches(names){const P=await places();const ns=names.map(norm).filter(n=>n.length>1);const out=[];
- for(const k in P.br){const m=norm(k);if(m.length>1&&ns.some(n=>n===m||(m.length>=4&&n.includes(m))||(n.length>=4&&m.includes(n))))for(const r of P.br[k])out.push({n:r[2]||k,k,f:brInfo(r)})}
+ if(ns.length)for(const k in P.br){if(names.some(n=>sameName(n,k)))for(const r of P.br[k])if(!GENERIC.has(norm(r[2])))out.push({n:r[2]||k,k,f:brInfo(r)})}
  return out}
 async function overpass(q,ms=12000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
  try{const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:new URLSearchParams({data:q}),referrerPolicy:"no-referrer",signal:c.signal});if(!r.ok)throw 0;return (await r.json()).elements||[]}finally{clearTimeout(t)}}
@@ -481,7 +508,7 @@ $("sheetBody").addEventListener("click",e=>{const q=e.target.closest("[data-amt]
 $("sheetBody").addEventListener("click",e=>{const s=e.target.closest(".star");if(s){const k=s.dataset.fav;fav.has(k)?fav.delete(k):fav.add(k);store.set("fav",[...fav]);s.setAttribute("aria-pressed",fav.has(k));if(cat==="★ מועדפים")renderAll();return}
  const u=e.target.closest(".used");if(u){const k=[...document.querySelectorAll("#sheetBody .deal")].indexOf(u.closest(".deal"));const x=sheetDeals[k];
   let amt=+($("calcAmt").value||0);if(!(amt>0)){$("calcAmt").focus();$("calcRes").textContent="הקלד קודם את סכום הקנייה למעלה";return}
-  const v=saveFor(x,amt);if(v==null){$("calcRes").textContent="לא הצלחתי לחשב את החיסכון בהטבה הזו";return}
+  const v=saveFor(x,amt);if(!(v>0)){$("calcRes").textContent=v===0?"הסכום נמוך ממינימום הקנייה של ההטבה הזו":whyNot(x);return}
   saved.push({date:today(),store:String(sheetTitle).slice(0,80),program:x.program,amount:amt,saved:v});saved=saved.slice(-500);store.set("saved",saved);renderSaved();
   u.textContent="נרשם! חסכת "+nis(v);u.disabled=true}});
 $("sheetBody").addEventListener("click",e=>{const b=e.target.closest("[data-bad]");if(!b)return;const k=[...document.querySelectorAll("#sheetBody .deal")].indexOf(b.closest(".deal"));const x=sheetDeals[k];if(!x)return;
@@ -522,7 +549,7 @@ const saveCredits=()=>{store.set("credits",credits);askPersist()};
 const nis=n=>"₪"+Number(n||0).toLocaleString("he-IL",{maximumFractionDigits:2});
 const daysLeft=d=>d?Math.ceil((new Date(d+"T23:59:59")-new Date())/864e5):null;
 const liveCredits=()=>credits.filter(c=>c.amount>0&&(daysLeft(c.exp)??1)>=0);
-function creditsFor(names){const ns=names.map(norm).filter(n=>n.length>1);return liveCredits().filter(c=>{const m=norm(c.store);return m.length>1&&ns.some(n=>n.includes(m)||m.includes(n))})}
+function creditsFor(names){const ns=names.map(norm).filter(n=>n.length>1);return ns.length?liveCredits().filter(c=>names.some(n=>sameName(n,c.store))):[]}
 function cStatus(c){const d=daysLeft(c.exp);if(!(c.amount>0))return["used","מומש"];if(d!=null&&d<0)return["expired","פג תוקף"];if(c.orig&&c.amount<c.orig)return["partial","מומש חלקית"];return["active","פעיל"]}
 function creditHtml(c){const d=daysLeft(c.exp);const [st,stl]=cStatus(c);const cls=st==="expired"||st==="used"?" expired":d!=null&&d<=30?" soon":"";
  return `<div class="credit${cls}" data-id="${esc(c.id)}"><div><h3>${c.kind&&c.kind!=="credit"?`<span class="ckind">${esc(KINDS[c.kind]||"")}</span> `:""}${esc(c.store)} <span class="cst st-${st}">${stl}</span></h3><div class="m">${c.exp?(d<0?"פג תוקף ב-"+esc(fmtDate(c.exp)):"בתוקף עד "+esc(fmtDate(c.exp))+(d<=30?` · נשארו ${d} ימים`:"")):"ללא תאריך תפוגה"}${c.note?" · "+esc(c.note):""}</div>${c.uses&&c.uses.length?`<div class="m uses">${c.uses.slice(-3).map(u=>`${esc(fmtDate(u.d))}: ${esc(nis(u.v))}`).join(" · ")}</div>`:""}</div><div class="amt">${esc(nis(c.amount))}${c.orig&&c.orig!==c.amount?`<small>מתוך ${esc(nis(c.orig))}</small>`:""}</div><div class="cact">${st==="active"||st==="partial"?`<button type="button" data-a="use">ניצלתי חלק</button><button type="button" data-a="all">ניצלתי הכל</button>`:""}${c.photo?`<button type="button" data-a="pic">📷 הפתק</button>`:`<label class="ghost addpic">📷 הוסף צילום<input type="file" accept="image/*" capture="environment" data-pic hidden></label>`}<button type="button" data-a="del">מחק</button></div></div>`}
@@ -721,8 +748,15 @@ $("bknag").addEventListener("click",e=>{if(e.target.closest("[data-bk]"))$("c-ex
 renderBackupNag();
 
 
-// ---- holographic sheen follows finger / mouse on wallet cards ----
-document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".mc,.cc");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",((e.clientX-r.left)/r.width*100).toFixed(1)+"%");c.style.setProperty("--my",((e.clientY-r.top)/r.height*100).toFixed(1)+"%")},{passive:true});
+// ---- holographic cards: tilt + sheen follow finger / mouse (Atelier Porcelain, part 2) ----
+let holo=null;const calm=matchMedia("(prefers-reduced-motion: reduce)");
+const holoOff=()=>{if(holo){holo.style.transform="";holo=null}};
+document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".mc:not(.add),.cc");if(c!==holo)holoOff();if(!c)return;
+ const r=c.getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));holo=c;
+ c.style.setProperty("--mx",(x*100).toFixed(1)+"%");c.style.setProperty("--my",(y*100).toFixed(1)+"%");
+ if(!calm.matches)c.style.transform=`perspective(900px) rotateX(${((.5-y)*14).toFixed(2)}deg) rotateY(${((x-.5)*18).toFixed(2)}deg) translateZ(6px)`},{passive:true});
+["pointerup","pointercancel","scroll"].forEach(t=>document.addEventListener(t,e=>{if(t!=="pointerup"||e.pointerType!=="mouse")holoOff()},{passive:true,capture:true}));
+document.documentElement.addEventListener("pointerleave",holoOff);
 try{matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>store.get("theme","auto")==="auto"&&applyDisplay())}catch{}
 // ---- "I'm at the register": one answer (credits first, then best card for the rest). Uses only deal data + credits the user typed; no card access ----
 let payNames=null;
@@ -737,9 +771,11 @@ function payPaint(){const names=payNames||[$("payStore").value.trim()];const amt
  if(!deals.length&&!cr.length){r.innerHTML=`<div class="pr-none">לא מצאתי הטבה או זיכוי לחנות הזו בכרטיסים שבחרת.</div>`;return}
  if(!(amt>0)){r.innerHTML=`<div class="pr-none">${deals.length?`יש כאן ${deals.length} הטבות`:""}${deals.length&&cr.length?" ו":""}${cr.length?`זיכוי של ${esc(nis(cr.reduce((t,c)=>t+c.amount,0)))}`:""}. הקלד סכום כדי לקבל המלצה.</div>`;return}
  const steps=[];let rest=amt;
- for(const c of cr){if(rest<=0)break;const u=Math.min(c.amount,rest);rest=Math.round((rest-u)*100)/100;steps.push(`השתמש קודם ב-<b>${esc(nis(u))}</b> מה${esc(KINDS[c.kind]||"זיכוי")} ב${esc(c.store)}${c.exp?` (בתוקף עד ${esc(fmtDate(c.exp))})`:""}`)}
+ for(const c of cr){if(rest<=0)break;const u=Math.min(c.amount,rest);rest=Math.round((rest-u)*100)/100;steps.push(`השתמש קודם ב-<b>${esc(nis(u))}</b> ${window.LANG&&window.LANG!=="he"?` · <span>${esc(KINDS[c.kind]||"זיכוי")}</span> · <span data-raw>${esc(c.store)}</span>`:`מה${esc(KINDS[c.kind]||"זיכוי")} ב${esc(c.store)}`}${c.exp?` (בתוקף עד ${esc(fmtDate(c.exp))})`:""}`)}
  let best=null;if(rest>0)for(const x of deals){const v=saveFor(x,rest);if(v!=null&&(!best||v>best[1]))best=[x,v]}
- if(rest>0)steps.push(best&&best[1]>0?`את היתרה, <b>${esc(nis(rest))}</b>, שלם ב<b>${esc(srcName(best[0]))}</b>: ${esc(best[0].discount)}, חיסכון של בערך ${esc(nis(best[1]))}`:deals.length?`את היתרה, <b>${esc(nis(rest))}</b>, שלם ב<b>${esc(srcName(deals[0]))}</b>: ${esc(deals[0].discount)}`:`את היתרה, <b>${esc(nis(rest))}</b>, שלם בכרטיס הרגיל שלך (אין כאן הטבה ידועה)`);
+ const part=cr.length?"היתרה":"הסכום",bv=best&&pctOf(best[0]);
+ if(rest>0&&best&&best[1]>0&&bv.w){const more=Math.round((rest-bv.w)*100)/100;steps.push(`לפני התשלום קנה דרך <b>${esc(srcName(best[0]))}</b> שובר בשווי ${esc(nis(bv.w))} במחיר ${esc(nis(bv.c))}, חיסכון של ${esc(nis(best[1]))}`);if(more>0)steps.push(`את שאר הסכום, <b>${esc(nis(more))}</b>, שלם בכרטיס`)}
+ else if(rest>0)steps.push(best&&best[1]>0?`את ${part}, <b>${esc(nis(rest))}</b>, שלם ב<b>${esc(srcName(best[0]))}</b>: ${esc(best[0].discount)}, חיסכון של בערך ${esc(nis(best[1]))}`:`את ${part}, <b>${esc(nis(rest))}</b>, שלם בכרטיס הרגיל שלך. ${deals.length?"יש כאן הטבות על מוצרים או שוברים מסוימים, אבל לא הנחה על הסכום הזה":"אין כאן הטבה ידועה"}`);
  const how=best&&best[0].howToRedeem?`<p class="hint">${esc(best[0].howToRedeem)}</p>`:"";
  r.innerHTML=`<ol class="pr-steps">${steps.map(s=>`<li>${s}</li>`).join("")}</ol>${how}`}
 $("payStore").addEventListener("input",()=>{payNames=null;payPaint()});$("payAmt").addEventListener("input",payPaint);

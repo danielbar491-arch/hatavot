@@ -66,12 +66,14 @@ const parks = parkEls.map(e => { const t = e.tags || {}; const [y, x] = ll(e);
   malls.length = 0; malls.push(...keep); }
 // 2) Branches of merchants that have deals
 const deals = JSON.parse(fs.readFileSync("benefits.json", "utf8")).benefits || [];
+// topic words are search keywords, never a business name on the map
+const GENERIC = new Set(["מלון", "מסעדה", "מסעדות", "קנייה", "תו", "שובר", "בורגר", "קפה", "פיצה", "שוק", "בושם", "מכולת", "סופר", "סופרמרקט", "מינימרקט", "ביתמרקחת", "קולנוע", "סרט", "תיאטרון", "חופשה", "נופש", "דלק", "אופנה", "ספורט", "ספא", "קארד", "card", "אופטיקה"]);
 const keys = new Map(); // normalized key -> merchant
 for (const b of deals) for (const k of [b.merchant, ...(b.keywords || [])]) {
-  const n = norm(k); if (n.length >= 3 && !keys.has(n)) keys.set(n, b.merchant);
+  const n = norm(k); if (n.length >= 3 && !GENERIC.has(n) && !keys.has(n)) keys.set(n, b.merchant);
 }
 const softKeys = new Map();
-for (const b of deals) for (const k of [b.merchant, ...(b.keywords || [])]) { const n = soft(k); if (n.length >= 4 && !softKeys.has(n)) softKeys.set(n, b.merchant); }
+for (const b of deals) for (const k of [b.merchant, ...(b.keywords || [])]) { const n = soft(k); if (n.length >= 4 && !GENERIC.has(n) && !softKeys.has(n)) softKeys.set(n, b.merchant); }
 const shopEls = await overpass(`[out:json][timeout:230];(nwr["shop"]["name"](${BBOX});nwr["amenity"~"^(restaurant|cafe|fast_food|fuel|cinema|pharmacy|bar|ice_cream|car_rental|theatre)$"]["name"](${BBOX});nwr["leisure"~"^(fitness_centre|bowling_alley|water_park|amusement_arcade)$"]["name"](${BBOX});nwr["tourism"~"^(hotel|attraction|theme_park|museum|zoo)$"]["name"](${BBOX}););out center tags;`);
 const branches = {};
 for (const e of shopEls) {

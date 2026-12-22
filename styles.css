@@ -970,3 +970,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
 .mc.add{background:transparent !important;box-shadow:none !important;border:1.5px dashed var(--line2) !important;color:var(--mute) !important}
 .mc.add::after,.mc.add::before{display:none}
 html[data-theme="light"] .mc{border:0 !important}
+
+.mc,.cc{transition:transform .14s ease-out}
+.today{background:none !important;border:0 !important;box-shadow:none !important}
