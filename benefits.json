@@ -18897,7 +18897,6 @@
 "online": false,
 "keywords": [
 "שוק העיר",
-"סופר",
 "סופרמרקט"
 ],
 "validUntil": "",
@@ -18917,7 +18916,6 @@
 "online": false,
 "keywords": [
 "קינג סטור",
-"סופר",
 "סופרמרקט"
 ],
 "validUntil": "",
@@ -18937,7 +18935,6 @@
 "online": false,
 "keywords": [
 "גוד פארם",
-"סופר",
 "סופרמרקט"
 ],
 "validUntil": "",
@@ -18957,7 +18954,6 @@
 "online": false,
 "keywords": [
 "ניצת הדובדבן",
-"סופר",
 "סופרמרקט"
 ],
 "validUntil": "",
@@ -18977,7 +18973,6 @@
 "online": false,
 "keywords": [
 "טיב טעם",
-"סופר",
 "סופרמרקט"
 ],
 "validUntil": "",
@@ -18997,7 +18992,6 @@
 "online": false,
 "keywords": [
 "Carrefour",
-"סופר",
 "סופרמרקט"
 ],
 "validUntil": "",
@@ -19017,7 +19011,6 @@
 "online": false,
 "keywords": [
 "ויקטורי",
-"סופר",
 "סופרמרקט"
 ],
 "validUntil": "",
@@ -19036,7 +19029,6 @@
 "url": "https://bonus.leumi.co.il/category/2244",
 "online": false,
 "keywords": [
-"מסעדה",
 "מסעדות"
 ],
 "validUntil": "",
@@ -19083,7 +19075,7 @@
 },
 {
 "program": "lifestyle",
-"merchant": "אירוקה BY סופר-פארם",
+"merchant": "אירוקה (אופטיקה)",
 "title": "12% הנחה על מוצרי אופטיקה, כולל כפל מבצעים. בחנויות בלבד, לא באתר.",
 "discount": "12% הנחה",
 "value": 12,
@@ -19094,7 +19086,9 @@
 "url": "https://shop.super-pharm.co.il/lifestyle/special5",
 "online": false,
 "keywords": [
-"אירוקה BY סופר-פארם"
+"אירוקה",
+"ERROCA",
+"אופטיקה"
 ],
 "validUntil": "",
 "seen": "2026-12-22"

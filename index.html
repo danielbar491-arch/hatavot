@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07090c">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
-<link rel="stylesheet" href="styles.css?v=503ea6ea1a">
+<link rel="stylesheet" href="styles.css?v=0ff5d406b8">
 </head>
 <body>
 <header class="top">
@@ -45,6 +45,7 @@
         <div class="bm"><button type="button" data-go="all"><b id="st-b">0</b> הטבות פעילות</button><button type="button" data-go="credits"><b id="st-c">0</b> זיכויים</button></div>
       </div>
       <div class="qa" id="qa">
+        <button type="button" data-qa="pay"><span class="qi"><i class="i i-card" aria-hidden="true"></i></span><span>אני בקופה</span></button>
         <button type="button" data-qa="near"><span class="qi"><i class="i i-pin" aria-hidden="true"></i></span><span>לידי</span></button>
         <button type="button" data-qa="mall"><span class="qi"><i class="i i-store" aria-hidden="true"></i></span><span>קניונים</span></button>
         <button type="button" data-qa="search"><span class="qi"><i class="i i-search" aria-hidden="true"></i></span><span>חיפוש</span></button>
@@ -199,10 +200,16 @@
 <dialog id="malldlg" class="langdlg malldlg"><h3>באיזה קניון אתה?</h3><p class="hint">בחר קניון כדי לראות את החנויות עם הטבה בתוכו ודרכי הגעה.</p><div class="mallq"><input id="mallQ" type="text" maxlength="40" placeholder="שם קניון או מתחם" autocomplete="off"><button type="button" id="mallGo" class="cta">חפש</button></div><div id="mallList" class="malllist"></div><p id="mallMsg" class="hint center" aria-live="polite"></p><button type="button" id="mallClose" class="ghost">סגור</button></dialog>
 <dialog id="pwdlg" class="langdlg pwdlg"><form id="pwForm" method="dialog"><h3 id="pwTitle">סיסמה לגיבוי</h3><p class="hint" id="pwHint"></p><input id="pwIn" type="password" autocomplete="new-password" minlength="4" maxlength="64" placeholder="סיסמה"><input id="pwIn2" type="password" autocomplete="new-password" maxlength="64" placeholder="שוב, לאימות"><p class="hint err" id="pwErr"></p><button class="cta" type="submit" id="pwOk">המשך</button><button class="ghost" type="button" id="pwSkip">גבה בלי סיסמה</button><button class="ghost" type="button" id="pwCancel">ביטול</button></form></dialog>
 <dialog id="alert" class="alert"><div class="bell" aria-hidden="true"></div><div id="alertBody"></div><button id="alertOk" class="cta" type="button">הבנתי</button></dialog>
+<dialog id="paydlg" class="langdlg paydlg" aria-labelledby="payT"><h3 id="payT">אני בקופה עכשיו</h3><p class="hint">בחר חנות והקלד סכום. תקבל המלצה אחת: באיזה זיכוי להשתמש קודם ובאיזה כרטיס לשלם.</p>
+<div id="payNear" class="paynear"></div>
+<label for="payStore">חנות</label><input id="payStore" list="payList" autocomplete="off" placeholder="למשל: סופר-פארם"><datalist id="payList"></datalist>
+<label for="payAmt">סכום הקנייה</label><input id="payAmt" type="number" inputmode="decimal" min="0" step="1" placeholder="₪">
+<div id="payRes" class="payres" aria-live="polite"></div>
+<div class="payact"><button type="button" id="payOpen" class="ghost" hidden>לכל ההטבות בחנות</button><button type="button" id="payClose" class="cta">סגור</button></div></dialog>
 <dialog id="sheet" class="sheet"><div id="sheetBody"></div><button id="close" class="close" type="button">סגור</button></dialog>
 
 <script src="vendor/leaflet/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
-<script src="i18n.js?v=879ab98a03"></script>
-<script src="app.js?v=8cf28a431e"></script>
+<script src="i18n.js?v=f049e4008a"></script>
+<script src="app.js?v=ae0e90f382"></script>
 </body>
 </html>

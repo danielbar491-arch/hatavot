@@ -110,7 +110,7 @@ const fkey=b=>[b.program,b.merchant,b.title].join("|");
 let fav=new Set(store.get("fav",[]));
 const soon=b=>{if(!b.validUntil)return false;const d=(new Date(b.validUntil)-new Date(today()))/864e5;return d>=0&&d<=7};
 function pctOf(x){const s=String(x.discount||"")+" "+String(x.title||"");const p=s.match(/(\d+(?:\.\d+)?)\s*%/);if(p)return{p:+p[1]};
- const f=s.match(/₪\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*₪/);if(f)return{f:+(f[1]||f[2])};return null}
+ const ds=String(x.discount||"");if(!/הנחה|זיכוי|החזר|קאשבק|הטבה של/.test(ds))return null;const f=ds.match(/₪\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*₪/);if(f)return{f:+(f[1]||f[2])};return null}
 function saveFor(x,amt){const v=pctOf(x);if(!v||!(amt>0))return null;if(+x.minSpend>0&&amt<+x.minSpend)return 0;let s=v.p!=null?Math.round(amt*v.p)/100:Math.min(v.f,amt);if(+x.cap>0)s=Math.min(s,+x.cap);return s}
 let saved=store.get("saved",[]);
 const ym=()=>today().slice(0,7);
@@ -130,7 +130,11 @@ function monthReport(){const el=$("monthrep");if(!el)return;
  const used=new Set(saved.map(x=>norm(x.store)));
  const seen=new Set();const unused=active().filter(b=>(b.value||0)>=15&&!used.has(norm(b.merchant))).sort(byValue).filter(b=>{const k=norm(b.merchant);if(seen.has(k))return false;seen.add(k);return true}).slice(0,6);
  const delta=p?Math.round((m-p)/p*100):null;
- el.innerHTML=`<h3><i class='i i-chart' aria-hidden='true'></i>הדוח החודשי</h3><div class="mr-grid">
+ const lc=liveCredits().filter(c=>{const d=daysLeft(c.exp);return d!=null&&d<=45}).sort((x,y)=>x.exp<y.exp?-1:1).slice(0,2).map(c=>({t:`${KINDS[c.kind]||"זיכוי"} ב${c.store}`,v:nis(c.amount),s:`פג בעוד ${daysLeft(c.exp)} ימים`,k:"c"}));
+ const sk=new Set();const ld=active().filter(b=>b.validUntil&&(b.value||0)>=15&&daysLeft(b.validUntil)<=21&&!used.has(norm(b.merchant))).sort(byValue).filter(b=>{const k=norm(b.merchant);if(sk.has(k))return false;sk.add(k);return true}).slice(0,3-lc.length).map(b=>({t:b.merchant,v:b.discount,s:`${srcName(b)} · נגמר בעוד ${daysLeft(b.validUntil)} ימים`,k:"d",m:b.merchant}));
+ const table=[...lc,...ld];
+ const tableHtml=table.length?`<div class="mtable"><h3><i class='i i-clock' aria-hidden='true'></i>כסף שנשאר על השולחן</h3>${table.map(x=>`<button type="button" class="mr-u"${x.k==="d"?` data-um="${esc(x.m)}"`:` data-go="credits"`}><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><b class="pb-v">${esc(x.v)}</b></button>`).join("")}</div>`:"";
+ el.innerHTML=tableHtml+`<h3><i class='i i-chart' aria-hidden='true'></i>הדוח החודשי</h3><div class="mr-grid">
   <div class="mr"><small>החודש</small><b>${esc(nis(m))}</b>${delta!=null?`<em class="${delta>=0?"up":"down"}">${delta>=0?"▲":"▼"} ${Math.abs(delta)}% מהחודש שעבר</em>`:`<em>${p?"":"אין עדיין נתונים מהחודש שעבר"}</em>`}</div>
   <div class="mr"><small>החודש שעבר</small><b>${esc(nis(p))}</b></div>
   <div class="mr"><small>החנות שבה חסכת הכי הרבה החודש</small><b>${top?esc(top[0]):"עוד אין"}</b>${top?`<em>${esc(nis(top[1]))}</em>`:""}</div>
@@ -141,11 +145,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-um]");if(!
 function srcNameP(p){const q=PROGRAMS.find(z=>z.id===p);return q?q.name:p}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-sdel]");if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="בטוח?";return}saved.splice(+b.dataset.sdel,1);store.set("saved",saved);renderSaved()});
 let sheetDeals=[],sheetTitle="";
-function calcPaint(){const amt=+($("calcAmt")?.value||0);
+function calcPaint(){const raw=+($("calcAmt")?.value||0);const eil=!!$("calcEilat")?.checked;const amt=eil?Math.round(raw/(1+VAT)*100)/100:raw;
  document.querySelectorAll("#sheetBody .deal").forEach((el,k)=>{const o=el.querySelector(".save");if(!o)return;const v=saveFor(sheetDeals[k],amt);
   o.innerHTML=amt>0?(v===0&&+sheetDeals[k].minSpend>0?`<span>מינימום קנייה ${esc(nis(+sheetDeals[k].minSpend))}</span>`:v!=null?`<span>תחסוך</span> ${esc(nis(v))} · <span>תשלם</span> ${esc(nis(amt-v))}`:"<span>לא ניתן לחשב אוטומטית</span>"):""});
  const best=amt>0?sheetDeals.map((x,k)=>[saveFor(x,amt),k]).filter(z=>z[0]!=null).sort((p,q)=>q[0]-p[0])[0]:null;
- const r=$("calcRes");if(r)r.textContent=best?"הכי משתלם בקנייה הזו: "+srcName(sheetDeals[best[1]])+", חיסכון של "+nis(best[0]):""}
+ const r=$("calcRes");if(r)r.textContent=(eil&&raw>0?"באילת המחיר בלי מע\"מ הוא "+nis(amt)+" (במקום "+nis(raw)+"). ":"")+(best?"הכי משתלם בקנייה הזו: "+srcName(sheetDeals[best[1]])+", חיסכון של "+nis(best[0])+(eil?" נוסף על החיסכון במע\"מ":""):"")}
+const VAT=0.18;
+document.addEventListener("change",e=>{if(e.target.id==="calcEilat"){store.set("eilat",e.target.checked);calcPaint()}});
 function trustHtml(x){const d=String(x.seen||LAST_SYNC||"").slice(0,10);if(!d)return"";const age=Math.floor((new Date(today())-new Date(d))/864e5);const ok=age<=14;
  return `<div class="trust${ok?"":" old"}"><span><span>${ok?"✓ אומת":"⚠ לא אומת לאחרונה"}</span> · <span>${esc(srcName(x))}</span> · <span>עודכן</span> <span>${esc(fmtDate(d))}</span></span><button type="button" class="bad" data-bad>ההטבה לא עבדה?</button></div>`}
 function dealHtml(x,best){const u=safeUrl(x.url);
@@ -168,7 +174,7 @@ function dealHtml(x,best){const u=safeUrl(x.url);
 function openSheet(title,deals,names,info){
  const cr=creditsFor(names||[title]);
  const types=[...new Set(deals.map(d=>typeName(d.type)))];
- sheetDeals=deals;sheetTitle=title;$("sheetBody").innerHTML=`<div class="shh">${avatar(title,deals,1)}<h3>${esc(title)}</h3></div><p class="sub">${deals.length===1?"הטבה אחת":deals.length+" הטבות"} בחנות הזו · ${esc(types.join(", "))}</p>`+(cr.length?`<div class="banner">יש לך כאן זיכוי: ${cr.map(c=>esc(nis(c.amount))+(c.note?" ("+esc(c.note)+")":"")).join(", ")}</div>`:"")+cardsFor(title).map(([x,k])=>`<button type="button" class="ccquick" data-cc="${k}">הצג כרטיס מועדון: ${esc(x.name)}</button>`).join("")+`<div class="calc"><label for="calcAmt">כמה אתה עומד לשלם?</label><input id="calcAmt" type="number" inputmode="decimal" min="0" step="1" placeholder="₪"><div class="quick">${[50,100,250,500].map(n=>`<button type="button" data-amt="${n}">${n} ₪</button>`).join("")}</div><div id="calcRes" class="calcres"></div></div>`+deals.map((x,k)=>dealHtml(x,k===0)).join("")+infoHtml(info)+`<div class="brbox"><button type="button" class="ghost brbtn" data-br="${esc(title)}">סניפים קרובים, שעות וניווט</button><div class="brlist"></div></div>`;
+ sheetDeals=deals;sheetTitle=title;$("sheetBody").innerHTML=`<div class="shh">${avatar(title,deals,1)}<h3>${esc(title)}</h3></div><p class="sub">${deals.length===1?"הטבה אחת":deals.length+" הטבות"} בחנות הזו · ${esc(types.join(", "))}</p>`+(cr.length?`<div class="banner">יש לך כאן זיכוי: ${cr.map(c=>esc(nis(c.amount))+(c.note?" ("+esc(c.note)+")":"")).join(", ")}</div>`:"")+cardsFor(title).map(([x,k])=>`<button type="button" class="ccquick" data-cc="${k}">הצג כרטיס מועדון: ${esc(x.name)}</button>`).join("")+`<div class="calc"><label for="calcAmt">כמה אתה עומד לשלם?</label><input id="calcAmt" type="number" inputmode="decimal" min="0" step="1" placeholder="₪"><label class="eilat"><input type="checkbox" id="calcEilat" ${store.get("eilat",false)?"checked":""}> קנייה באילת (ללא מע"מ)</label><div class="quick">${[50,100,250,500].map(n=>`<button type="button" data-amt="${n}">${n} ₪</button>`).join("")}</div><div id="calcRes" class="calcres"></div></div>`+deals.map((x,k)=>dealHtml(x,k===0)).join("")+infoHtml(info)+`<div class="brbox"><button type="button" class="ghost brbtn" data-br="${esc(title)}">סניפים קרובים, שעות וניווט</button><div class="brlist"></div></div>`;
  $("sheet").showModal();$("sheet").scrollTop=0}
 function renderOnline(){const q=norm($("q").value);let r=active().filter(b=>b.online===true||b.category==="אונליין"||b.site);
  if(q)r=r.filter(b=>norm([b.merchant,b.site,b.title,b.details].join(" ")).includes(q));
@@ -268,9 +274,9 @@ function renderMyCards(){const el=$("mycards");if(!el)return;const cnt={};active
  const mine=PROGRAMS.filter(p=>(!store.get("mine",null)||store.get("mine",[]).includes(p.id))&&!off.has(p.id)).sort((x,y)=>(cnt[y.id]||0)-(cnt[x.id]||0));
  el.innerHTML=mine.length?mine.map(p=>`<button type="button" class="mc pc-${esc(p.id)}" data-open="${esc(p.id)}"><span class="mct">${ktype(p)[1]}</span><span class="mcn">${esc(p.name)}</span><span class="mcd"><b>${cnt[p.id]||0}</b> הטבות</span></button>`).join(""):`<button type="button" class="mc add" data-go="wallet"><span class="mcn">הוסף כרטיסים</span></button>`}
 document.addEventListener("click",e=>{const c=e.target.closest("#mycards [data-open]");if(c){openViewer(c.dataset.open);return}
- const g=e.target.closest(".bal [data-go],.mch [data-go],#mycards [data-go]");if(g){show(g.dataset.go);return}
+ const g=e.target.closest(".bal [data-go],.mch [data-go],#mycards [data-go],#monthrep [data-go]");if(g){show(g.dataset.go);return}
  const q=e.target.closest("[data-qa]");if(!q)return;const k=q.dataset.qa;
- if(k==="near")$("loc").click();else if(k==="mall")$("mallBtn").click();else if(k==="search"){$("q").focus();$("q").scrollIntoView({block:"center"})}else show(k)});
+ if(k==="pay")openPay();else if(k==="near")$("loc").click();else if(k==="mall")$("mallBtn").click();else if(k==="search"){$("q").focus();$("q").scrollIntoView({block:"center"})}else show(k)});
 function renderWallet(){stats();renderMyCards();const cnt={};B.forEach(b=>cnt[b.program]=(cnt[b.program]||0)+1);
  $("wallet").innerHTML=PROGRAMS.filter(p=>!store.get("mine",null)||store.get("mine",[]).includes(p.id)).map(p=>`<div class="cc pc-${p.id}${off.has(p.id)?" off":""}" role="button" tabindex="0" data-open="${p.id}" aria-label="הצג את ${esc(p.name)} בתלת-ממד"><label class="tog" aria-label="הצג הטבות של ${esc(p.name)}"><input type="checkbox" data-p="${p.id}" ${off.has(p.id)?"":"checked"}></label><div class="cctop"><span class="ccchip" aria-hidden="true"></span><span>${ktype(p)[1]}</span></div>${billDays[p.id]?`<span class="ccbill">חיוב בעוד ${nextBill(billDays[p.id]).left} ימים</span>`:""}<div><div class="n">${cnt[p.id]||0}<small>הטבות</small></div><b>${esc(p.name)}</b></div></div>`).join("")+balanceCards()}
 const dist=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*6371e3};
@@ -713,5 +719,29 @@ navigator.permissions?.query({name:"geolocation"}).then(p=>{if(p.state==="grante
 function renderBackupNag(){const n=$("bknag");if(!n)return;const has=credits.length||store.get("clubcards",[]).length;const last=store.get("lastBackup",0)||0;n.hidden=!(has&&Date.now()-last>30*864e5)}
 $("bknag").addEventListener("click",e=>{if(e.target.closest("[data-bk]"))$("c-export").click();if(e.target.closest("[data-x]")){store.set("lastBackup",Date.now()-23*864e5);renderBackupNag()}});
 renderBackupNag();
+
+
+// ---- "I'm at the register": one answer (credits first, then best card for the rest). Uses only deal data + credits the user typed; no card access ----
+let payNames=null;
+function openPay(){const d=$("paydlg");payNames=null;$("payStore").value="";$("payAmt").value="";$("payRes").innerHTML="";$("payOpen").hidden=true;
+ const ms=[...new Set(active().map(b=>b.merchant))].sort((x,y)=>x.localeCompare(y,"he"));$("payList").innerHTML=ms.slice(0,1500).map(m=>`<option value="${esc(m)}">`).join("");
+ const nb=nearData.filter(x=>x.deals.length&&x.dist<=300).slice(0,4);
+ $("payNear").innerHTML=nb.length?`<small>קרוב אליך עכשיו:</small>`+nb.map((x,i)=>`<button type="button" class="chip" data-pn="${nearData.indexOf(x)}">${esc(x.name)}</button>`).join(""):"";
+ d.showModal();(nb.length?$("payAmt"):$("payStore")).focus()}
+function payPaint(){const names=payNames||[$("payStore").value.trim()];const amt=+$("payAmt").value||0;const r=$("payRes");
+ if(!names[0]||names[0].length<2){r.innerHTML="";$("payOpen").hidden=true;return}
+ const deals=dealsFor(names),cr=creditsFor(names).sort((x,y)=>(x.exp||"9")<(y.exp||"9")?-1:1);$("payOpen").hidden=!deals.length;
+ if(!deals.length&&!cr.length){r.innerHTML=`<div class="pr-none">לא מצאתי הטבה או זיכוי לחנות הזו בכרטיסים שבחרת.</div>`;return}
+ if(!(amt>0)){r.innerHTML=`<div class="pr-none">${deals.length?`יש כאן ${deals.length} הטבות`:""}${deals.length&&cr.length?" ו":""}${cr.length?`זיכוי של ${esc(nis(cr.reduce((t,c)=>t+c.amount,0)))}`:""}. הקלד סכום כדי לקבל המלצה.</div>`;return}
+ const steps=[];let rest=amt;
+ for(const c of cr){if(rest<=0)break;const u=Math.min(c.amount,rest);rest=Math.round((rest-u)*100)/100;steps.push(`השתמש קודם ב-<b>${esc(nis(u))}</b> מה${esc(KINDS[c.kind]||"זיכוי")} ב${esc(c.store)}${c.exp?` (בתוקף עד ${esc(fmtDate(c.exp))})`:""}`)}
+ let best=null;if(rest>0)for(const x of deals){const v=saveFor(x,rest);if(v!=null&&(!best||v>best[1]))best=[x,v]}
+ if(rest>0)steps.push(best&&best[1]>0?`את היתרה, <b>${esc(nis(rest))}</b>, שלם ב<b>${esc(srcName(best[0]))}</b>: ${esc(best[0].discount)}, חיסכון של בערך ${esc(nis(best[1]))}`:deals.length?`את היתרה, <b>${esc(nis(rest))}</b>, שלם ב<b>${esc(srcName(deals[0]))}</b>: ${esc(deals[0].discount)}`:`את היתרה, <b>${esc(nis(rest))}</b>, שלם בכרטיס הרגיל שלך (אין כאן הטבה ידועה)`);
+ const how=best&&best[0].howToRedeem?`<p class="hint">${esc(best[0].howToRedeem)}</p>`:"";
+ r.innerHTML=`<ol class="pr-steps">${steps.map(s=>`<li>${s}</li>`).join("")}</ol>${how}`}
+$("payStore").addEventListener("input",()=>{payNames=null;payPaint()});$("payAmt").addEventListener("input",payPaint);
+$("payNear").addEventListener("click",e=>{const b=e.target.closest("[data-pn]");if(!b)return;const x=nearData[+b.dataset.pn];if(!x)return;payNames=x.names;$("payStore").value=x.name;payPaint();$("payAmt").focus()});
+$("payClose").onclick=()=>$("paydlg").close();
+$("payOpen").onclick=()=>{const names=payNames||[$("payStore").value.trim()];const t=$("payStore").value.trim();$("paydlg").close();openSheet(t,dealsFor(names),names);const v=+$("payAmt").value;if(v>0&&$("calcAmt")){$("calcAmt").value=v;calcPaint()}};
 
 }
