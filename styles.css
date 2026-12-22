@@ -907,3 +907,5 @@ input:focus,select:focus,textarea:focus{outline:none !important;border-color:var
 .ccshow{background:var(--s2) !important}
 .hbtn{background:var(--s2) !important;border:1px solid var(--line) !important;color:var(--ink) !important;border-radius:10px !important;box-shadow:none !important}
 .tog input,input[type=checkbox]{accent-color:var(--acc)}.cc .tog input{accent-color:#F3F5F8}
+
+.pc-discountkey{--c:#2e7d32}.pc-leumibonus{--c:#1565c0}.pc-fibi{--c:#00838f}.pc-mizrahi{--c:#ef6c00}

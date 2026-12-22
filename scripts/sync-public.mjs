@@ -69,6 +69,39 @@ const sources = {
     }
     return out;
   },
+  async mizrahi(page) {
+    // Public list of the Mizrahi-Tefahot customer club ("הכרטיס" / כתום). Read only, no login.
+    await page.goto("https://www.mizrahi-tefahot.co.il/hacartis/all/", { waitUntil: "domcontentloaded", timeout: 60000 });
+    await page.waitForTimeout(4000);
+    for (let i = 0; i < 12; i++) { // load everything: scroll, and press "load more" if the page has one
+      await autoScroll(page);
+      const more = await page.$("text=/טען עוד|הצג עוד|עוד הטבות/");
+      if (!more) break;
+      await more.click().catch(() => {}); await page.waitForTimeout(1500);
+    }
+    const rows = await page.$$eval("a[href*='/hacartis/']", els => els.map(a => ({ h: a.href, t: a.innerText })));
+    const CATS = { fashion: "אופנה", culture: "בילוי ותרבות", tourism: "תיירות ונופש", restaurants: "מסעדות", food: "מסעדות", home: "בית", electric: "חשמל ותקשורת", insurance: "ביטוח" };
+    const out = [], seen = new Set();
+    for (const r of rows) {
+      const m = r.h.match(/\/hacartis\/([a-z-]+)\/([^/?#]+)\/?$/); if (!m || seen.has(r.h)) continue;
+      const lines = r.t.split("\n").map(clean).filter(l => l && !/^(קוד הטבה|רוצה את ההטבה|שחזור קוד)$/.test(l) && !/הקופונים למבצע נגמרו/.test(l));
+      if (lines.length < 2) continue; seen.add(r.h);
+      const merchant = lines[0], offer = lines.slice(1).join(" ");
+      const t = merchant + " " + offer;
+      let value = 0, discount = "";
+      const pm = offer.match(/(\d+(?:\.\d+)?)\s*%/);
+      const gift = offer.match(/(\d[\d,]*)\s*₪\s*הטבה\s*ברכישה\s*מעל\s*(\d[\d,]*)/);
+      const v = voucher(offer, (offer.match(/ב-?\s*(\d[\d,]*)\s*₪/) || [])[1]);
+      if (pm) { value = num(pm[1]); discount = `${value}% הנחה`; }
+      else if (gift) { value = Math.round(num(gift[1]) / num(gift[2]) * 100); discount = `${num(gift[1])} ₪ הנחה (מעל ${num(gift[2])} ₪)`; }
+      else if (v) ({ value, discount } = v);
+      else discount = "מחיר מיוחד";
+      out.push({ program: "mizrahi", merchant, title: offer, discount, value, type: /קוד/.test(r.t) ? "coupon" : "club",
+        category: CATS[m[1]] || catOf(t), howToRedeem: "נכנסים לאתר מועדון הלקוחות של מזרחי-טפחות, לוחצים על ההטבה ומממשים לפי ההוראות (לרוב קוד הטבה או תשלום בכרטיס של הבנק).",
+        source: "מזרחי-טפחות - הכרטיס", url: r.h, online: /אונליין|באתר|eSIM|online/i.test(t) });
+    }
+    return out;
+  },
 };
 async function autoScroll(page) { for (let i = 0; i < 25; i++) { await page.mouse.wheel(0, 2500); await page.waitForTimeout(400); } }
 
@@ -76,7 +109,7 @@ const browser = await chromium.launch();
 const page = await (await browser.newContext({ locale: "he-IL", userAgent: undefined })).newPage();
 let changed = false; const report = [];
 for (const [prog, fn] of Object.entries(sources)) {
-  const SRC = { corporate: "מועדון Corporate", behatzdaa: "בהצדעה - Be-Plus" }[prog];
+  const SRC = { corporate: "מועדון Corporate", behatzdaa: "בהצדעה - Be-Plus", mizrahi: "מזרחי-טפחות - הכרטיס" }[prog];
   const mine = b => b.program === prog && b.source === SRC;
   const before = data.benefits.filter(mine);
   let got = [];
