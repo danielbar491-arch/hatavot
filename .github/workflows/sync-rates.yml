@@ -1,0 +1,26 @@
+name: Refresh exchange rates
+# The Bank of Israel publishes once per business day (around 15:20, earlier on Fridays and holiday eves).
+on:
+  schedule:
+    - cron: "37 9-16 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sync-rates
+  cancel-in-progress: false
+jobs:
+  rates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/sync-rates.mjs
+      - name: Commit if changed
+        run: |
+          git add rates.json
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git config user.name "kardio-sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Auto refresh exchange rates ($(date -u +%F\ %H:%M) UTC)"
+          git pull --rebase origin main && git push
