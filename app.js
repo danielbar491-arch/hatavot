@@ -91,7 +91,7 @@ const typeName=t=>TYPES[t]||TYPES.other;
 const tpill=t=>`<span class="pill tp tp-${esc(TYPES[t]?t:"other")}">${esc(typeName(t))}</span>`;
 const srcName=x=>x.program!=="other"&&prog(x.program)?.name||x.source||"";
 function perProg(deals){const seen=new Set();return deals.filter(d=>!seen.has(d.program)&&seen.add(d.program))}
-const chipsRow=deals=>deals.length?`<div class="dchips">${perProg(deals).map((d,k)=>`<span class="dchip pc-${esc(d.program)}${k===0?" win":""}"><i></i>${esc(srcName(d))} <b>${esc(d.discount)}</b></span>`).join("")}</div>`:"";
+const chipsRow=deals=>perProg(deals).length>1?`<div class="dchips">${perProg(deals).map((d,k)=>`<span class="dchip pc-${esc(d.program)}${k===0?" win":""}"><i></i>${esc(srcName(d))} <b>${esc(d.discount)}</b></span>`).join("")}</div>`:"";
 const CEMO={"אופנה":"👗","מסעדות":"🍽️","סופר":"🛒","דלק ורכב":"⛽","בילוי ותרבות":"🎬","חופשות וטיסות":"✈️","אלקטרוניקה":"📱","בית":"🛋️","בריאות ויופי":"💄","אונליין":"🌐"};
 let LOGOS={};fetch("logos.json").then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==="object"){LOGOS=j;document.querySelectorAll(".av[data-ln]").forEach(el=>{const u=LOGOS[el.dataset.ln];if(u&&/^logos\/[a-z0-9_-]+\.(webp|png|jpg)$/.test(u)){el.className=el.className.replace(/ hue\d+/,"")+" img";el.innerHTML=`<img src="${esc(u)}" alt="" loading="lazy" decoding="async">`}})}}).catch(()=>{});
 function logoOf(title,deals){const ok=u=>typeof u==="string"&&/^logos\/[a-z0-9_-]+\.(webp|png|jpg)$/.test(u);if(ok(LOGOS[title]))return LOGOS[title];const m=(deals||[]).map(d=>LOGOS[d.merchant]||d.logo).find(ok);return m||""}
@@ -103,7 +103,7 @@ function avatar(title,deals,big){const t=String(title||"").trim();const l=logoOf
  return `<span class="av${big?" big":""} hue${h%12}" data-ln="${esc(t)}"><b>${esc(ini)}</b>${cat?`<i>${CEMO[cat]}</i>`:""}</span>`}
 function item(i,title,sub,deals){const d=deals[0],hasC=sub.includes("cbadge");
  const more=deals.length>1?`<span class="more">+${deals.length-1} הטבות נוספות</span>`:"";
- return `<button type="button" class="it${d||hasC?"":" none"}${d?" pc-"+esc(d.program):""}" data-i="${i}" ${d||hasC?"":"disabled"}><div class="ith">${avatar(title,deals)}<div><h3>${esc(title)}</h3><div class="m">${sub}</div>${d?`<div class="tps">${tpill(d.type)}${more}</div>`:""}</div></div>${d?`<div class="best"><b>${esc(d.discount)}</b><span class="pill pc-${esc(d.program)}"><i></i>${esc(srcName(d))}</span></div>`:""}${chipsRow(deals)}</button>`}
+ return `<button type="button" class="it${d||hasC?"":" none"}${d?" pc-"+esc(d.program):""}" data-i="${i}" ${d||hasC?"":"disabled"}><div class="ith">${avatar(title,deals)}<div><h3>${esc(title)}</h3><div class="m">${sub}</div>${d?`<div class="tps">${tpill(d.type)}${more}</div>`:""}</div></div>${d?`<div class="best"><b>${esc(String(d.discount).split(" (")[0])}</b>${String(d.discount).includes(" (")?`<small class="bsub">${esc(String(d.discount).slice(String(d.discount).indexOf(" (")+2).replace(/\)$/,""))}</small>`:""}<span class="pill pc-${esc(d.program)}"><i></i>${esc(srcName(d))}</span></div>`:""}${chipsRow(deals)}</button>`}
 
 // ---- favorites, expiring soon, savings calculator & tracker (all on-device) ----
 const fkey=b=>[b.program,b.merchant,b.title].join("|");
@@ -130,12 +130,12 @@ function monthReport(){const el=$("monthrep");if(!el)return;
  const used=new Set(saved.map(x=>norm(x.store)));
  const seen=new Set();const unused=active().filter(b=>(b.value||0)>=15&&!used.has(norm(b.merchant))).sort(byValue).filter(b=>{const k=norm(b.merchant);if(seen.has(k))return false;seen.add(k);return true}).slice(0,6);
  const delta=p?Math.round((m-p)/p*100):null;
- el.innerHTML=`<h3>📊 הדוח החודשי</h3><div class="mr-grid">
+ el.innerHTML=`<h3><i class='i i-chart' aria-hidden='true'></i>הדוח החודשי</h3><div class="mr-grid">
   <div class="mr"><small>החודש</small><b>${esc(nis(m))}</b>${delta!=null?`<em class="${delta>=0?"up":"down"}">${delta>=0?"▲":"▼"} ${Math.abs(delta)}% מהחודש שעבר</em>`:`<em>${p?"":"אין עדיין נתונים מהחודש שעבר"}</em>`}</div>
   <div class="mr"><small>החודש שעבר</small><b>${esc(nis(p))}</b></div>
   <div class="mr"><small>החנות שבה חסכת הכי הרבה החודש</small><b>${top?esc(top[0]):"עוד אין"}</b>${top?`<em>${esc(nis(top[1]))}</em>`:""}</div>
   <div class="mr"><small>החודש הכי טוב שלך</small><b>${best?esc(fmtDate(best[0]+"-01").slice(3)):"עוד אין"}</b>${best?`<em>${esc(nis(best[1]))}</em>`:""}</div></div>
-  ${unused.length?`<h3>💡 הטבות שוות שעוד לא ניצלת</h3><div class="mr-un">${unused.map(b=>`<button type="button" class="mr-u" data-um="${esc(b.merchant)}"><span><b>${esc(b.merchant)}</b><small>${esc(srcName(b))}</small></span><b class="pb-v">${esc(b.discount||"")}</b></button>`).join("")}</div>`:""}
+  ${unused.length?`<h3><i class='i i-bulb' aria-hidden='true'></i>הטבות שוות שעוד לא ניצלת</h3><div class="mr-un">${unused.map(b=>`<button type="button" class="mr-u" data-um="${esc(b.merchant)}"><span><b>${esc(b.merchant)}</b><small>${esc(srcName(b))}</small></span><b class="pb-v">${esc(b.discount||"")}</b></button>`).join("")}</div>`:""}
   <p class="hint">הדוח מחושב מהמימושים שסימנת ב"מימשתי את ההטבה", ונשמר רק בטלפון שלך.</p>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-um]");if(!b)return;const n=b.dataset.um;openSheet(n,active().filter(d=>d.merchant===n).sort(byValue))});
 function srcNameP(p){const q=PROGRAMS.find(z=>z.id===p);return q?q.name:p}
@@ -152,7 +152,7 @@ function dealHtml(x,best){const u=safeUrl(x.url);
  return `<div class="deal${best?" top pc-"+esc(x.program):""}">${best?`<div class="crown">ההטבה הכי משתלמת כאן</div>`:""}
  <div class="dh"><div class="v">${esc(x.discount)}</div><button type="button" class="star" data-fav="${esc(fkey(x))}" aria-pressed="${fav.has(fkey(x))}" aria-label="מועדף">★</button><div class="tags">${tpill(x.type)}<span class="pill pc-${esc(x.program)}"><i></i>${esc(srcName(x))}</span></div></div>
  ${x.title?`<div class="dt">${esc(x.title)}</div>`:""}
- ${x.comboTip?`<div class="combo">💡 ${esc(x.comboTip)}</div>`:""}
+ ${x.comboTip?`<div class="combo"><i class='i i-bulb' aria-hidden='true'></i>${esc(x.comboTip)}</div>`:""}
  ${x.code?`<button type="button" class="code" data-code="${esc(x.code)}">קוד קופון: <b>${esc(x.code)}</b> · העתק</button>`:""}
  <dl>
  ${x.details?`<dt>פרטים</dt><dd>${esc(x.details)}</dd>`:""}
@@ -224,7 +224,7 @@ async function renderProduct(){const el=$("prodbox");if(!el)return;const q=$("q"
  rows=rows.slice(0,8);
  if(!rows.length){el.hidden=true;return}
  sheetData.push(...rows.map(r=>[r.m,r.ds]));const base=sheetData.length-rows.length;
- el.hidden=false;el.innerHTML=`<div class="pb-h"><span class="pb-ic" aria-hidden="true">🛍️</span><div><b>הכי משתלם לקנות ${esc(q)}</b><small>${here?"לפי ההנחה והמרחק ממך":"לפי גובה ההנחה. אשר מיקום כדי לראות גם מה קרוב"}</small></div></div>`+
+ el.hidden=false;el.innerHTML=`<div class="pb-h"><span class="pb-ic"><i class='i i-bag' aria-hidden='true'></i></span><div><b>הכי משתלם לקנות ${esc(q)}</b><small>${here?"לפי ההנחה והמרחק ממך":"לפי גובה ההנחה. אשר מיקום כדי לראות גם מה קרוב"}</small></div></div>`+
   rows.map((r,i)=>{const d=r.ds[0];return `<button type="button" class="pb-r" data-i="a${base+i}"><span class="pb-n"><b>${esc(r.m)}</b><small>${r.d!=null&&r.d<50000?"סניף ב-"+distTxt(r.d)+" · ":""}${r.ds.length>1?r.ds.length+" הטבות":"הטבה אחת"}</small></span><span class="pill pc-${esc(d.program)}"><i></i>${esc(srcName(d))}</span><b class="pb-v">${esc(d.discount||"")}</b></button>`}).join("")}
 let nearData=[];
 
@@ -259,8 +259,8 @@ function renderToday(){const el=$("today");if(!el||!B.length)return;
  const doy=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/864e5);const pick=top.length?top[doy%top.length]:null;
  const soon=liveCredits().filter(c=>{const d=daysLeft(c.exp);return d!=null&&d<=30}).sort((p,q)=>p.exp<q.exp?-1:1)[0];
  let html="";
- if(pick)html+=`<button type="button" class="tday rec" data-rec="${esc(pick.merchant)}"><span class="tl">⭐ ההטבה המומלצת להיום</span><b>${esc(pick.discount)} · ${esc(pick.merchant)}</b><span class="m">${esc(srcName(pick))}</span></button>`;
- if(soon){const d=daysLeft(soon.exp);html+=`<button type="button" class="tday urg" data-go2="credits"><span class="tl">⏰ זיכוי שעומד לפוג</span><b>${esc(nis(soon.amount))} ב${esc(soon.store)}</b><span class="m">${d===0?"פג היום":"נשארו "+d+" ימים"}</span></button>`}
+ if(pick)html+=`<button type="button" class="tday rec" data-rec="${esc(pick.merchant)}"><span class="tl"><i class='i i-star' aria-hidden='true'></i>ההטבה המומלצת להיום</span><b>${esc(pick.discount)} · ${esc(pick.merchant)}</b><span class="m">${esc(srcName(pick))}</span></button>`;
+ if(soon){const d=daysLeft(soon.exp);html+=`<button type="button" class="tday urg" data-go2="credits"><span class="tl"><i class='i i-clock' aria-hidden='true'></i>זיכוי שעומד לפוג</span><b>${esc(nis(soon.amount))} ב${esc(soon.store)}</b><span class="m">${d===0?"פג היום":"נשארו "+d+" ימים"}</span></button>`}
  el.innerHTML=html;el.hidden=!html}
 document.addEventListener("click",e=>{const r=e.target.closest("[data-rec]");if(r){const m=r.dataset.rec;openSheet(m,active().filter(x=>x.merchant===m));return}const g=e.target.closest("[data-go2]");if(g)show(g.dataset.go2)});
 function stats(){setTimeout(renderToday);const set=(i,v)=>{const e=$(i);if(e)e.textContent=v};set("st-b",active().length);set("st-p",PROGRAMS.length-off.size);set("st-c",typeof liveCredits==="function"?liveCredits().length:0)}
@@ -403,17 +403,17 @@ async function nearAt(la,lo,label,rad){
 const MALLS=["עזריאלי תל אביב","דיזנגוף סנטר","רמת אביב","קניון איילון","ביג פאשן גלילות","שרונה מרקט","גינדי TLV","קניון מלחה","ממילא","גרנד קניון חיפה","קניון חוצות המפרץ","גרנד קניון באר שבע","עזריאלי ראשונים","קניון הזהב","קניון רננים","שבעת הכוכבים","ארנה הרצליה","קניון עופר גרנד","קניון סביונים","קניון הדר","עזריאלי חולון","קניון הקריון","קניון נתניה","עזריאלי מודיעין","ביג אילת","קניון סירקין","קניון הנגב"];
 function mallCard(m){const el=$("mallInfo");if(!el)return;const y=+m.y,x=+m.x,n=encodeURIComponent(m.n),t=telUrl(m.p),w=safeUrl(m.w);
  const pk=m.pk||[];const feeTxt=f=>f===1?"בתשלום":f===0?"חינם":"";
- el.hidden=false;el.innerHTML=`<div class="mi-h"><span class="mi-ic" aria-hidden="true">🏬</span><div><h3>${esc(mallName(m))}</h3>${m.a||m.c?`<p>${esc(m.a&&m.c&&!m.a.includes(m.c)?m.a+", "+m.c:(m.a||m.c))}</p>`:""}</div><button type="button" class="ghost mi-x" id="mallX" aria-label="סגור">✕</button></div>
+ el.hidden=false;el.innerHTML=`<div class="mi-h"><span class="mi-ic"><i class='i i-store' aria-hidden='true'></i></span><div><h3>${esc(mallName(m))}</h3>${m.a||m.c?`<p>${esc(m.a&&m.c&&!m.a.includes(m.c)?m.a+", "+m.c:(m.a||m.c))}</p>`:""}</div><button type="button" class="ghost mi-x" id="mallX" aria-label="סגור">✕</button></div>
  ${m.h?`<p class="mi-row"><b>שעות</b> <span data-raw>${esc(hoursHe(m.h))}</span></p>`:""}
  <p class="mi-l">דרכי הגעה</p><div class="mi-go">
- <a class="nbtn" href="https://waze.com/ul?ll=${y},${x}&navigate=yes" target="_blank" rel="noopener noreferrer">🚗 Waze</a>
- <a class="nbtn" href="https://www.google.com/maps/dir/?api=1&destination=${y},${x}&travelmode=driving" target="_blank" rel="noopener noreferrer">🗺️ נסיעה ברכב</a>
- <a class="nbtn" href="https://www.google.com/maps/dir/?api=1&destination=${y},${x}&travelmode=transit" target="_blank" rel="noopener noreferrer">🚌 תחבורה ציבורית</a>
- <a class="nbtn" href="https://moovitapp.com/?to=${n}&tll=${y}_${x}&lang=he" target="_blank" rel="noopener noreferrer">🚍 Moovit</a>
- <a class="nbtn" href="https://www.google.com/maps/dir/?api=1&destination=${y},${x}&travelmode=walking" target="_blank" rel="noopener noreferrer">🚶 ברגל</a>
- </div>${t||w?`<div class="mi-go">${t?`<a class="nbtn" href="${esc(t)}">📞 חייג לקניון</a>`:""}${w?`<a class="nbtn" href="${esc(w)}" target="_blank" rel="noopener noreferrer">🌐 אתר הקניון</a>`:""}</div>`:""}
+ <a class="nbtn" href="https://waze.com/ul?ll=${y},${x}&navigate=yes" target="_blank" rel="noopener noreferrer"><i class='i i-car' aria-hidden='true'></i>Waze</a>
+ <a class="nbtn" href="https://www.google.com/maps/dir/?api=1&destination=${y},${x}&travelmode=driving" target="_blank" rel="noopener noreferrer"><i class='i i-map' aria-hidden='true'></i>נסיעה ברכב</a>
+ <a class="nbtn" href="https://www.google.com/maps/dir/?api=1&destination=${y},${x}&travelmode=transit" target="_blank" rel="noopener noreferrer"><i class='i i-bus' aria-hidden='true'></i>תחבורה ציבורית</a>
+ <a class="nbtn" href="https://moovitapp.com/?to=${n}&tll=${y}_${x}&lang=he" target="_blank" rel="noopener noreferrer"><i class='i i-route' aria-hidden='true'></i>Moovit</a>
+ <a class="nbtn" href="https://www.google.com/maps/dir/?api=1&destination=${y},${x}&travelmode=walking" target="_blank" rel="noopener noreferrer"><i class='i i-walk' aria-hidden='true'></i>ברגל</a>
+ </div>${t||w?`<div class="mi-go">${t?`<a class="nbtn" href="${esc(t)}"><i class='i i-phone' aria-hidden='true'></i>חייג לקניון</a>`:""}${w?`<a class="nbtn" href="${esc(w)}" target="_blank" rel="noopener noreferrer"><i class='i i-globe' aria-hidden='true'></i>אתר הקניון</a>`:""}</div>`:""}
  <p class="mi-l">🅿️ חניה</p>${pk.length?`<div class="pklist">${pk.map(p=>`<a class="pkrow" href="https://waze.com/ul?ll=${+p[0]},${+p[1]}&navigate=yes" target="_blank" rel="noopener noreferrer"><span class="pkic" aria-hidden="true">P</span><span><b>${esc(p[2]||(p[5]==="underground"?"חניון תת-קרקעי":p[5]==="multi-storey"?"חניון קומות":"חניון"))}</b><small>${[distTxt(p[6]),feeTxt(p[3]),p[4]?p[4]+" מקומות":""].filter(Boolean).join(" · ")}</small></span><em>ניווט</em></a>`).join("")}</div><p class="hint">החניונים מסומנים במפה באות P.</p>`:`<p class="hint">אין חניון רשום במפה ליד המתחם. כדאי לבדוק באתר הקניון.</p>`}
- <p class="hint">החנויות עם הטבה בתוך המתחם מסומנות במפה וברשימה למטה.</p><div class="mi-go"><a class="nbtn" href="https://www.google.com/maps/search/${n}/@${y},${x},17z" target="_blank" rel="noopener noreferrer">🔎 הקניון ב-Google Maps</a></div>`}
+ <p class="hint">החנויות עם הטבה בתוך המתחם מסומנות במפה וברשימה למטה.</p><div class="mi-go"><a class="nbtn" href="https://www.google.com/maps/search/${n}/@${y},${x},17z" target="_blank" rel="noopener noreferrer"><i class='i i-search' aria-hidden='true'></i>הקניון ב-Google Maps</a></div>`}
 $("mallInfo")?.addEventListener("click",e=>{if(e.target.closest("#mallX")){$("mallInfo").hidden=true}});
 let MALLSHOPS=null;
 async function mallDir(m){try{if(!MALLSHOPS){const r=await fetch("mallshops.json",{cache:"no-cache"});MALLSHOPS=r.ok?(await r.json()).shops:[]}}catch{MALLSHOPS=[]}
@@ -634,7 +634,7 @@ function feeHtml(id){const c=feeInfo(id);
 loadFx();
 
 // ---- onboarding: each user picks their own cards and clubs (stored on device only) ----
-const ktype=p=>p.loadable?["load","🔋 כרטיס נטען"]:/אפליקצי|ארנק/.test(p.kind||"")?["cb","📱 ארנק דיגיטלי"]:(p.g==="card"||/כרטיס אשראי/.test(p.kind||""))?["cc","💳 כרטיס אשראי"]:p.g==="cash"?["cb","↩️ קאשבק"]:["club","⭐ מועדון"];
+const ktype=p=>p.loadable?["load","<i class='i i-prepaid' aria-hidden='true'></i>כרטיס נטען"]:/אפליקצי|ארנק/.test(p.kind||"")?["cb","<i class='i i-mobile' aria-hidden='true'></i>ארנק דיגיטלי"]:(p.g==="card"||/כרטיס אשראי/.test(p.kind||""))?["cc","<i class='i i-card' aria-hidden='true'></i>כרטיס אשראי"]:p.g==="cash"?["cb","<i class='i i-back' aria-hidden='true'></i>קאשבק"]:["club","<i class='i i-star' aria-hidden='true'></i>מועדון"];
 const ktag=p=>{const k=ktype(p);return `<em class="ktype kt-${k[0]}">${k[1]}</em>`};
 function renderPicker(){const sel=new Set(PROGRAMS.filter(p=>!off.has(p.id)).map(p=>p.id));
  const grp=(g,t)=>`<h3 class="pg">${t}</h3><div class="pick">${PROGRAMS.filter(p=>p.g===g).map(p=>`<button type="button" class="pk pc-${p.id}" aria-pressed="${store.get("mine",null)?sel.has(p.id):false}" data-pk="${p.id}"><span class="pkc" aria-hidden="true"></span><b>${esc(p.name)}</b>${ktag(p)}<span>${esc(p.kind)}${p.closed?" · לחברים":""}</span></button>`).join("")}</div>`;
