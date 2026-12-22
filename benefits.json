@@ -13071,29 +13071,6 @@
 "seen": "2026-12-21"
 },
 {
-"program": "lifestyle",
-"merchant": "סופר-פארם",
-"title": "צבירת נקודות ומבצעים לחברי מועדון",
-"discount": "",
-"value": 0,
-"type": "storeclub",
-"category": "בריאות ויופי",
-"details": "חברי מועדון לייף סטייל צוברים נקודות בקניות בסופר-פארם ומקבלים מבצעים לחברים בלבד. הנקודות מומרות להנחה בקנייה הבאה.",
-"howToRedeem": "מזדהים בקופה עם מספר הטלפון או כרטיס לייף סטייל.",
-"limits": "לפי תקנון המועדון באתר סופר-פארם.",
-"stacking": "בדרך כלל אפשר לשלב עם הטבות כרטיס האשראי.",
-"online": true,
-"url": "https://shop.super-pharm.co.il/lifestyle",
-"source": "סופר-פארם לייף סטייל",
-"keywords": [
-"סופר-פארם",
-"סופר פארם",
-"super-pharm"
-],
-"validUntil": "",
-"seen": "2026-12-21"
-},
-{
 "program": "aguda",
 "merchant": "נטשה דנונה",
 "discount": "15% הנחה",
@@ -34481,6 +34458,168 @@
 "חופשה",
 "מלון",
 "נופש"
+],
+"validUntil": "",
+"seen": "2026-12-22"
+},
+{
+"program": "lifestyle",
+"merchant": "פז",
+"title": "הנחה בתדלוק: 28 אג' לליטר בשירות מלא, 4 אג' לליטר בשירות עצמי",
+"discount": "28 אג' לליטר",
+"value": 3,
+"type": "credit",
+"category": "דלק ורכב",
+"howToRedeem": "משלמים בכרטיס לייף סטייל או דרך אפליקציית yellow עם הכרטיס.",
+"source": "לייף סטייל - סופר-פארם",
+"url": "https://shop.super-pharm.co.il/lifestyle/special3",
+"online": false,
+"keywords": [
+"פז"
+],
+"validUntil": "2026-12-31",
+"seen": "2026-12-22"
+},
+{
+"program": "lifestyle",
+"merchant": "אירוקה BY סופר-פארם",
+"title": "12% הנחה על מוצרי אופטיקה, כולל כפל מבצעים. בחנויות בלבד, לא באתר.",
+"discount": "12% הנחה",
+"value": 12,
+"type": "credit",
+"category": "בריאות ויופי",
+"howToRedeem": "משלמים במלוא הסכום בכרטיס האשראי לייף סטייל (מאסטרקארד או אמריקן אקספרס).",
+"source": "לייף סטייל - סופר-פארם",
+"url": "https://shop.super-pharm.co.il/lifestyle/special5",
+"online": false,
+"keywords": [
+"אירוקה BY סופר-פארם"
+],
+"validUntil": "",
+"seen": "2026-12-22"
+},
+{
+"program": "lifestyle",
+"merchant": "ביוטי קליניק",
+"title": "10% הנחה בטיפולי אסתטיקה ברשת ביוטי קליניק של סופר-פארם",
+"discount": "10% הנחה",
+"value": 10,
+"type": "credit",
+"category": "בריאות ויופי",
+"howToRedeem": "משלמים במלוא הסכום בכרטיס האשראי לייף סטייל (מאסטרקארד או אמריקן אקספרס).",
+"source": "לייף סטייל - סופר-פארם",
+"url": "https://shop.super-pharm.co.il/lifestyle/special6",
+"online": false,
+"keywords": [
+"ביוטי קליניק"
+],
+"validUntil": "",
+"seen": "2026-12-22"
+},
+{
+"program": "lifestyle",
+"merchant": "BBB",
+"title": "שוברים למסעדות BBB: 100 ₪ ב-85 ₪, 200 ₪ ב-170 ₪, 300 ₪ ב-255 ₪. בישיבה בלבד, שובר אחד לעסקה. לא בימי א' מ-17:00 ובימי ו' 12:00-17:00.",
+"discount": "15% (100 ₪ ב-85 ₪)",
+"value": 15,
+"type": "voucher",
+"category": "מסעדות",
+"howToRedeem": "רוכשים את השובר דרך עמוד לייף סטייל ומציגים במסעדה.",
+"source": "לייף סטייל - סופר-פארם",
+"url": "https://shop.super-pharm.co.il/lifestyle/special7",
+"online": false,
+"keywords": [
+"BBB"
+],
+"validUntil": "",
+"seen": "2026-12-22"
+},
+{
+"program": "lifestyle",
+"merchant": "Hertz",
+"title": "15% הנחה על השכרת רכב בחו\"ל באתר Hertz (קשר רנט א קאר), עם קוד הטבה",
+"discount": "15% הנחה",
+"value": 15,
+"type": "credit",
+"category": "חופשות וטיסות",
+"howToRedeem": "מזמינים באתר Hertz עם קוד ההטבה ומשלמים בכרטיס לייף סטייל.",
+"source": "לייף סטייל - סופר-פארם",
+"url": "https://shop.super-pharm.co.il/lifestyle/special8",
+"online": true,
+"keywords": [
+"Hertz"
+],
+"validUntil": "2026-12-31",
+"seen": "2026-12-22"
+},
+{
+"program": "lifestyle",
+"merchant": "Flowernet",
+"title": "18% הנחה על פרחים ומתנות, ברכישה מ-150 ₪ (לא כולל משלוח)",
+"discount": "18% הנחה",
+"value": 18,
+"type": "coupon",
+"category": "בית",
+"howToRedeem": "מורידים קוד הטבה בעמוד לייף סטייל, מזינים בעגלה באתר flowernet ומשלמים בכרטיס לייף סטייל.",
+"source": "לייף סטייל - סופר-פארם",
+"url": "https://shop.super-pharm.co.il/lifestyle/flowernet",
+"online": true,
+"keywords": [
+"Flowernet"
+],
+"validUntil": "",
+"seen": "2026-12-22"
+},
+{
+"program": "lifestyle",
+"merchant": "Plant it",
+"title": "18% הנחה על צמחים עד הבית, ברכישה מ-150 ₪ (לא כולל משלוח)",
+"discount": "18% הנחה",
+"value": 18,
+"type": "coupon",
+"category": "בית",
+"howToRedeem": "מורידים קוד הטבה בעמוד לייף סטייל, מזינים בעגלה באתר Plant it ומשלמים בכרטיס לייף סטייל.",
+"source": "לייף סטייל - סופר-פארם",
+"url": "https://shop.super-pharm.co.il/lifestyle/plantit",
+"online": true,
+"keywords": [
+"Plant it"
+],
+"validUntil": "",
+"seen": "2026-12-22"
+},
+{
+"program": "lifestyle",
+"merchant": "סופר-פארם",
+"title": "הנחות בלעדיות לחברי לייף סטייל, ימי LifeStyle SALE, צבירת נקודות ומתנת הצטרפות עד 500 ₪",
+"discount": "מבצעי מועדון",
+"value": 0,
+"type": "club",
+"category": "בריאות ויופי",
+"howToRedeem": "מזדהים כחברי מועדון לייף סטייל בקופה או באתר.",
+"source": "לייף סטייל - סופר-פארם",
+"url": "https://shop.super-pharm.co.il/lifestyle",
+"online": false,
+"keywords": [
+"סופר-פארם"
+],
+"validUntil": "",
+"seen": "2026-12-22"
+},
+{
+"program": "lifestyle",
+"merchant": "עסקאות מט\"ח (אמריקן אקספרס)",
+"title": "בכרטיס LifeStyle American Express: 50% הנחה בעמלת עסקאות מט\"ח, גם בקנייה אונליין",
+"discount": "50% על עמלת מט\"ח",
+"value": 0,
+"type": "credit",
+"category": "חופשות וטיסות",
+"howToRedeem": "משלמים בחו\"ל או באתרים זרים בכרטיס LifeStyle אמריקן אקספרס.",
+"source": "לייף סטייל - סופר-פארם",
+"url": "https://shop.super-pharm.co.il/lifestyle/amex",
+"online": true,
+"keywords": [
+"עסקאות מט\"ח (אמריקן אקספרס)"
 ],
 "validUntil": "",
 "seen": "2026-12-22"
