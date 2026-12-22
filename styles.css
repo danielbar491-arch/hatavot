@@ -1005,7 +1005,7 @@ body::before,body::after{display:none !important}
 .dchip{background:none !important;border:0 !important;padding:2px 0 !important;margin-inline-end:10px}
 .install{background:var(--s1) !important;border:1px solid var(--line) !important}
 .install b{color:var(--ink) !important}.install .x,.install .kbd{background:var(--s2) !important;color:var(--ink) !important}
-.fx b{font-family:inherit}.fxr b{color:var(--ink) !important;font-variant-numeric:tabular-nums}
+.fx b{font-family:inherit}.fxr b{color:var(--ink) !important;background:none !important;font-variant-numeric:tabular-nums}
 .leaflet-tooltip.mtip{background:var(--s1) !important;color:var(--ink) !important;border:1px solid var(--line2) !important;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.18) !important;font-weight:700;padding:2px 7px}
 .leaflet-tooltip.mtip::before{border-top-color:var(--line2) !important}
 .mapctl button{background:var(--s1) !important;color:var(--ink) !important;border:1px solid var(--line2) !important;box-shadow:0 1px 4px rgba(0,0,0,.15) !important}
