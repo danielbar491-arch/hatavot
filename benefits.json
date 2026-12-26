@@ -1,5 +1,5 @@
 {
- "lastSync": "2026-12-26T03:57:28.253Z",
+ "lastSync": "2026-12-26T09:49:43.075Z",
  "benefits": [
   {
    "program": "isracard",
@@ -21643,6 +21643,24 @@
   },
   {
    "program": "corporate",
+   "merchant": "תו קנייה לרשת Afrodita",
+   "title": "תו קנייה לרשת Afrodita - לרכישה ב-₪160 בשווי ₪200",
+   "discount": "20% (200 ₪ ב-160 ₪)",
+   "value": 20,
+   "type": "voucher",
+   "category": "בית",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "תו קנייה לרשת Afrodita"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
    "merchant": "סט חמישיית עגילים משובצים",
    "title": "סט חמישיית עגילים משובצים - ב-₪95 במקום ₪179 + 5% במעמד החיוב",
    "discount": "47% (179 ₪ ב-95 ₪)",
@@ -21661,18 +21679,18 @@
   },
   {
    "program": "corporate",
-   "merchant": "תו קנייה למגה ספורט",
-   "title": "תו קנייה למגה ספורט - לרכישה ב-₪85 בשווי ₪100",
-   "discount": "15% (100 ₪ ב-85 ₪)",
-   "value": 15,
-   "type": "voucher",
-   "category": "בילוי ותרבות",
+   "merchant": "ימי מכירות CRAZY LINE",
+   "title": "ימי מכירות CRAZY LINE - 10% הנחה במעמד החיוב+ עד 50% הנחה",
+   "discount": "10% הנחה",
+   "value": 10,
+   "type": "club",
+   "category": "בית",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
    "source": "מועדון Corporate",
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "תו קנייה למגה ספורט"
+    "ימי מכירות CRAZY LINE"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -21715,24 +21733,6 @@
   },
   {
    "program": "corporate",
-   "merchant": "ימי מכירות CRAZY LINE",
-   "title": "ימי מכירות CRAZY LINE - 10% הנחה במעמד החיוב+ עד 50% הנחה",
-   "discount": "10% הנחה",
-   "value": 10,
-   "type": "club",
-   "category": "בית",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "ימי מכירות CRAZY LINE"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "עגילי חישוק חובקים",
    "title": "עגילי חישוק חובקים - ב-₪75 במקום ₪135 + 5% במעמד החיוב",
    "discount": "44% (135 ₪ ב-75 ₪)",
@@ -21745,24 +21745,6 @@
    "online": false,
    "keywords": [
     "עגילי חישוק חובקים"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "תו קנייה לרשת Afrodita",
-   "title": "תו קנייה לרשת Afrodita - לרכישה ב-₪160 בשווי ₪200",
-   "discount": "20% (200 ₪ ב-160 ₪)",
-   "value": 20,
-   "type": "voucher",
-   "category": "בית",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "תו קנייה לרשת Afrodita"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -21787,18 +21769,18 @@
   },
   {
    "program": "corporate",
-   "merchant": "תו קנייה למותגי קבוצת FOX",
-   "title": "תו קנייה למותגי קבוצת FOX - ב-₪130 בשווי ₪200 כולל כפל מבצעים",
-   "discount": "35% (200 ₪ ב-130 ₪)",
-   "value": 35,
+   "merchant": "תו קנייה למגה ספורט",
+   "title": "תו קנייה למגה ספורט - לרכישה ב-₪85 בשווי ₪100",
+   "discount": "15% (100 ₪ ב-85 ₪)",
+   "value": 15,
    "type": "voucher",
-   "category": "אופנה",
+   "category": "בילוי ותרבות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
    "source": "מועדון Corporate",
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "תו קנייה למותגי קבוצת FOX"
+    "תו קנייה למגה ספורט"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -21817,6 +21799,24 @@
    "online": false,
    "keywords": [
     "תו קנייה LOVE CARD"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "תו קנייה למותגי קבוצת FOX",
+   "title": "תו קנייה למותגי קבוצת FOX - ב-₪130 בשווי ₪200 כולל כפל מבצעים",
+   "discount": "35% (200 ₪ ב-130 ₪)",
+   "value": 35,
+   "type": "voucher",
+   "category": "אופנה",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "תו קנייה למותגי קבוצת FOX"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -21914,24 +21914,6 @@
   {
    "program": "corporate",
    "merchant": "תו קנייה לרשת GOLF&CO",
-   "title": "תו קנייה לרשת GOLF&CO - לרכישה ב-₪85 בשווי ₪100",
-   "discount": "15% (100 ₪ ב-85 ₪)",
-   "value": 15,
-   "type": "voucher",
-   "category": "בית",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "תו קנייה לרשת GOLF&CO"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "תו קנייה לרשת GOLF&CO",
    "title": "תו קנייה לרשת GOLF&CO - לרכישה ב-₪165 בשווי ₪200",
    "discount": "18% (200 ₪ ב-165 ₪)",
    "value": 18,
@@ -21949,18 +21931,18 @@
   },
   {
    "program": "corporate",
-   "merchant": "תו קנייה לרשת NIKE",
-   "title": "תו קנייה לרשת NIKE - ב-₪165 בשווי ₪200 כולל כפל מבצעים",
-   "discount": "18% (200 ₪ ב-165 ₪)",
-   "value": 18,
+   "merchant": "תו קנייה לרשת GOLF&CO",
+   "title": "תו קנייה לרשת GOLF&CO - לרכישה ב-₪85 בשווי ₪100",
+   "discount": "15% (100 ₪ ב-85 ₪)",
+   "value": 15,
    "type": "voucher",
-   "category": "אופנה",
+   "category": "בית",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
    "source": "מועדון Corporate",
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "תו קנייה לרשת NIKE"
+    "תו קנייה לרשת GOLF&CO"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -22003,10 +21985,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "תו קנייה לרשת Billabong",
-   "title": "תו קנייה לרשת Billabong - ב-₪160 בשווי ₪200 כולל כפל מבצעים",
-   "discount": "20% (200 ₪ ב-160 ₪)",
-   "value": 20,
+   "merchant": "תו קנייה לרשת NIKE",
+   "title": "תו קנייה לרשת NIKE - ב-₪165 בשווי ₪200 כולל כפל מבצעים",
+   "discount": "18% (200 ₪ ב-165 ₪)",
+   "value": 18,
    "type": "voucher",
    "category": "אופנה",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -22014,7 +21996,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "תו קנייה לרשת Billabong"
+    "תו קנייה לרשת NIKE"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -22033,6 +22015,24 @@
    "online": false,
    "keywords": [
     "תו קנייה לרשת GOLF"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "תו קנייה לרשת Billabong",
+   "title": "תו קנייה לרשת Billabong - ב-₪160 בשווי ₪200 כולל כפל מבצעים",
+   "discount": "20% (200 ₪ ב-160 ₪)",
+   "value": 20,
+   "type": "voucher",
+   "category": "אופנה",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "תו קנייה לרשת Billabong"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -22075,24 +22075,6 @@
   },
   {
    "program": "corporate",
-   "merchant": "תו קנייה לנעלי נמרוד",
-   "title": "תו קנייה לנעלי נמרוד - לרכישה ב-₪85 בשווי ₪100",
-   "discount": "15% (100 ₪ ב-85 ₪)",
-   "value": 15,
-   "type": "voucher",
-   "category": "אופנה",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "תו קנייה לנעלי נמרוד"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "תו קנייה לאתר Sweetweet",
    "title": "תו קנייה לאתר Sweetweet - לרכישה ב-₪180 בשווי ₪200",
    "discount": "10% (200 ₪ ב-180 ₪)",
@@ -22105,6 +22087,24 @@
    "online": false,
    "keywords": [
     "תו קנייה לאתר Sweetweet"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "תו קנייה לנעלי נמרוד",
+   "title": "תו קנייה לנעלי נמרוד - לרכישה ב-₪85 בשווי ₪100",
+   "discount": "15% (100 ₪ ב-85 ₪)",
+   "value": 15,
+   "type": "voucher",
+   "category": "אופנה",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "תו קנייה לנעלי נמרוד"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -22273,6 +22273,24 @@
   },
   {
    "program": "corporate",
+   "merchant": "תו קנייה לרשת עגליס",
+   "title": "תו קנייה לרשת עגליס - לרכישה ב-₪170 בשווי ₪200",
+   "discount": "15% (200 ₪ ב-170 ₪)",
+   "value": 15,
+   "type": "voucher",
+   "category": "בית",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "תו קנייה לרשת עגליס"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
    "merchant": "תו קנייה לאניפט",
    "title": "תו קנייה לאניפט - לרכישה ב-₪460 בשווי ₪500",
    "discount": "8% (500 ₪ ב-460 ₪)",
@@ -22309,28 +22327,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "תו קנייה לרשת עגליס",
-   "title": "תו קנייה לרשת עגליס - לרכישה ב-₪170 בשווי ₪200",
-   "discount": "15% (200 ₪ ב-170 ₪)",
-   "value": 15,
-   "type": "voucher",
-   "category": "בית",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "תו קנייה לרשת עגליס"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "תו קנייה לרשת GOLF&KIDS",
-   "title": "תו קנייה לרשת GOLF&KIDS - לרכישה ב-₪85 בשווי ₪100",
-   "discount": "15% (100 ₪ ב-85 ₪)",
-   "value": 15,
+   "title": "תו קנייה לרשת GOLF&KIDS - לרכישה ב-₪165 בשווי ₪200",
+   "discount": "18% (200 ₪ ב-165 ₪)",
+   "value": 18,
    "type": "voucher",
    "category": "בית",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -22346,9 +22346,9 @@
   {
    "program": "corporate",
    "merchant": "תו קנייה לרשת GOLF&KIDS",
-   "title": "תו קנייה לרשת GOLF&KIDS - לרכישה ב-₪165 בשווי ₪200",
-   "discount": "18% (200 ₪ ב-165 ₪)",
-   "value": 18,
+   "title": "תו קנייה לרשת GOLF&KIDS - לרכישה ב-₪85 בשווי ₪100",
+   "discount": "15% (100 ₪ ב-85 ₪)",
+   "value": 15,
    "type": "voucher",
    "category": "בית",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -22417,42 +22417,6 @@
   },
   {
    "program": "corporate",
-   "merchant": "סט מגבות GOLF&CO",
-   "title": "סט מגבות GOLF&CO - לרכישה ב-₪109 במקום ₪170",
-   "discount": "36% (170 ₪ ב-109 ₪)",
-   "value": 36,
-   "type": "voucher",
-   "category": "בית",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "סט מגבות GOLF&CO"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "שובר לרשת IL MAKIAGE",
-   "title": "שובר לרשת IL MAKIAGE - לרכישה ב-₪170 בשווי ₪200",
-   "discount": "15% (200 ₪ ב-170 ₪)",
-   "value": 15,
-   "type": "voucher",
-   "category": "בריאות ויופי",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "שובר לרשת IL MAKIAGE"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "שובר ל417 מחקרים קוסמטיים",
    "title": "שובר ל417 מחקרים קוסמטיים - לרכישה ב-₪80 בשווי ₪100",
    "discount": "20% (100 ₪ ב-80 ₪)",
@@ -22472,9 +22436,9 @@
   {
    "program": "corporate",
    "merchant": "SK Beauty Brands",
-   "title": "SK Beauty Brands - 10% הנחה נוספת על מארזי טיפוח",
-   "discount": "10% הנחה",
-   "value": 10,
+   "title": "SK Beauty Brands - 20% הנחה על כל האתר+ 10% הנחה נוספת",
+   "discount": "20% הנחה",
+   "value": 20,
    "type": "club",
    "category": "בריאות ויופי",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -22508,9 +22472,9 @@
   {
    "program": "corporate",
    "merchant": "SK Beauty Brands",
-   "title": "SK Beauty Brands - 20% הנחה על כל האתר+ 10% הנחה נוספת",
-   "discount": "20% הנחה",
-   "value": 20,
+   "title": "SK Beauty Brands - 10% הנחה נוספת על מארזי טיפוח",
+   "discount": "10% הנחה",
+   "value": 10,
    "type": "club",
    "category": "בריאות ויופי",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -22519,6 +22483,42 @@
    "online": false,
    "keywords": [
     "SK Beauty Brands"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "סט מגבות GOLF&CO",
+   "title": "סט מגבות GOLF&CO - לרכישה ב-₪109 במקום ₪170",
+   "discount": "36% (170 ₪ ב-109 ₪)",
+   "value": 36,
+   "type": "voucher",
+   "category": "בית",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "סט מגבות GOLF&CO"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "שובר לרשת IL MAKIAGE",
+   "title": "שובר לרשת IL MAKIAGE - לרכישה ב-₪170 בשווי ₪200",
+   "discount": "15% (200 ₪ ב-170 ₪)",
+   "value": 15,
+   "type": "voucher",
+   "category": "בריאות ויופי",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "שובר לרשת IL MAKIAGE"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -22706,8 +22706,8 @@
   {
    "program": "corporate",
    "merchant": "תו קנייה איב רושה",
-   "title": "תו קנייה איב רושה - לרכישה ב-₪170 בשווי ₪200",
-   "discount": "15% (200 ₪ ב-170 ₪)",
+   "title": "תו קנייה איב רושה - לרכישה ב-₪85 בשווי ₪100",
+   "discount": "15% (100 ₪ ב-85 ₪)",
    "value": 15,
    "type": "voucher",
    "category": "בריאות ויופי",
@@ -22724,8 +22724,8 @@
   {
    "program": "corporate",
    "merchant": "תו קנייה איב רושה",
-   "title": "תו קנייה איב רושה - לרכישה ב-₪85 בשווי ₪100",
-   "discount": "15% (100 ₪ ב-85 ₪)",
+   "title": "תו קנייה איב רושה - לרכישה ב-₪170 בשווי ₪200",
+   "discount": "15% (200 ₪ ב-170 ₪)",
    "value": 15,
    "type": "voucher",
    "category": "בריאות ויופי",
@@ -22885,10 +22885,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "שובר לרשת HAPPY LEMON",
-   "title": "שובר לרשת HAPPY LEMON - לרכישה ב-₪170 בשווי ₪200",
-   "discount": "15% (200 ₪ ב-170 ₪)",
-   "value": 15,
+   "merchant": "סט סכום 24 חלקים GOLF&CO",
+   "title": "סט סכום 24 חלקים GOLF&CO - לרכישה ב-₪109 במקום ₪170",
+   "discount": "36% (170 ₪ ב-109 ₪)",
+   "value": 36,
    "type": "voucher",
    "category": "בית",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -22896,7 +22896,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "שובר לרשת HAPPY LEMON"
+    "סט סכום 24 חלקים GOLF&CO"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -22939,26 +22939,8 @@
   },
   {
    "program": "corporate",
-   "merchant": "סט סכום 24 חלקים GOLF&CO",
-   "title": "סט סכום 24 חלקים GOLF&CO - לרכישה ב-₪109 במקום ₪170",
-   "discount": "36% (170 ₪ ב-109 ₪)",
-   "value": 36,
-   "type": "voucher",
-   "category": "בית",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "סט סכום 24 חלקים GOLF&CO"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "שובר לרשת ערד טקסטיל",
-   "title": "שובר לרשת ערד טקסטיל - לרכישה ב-₪170 בשווי ₪200",
+   "merchant": "שובר לרשת HAPPY LEMON",
+   "title": "שובר לרשת HAPPY LEMON - לרכישה ב-₪170 בשווי ₪200",
    "discount": "15% (200 ₪ ב-170 ₪)",
    "value": 15,
    "type": "voucher",
@@ -22968,7 +22950,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "שובר לרשת ערד טקסטיל"
+    "שובר לרשת HAPPY LEMON"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -22987,6 +22969,24 @@
    "online": false,
    "keywords": [
     "תו קנייה לפוד אפיל"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "שובר לרשת ערד טקסטיל",
+   "title": "שובר לרשת ערד טקסטיל - לרכישה ב-₪170 בשווי ₪200",
+   "discount": "15% (200 ₪ ב-170 ₪)",
+   "value": 15,
+   "type": "voucher",
+   "category": "בית",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "שובר לרשת ערד טקסטיל"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -23173,6 +23173,42 @@
   },
   {
    "program": "corporate",
+   "merchant": "מושב גיימינג",
+   "title": "מושב גיימינג - לרכישה ב-₪379 במקום ₪999",
+   "discount": "62% (999 ₪ ב-379 ₪)",
+   "value": 62,
+   "type": "voucher",
+   "category": "בית",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "מושב גיימינג"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "מכונת שטיפה",
+   "title": "מכונת שטיפה - לרכישה ב-₪469 במקום ₪799",
+   "discount": "41% (799 ₪ ב-469 ₪)",
+   "value": 41,
+   "type": "voucher",
+   "category": "אלקטרוניקה",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "מכונת שטיפה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
    "merchant": "שואב שוטף רובוטי LEGEE",
    "title": "שואב שוטף רובוטי LEGEE - לרכישה ב-₪1049 במקום ₪1799",
    "discount": "42% (1799 ₪ ב-1049 ₪)",
@@ -23203,42 +23239,6 @@
    "online": false,
    "keywords": [
     "שואב אבק עוצמתי RALPH"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "מכונת שטיפה",
-   "title": "מכונת שטיפה - לרכישה ב-₪469 במקום ₪799",
-   "discount": "41% (799 ₪ ב-469 ₪)",
-   "value": 41,
-   "type": "voucher",
-   "category": "אלקטרוניקה",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "מכונת שטיפה"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "מושב גיימינג",
-   "title": "מושב גיימינג - לרכישה ב-₪379 במקום ₪999",
-   "discount": "62% (999 ₪ ב-379 ₪)",
-   "value": 62,
-   "type": "voucher",
-   "category": "בית",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "מושב גיימינג"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -23353,24 +23353,6 @@
   },
   {
    "program": "corporate",
-   "merchant": "תו קנייה לרשת FOX HOME",
-   "title": "תו קנייה לרשת FOX HOME - ב-₪150 בשווי ₪300 ללא כפל מבצעים",
-   "discount": "50% (300 ₪ ב-150 ₪)",
-   "value": 50,
-   "type": "voucher",
-   "category": "בית",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "תו קנייה לרשת FOX HOME"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "תו קנייה לאהבה קטנה",
    "title": "תו קנייה לאהבה קטנה - לרכישה ב-₪85 בשווי ₪100",
    "discount": "15% (100 ₪ ב-85 ₪)",
@@ -23383,6 +23365,24 @@
    "online": false,
    "keywords": [
     "תו קנייה לאהבה קטנה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "תו קנייה לרשת FOX HOME",
+   "title": "תו קנייה לרשת FOX HOME - ב-₪150 בשווי ₪300 ללא כפל מבצעים",
+   "discount": "50% (300 ₪ ב-150 ₪)",
+   "value": 50,
+   "type": "voucher",
+   "category": "בית",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "תו קנייה לרשת FOX HOME"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -23425,24 +23425,6 @@
   },
   {
    "program": "corporate",
-   "merchant": "תו קנייה ל- CASTRO HOME",
-   "title": "תו קנייה ל- CASTRO HOME - לרכישה ב-₪85 בשווי ₪100",
-   "discount": "15% (100 ₪ ב-85 ₪)",
-   "value": 15,
-   "type": "voucher",
-   "category": "בית",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "תו קנייה ל- CASTRO HOME"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "תו קנייה ל-CASTRO HOME",
    "title": "תו קנייה ל-CASTRO HOME - לרכישה ב-₪170 בשווי ₪200",
    "discount": "15% (200 ₪ ב-170 ₪)",
@@ -23461,10 +23443,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "תו קנייה לרשת ורדינון",
-   "title": "תו קנייה לרשת ורדינון - ב-₪160 בשווי ₪200 כולל כפל מבצעים",
-   "discount": "20% (200 ₪ ב-160 ₪)",
-   "value": 20,
+   "merchant": "תו קנייה ל- CASTRO HOME",
+   "title": "תו קנייה ל- CASTRO HOME - לרכישה ב-₪85 בשווי ₪100",
+   "discount": "15% (100 ₪ ב-85 ₪)",
+   "value": 15,
    "type": "voucher",
    "category": "בית",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -23472,7 +23454,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "תו קנייה לרשת ורדינון"
+    "תו קנייה ל- CASTRO HOME"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -23491,6 +23473,24 @@
    "online": false,
    "keywords": [
     "סט 18 צלחות GOLF&CO"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "תו קנייה לרשת ורדינון",
+   "title": "תו קנייה לרשת ורדינון - ב-₪160 בשווי ₪200 כולל כפל מבצעים",
+   "discount": "20% (200 ₪ ב-160 ₪)",
+   "value": 20,
+   "type": "voucher",
+   "category": "בית",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "תו קנייה לרשת ורדינון"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -23606,24 +23606,6 @@
   {
    "program": "corporate",
    "merchant": "שובר למחסני חשמל",
-   "title": "שובר למחסני חשמל - לרכישה ב-₪47 בשווי ₪50",
-   "discount": "6% (50 ₪ ב-47 ₪)",
-   "value": 6,
-   "type": "voucher",
-   "category": "אלקטרוניקה",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "שובר למחסני חשמל"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "שובר למחסני חשמל",
    "title": "שובר למחסני חשמל - לרכישה ב-₪470 בשווי ₪500",
    "discount": "6% (500 ₪ ב-470 ₪)",
    "value": 6,
@@ -23659,10 +23641,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "שובר לביג אלקטריק",
-   "title": "שובר לביג אלקטריק - לרכישה ב-₪90 בשווי ₪100",
-   "discount": "10% (100 ₪ ב-90 ₪)",
-   "value": 10,
+   "merchant": "שובר למחסני חשמל",
+   "title": "שובר למחסני חשמל - לרכישה ב-₪47 בשווי ₪50",
+   "discount": "6% (50 ₪ ב-47 ₪)",
+   "value": 6,
    "type": "voucher",
    "category": "אלקטרוניקה",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -23670,7 +23652,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "שובר לביג אלקטריק"
+    "שובר למחסני חשמל"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -23695,6 +23677,24 @@
   },
   {
    "program": "corporate",
+   "merchant": "שובר לביג אלקטריק",
+   "title": "שובר לביג אלקטריק - לרכישה ב-₪90 בשווי ₪100",
+   "discount": "10% (100 ₪ ב-90 ₪)",
+   "value": 10,
+   "type": "voucher",
+   "category": "אלקטרוניקה",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "שובר לביג אלקטריק"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
    "merchant": "שובר לטרקלין חשמל",
    "title": "שובר לטרקלין חשמל - לרכישה ב-₪85 בשווי ₪100",
    "discount": "15% (100 ₪ ב-85 ₪)",
@@ -23707,6 +23707,24 @@
    "online": false,
    "keywords": [
     "שובר לטרקלין חשמל"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "washly",
+   "title": "washly - שטיפת רכב פנימית + חיצונית ששירות מלא - לרכישה ב-₪70 במקום ₪90",
+   "discount": "22% (90 ₪ ב-70 ₪)",
+   "value": 22,
+   "type": "voucher",
+   "category": "דלק ורכב",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "washly"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -23749,24 +23767,6 @@
   },
   {
    "program": "corporate",
-   "merchant": "washly",
-   "title": "washly - שטיפת רכב פנימית + חיצונית ששירות מלא - לרכישה ב-₪70 במקום ₪90",
-   "discount": "22% (90 ₪ ב-70 ₪)",
-   "value": 22,
-   "type": "voucher",
-   "category": "דלק ורכב",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "washly"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "15% הנחה ב- AVIS",
    "title": "15% הנחה ב- AVIS - חברת השכרת רכב",
    "discount": "15% הנחה",
@@ -23779,6 +23779,24 @@
    "online": false,
    "keywords": [
     "15% הנחה ב- AVIS"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "נוי השדה",
+   "title": "נוי השדה - לרכישה ב- ₪89 במקום ₪100",
+   "discount": "11% (100 ₪ ב-89 ₪)",
+   "value": 11,
+   "type": "voucher",
+   "category": "מסעדות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "נוי השדה"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -23815,24 +23833,6 @@
    "online": false,
    "keywords": [
     "תו פלוס"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "נוי השדה",
-   "title": "נוי השדה - לרכישה ב- ₪89 במקום ₪100",
-   "discount": "11% (100 ₪ ב-89 ₪)",
-   "value": 11,
-   "type": "voucher",
-   "category": "מסעדות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "נוי השדה"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -24109,10 +24109,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "קומבינה משפחתית",
-   "title": "קומבינה משפחתית - לרכישה ב-₪135 בשווי ₪165",
-   "discount": "18% (165 ₪ ב-135 ₪)",
-   "value": 18,
+   "merchant": "קומבינה ל- 4",
+   "title": "קומבינה ל- 4 - לרכישה ב-₪178 בשווי ₪198",
+   "discount": "10% (198 ₪ ב-178 ₪)",
+   "value": 10,
    "type": "voucher",
    "category": "מסעדות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -24120,7 +24120,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "קומבינה משפחתית"
+    "קומבינה ל- 4"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -24145,10 +24145,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "קומבינה ל- 4",
-   "title": "קומבינה ל- 4 - לרכישה ב-₪178 בשווי ₪198",
-   "discount": "10% (198 ₪ ב-178 ₪)",
-   "value": 10,
+   "merchant": "קומבינה משפחתית",
+   "title": "קומבינה משפחתית - לרכישה ב-₪135 בשווי ₪165",
+   "discount": "18% (165 ₪ ב-135 ₪)",
+   "value": 18,
    "type": "voucher",
    "category": "מסעדות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -24156,7 +24156,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "קומבינה ל- 4"
+    "קומבינה משפחתית"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -24199,24 +24199,6 @@
   },
   {
    "program": "corporate",
-   "merchant": "הגראז' ראשון לציון",
-   "title": "הגראז' ראשון לציון - שוברים ב- 15% הנחה",
-   "discount": "15% הנחה",
-   "value": 15,
-   "type": "club",
-   "category": "מסעדות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "הגראז' ראשון לציון"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "הגראז' תל אביב",
    "title": "הגראז' תל אביב - שוברים ב- 15% הנחה",
    "discount": "15% הנחה",
@@ -24229,6 +24211,24 @@
    "online": false,
    "keywords": [
     "הגראז' תל אביב"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "הגראז' ראשון לציון",
+   "title": "הגראז' ראשון לציון - שוברים ב- 15% הנחה",
+   "discount": "15% הנחה",
+   "value": 15,
+   "type": "club",
+   "category": "מסעדות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "הגראז' ראשון לציון"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -24271,60 +24271,6 @@
   },
   {
    "program": "corporate",
-   "merchant": "שובר לרשת דומינו'ס פיצה",
-   "title": "שובר לרשת דומינו'ס פיצה - לרכישה ב-₪88 בשווי ₪100",
-   "discount": "12% (100 ₪ ב-88 ₪)",
-   "value": 12,
-   "type": "voucher",
-   "category": "מסעדות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "שובר לרשת דומינו'ס פיצה"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "משפחתית + תוספת באיסוף",
-   "title": "משפחתית + תוספת באיסוף - לרכישה ב-₪59 בשווי ₪66",
-   "discount": "11% (66 ₪ ב-59 ₪)",
-   "value": 11,
-   "type": "voucher",
-   "category": "מסעדות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "משפחתית + תוספת באיסוף"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "2 משפחתיות + מוצר נלווה",
-   "title": "2 משפחתיות + מוצר נלווה - לרכישה ב-₪120 בשווי ₪145",
-   "discount": "17% (145 ₪ ב-120 ₪)",
-   "value": 17,
-   "type": "voucher",
-   "category": "מסעדות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "2 משפחתיות + מוצר נלווה"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "2 משפחתיות קלאסיות",
    "title": "2 משפחתיות קלאסיות - לרכישה ב-₪114 בשווי ₪120",
    "discount": "5% (120 ₪ ב-114 ₪)",
@@ -24361,6 +24307,24 @@
   },
   {
    "program": "corporate",
+   "merchant": "2 משפחתיות + מוצר נלווה",
+   "title": "2 משפחתיות + מוצר נלווה - לרכישה ב-₪120 בשווי ₪145",
+   "discount": "17% (145 ₪ ב-120 ₪)",
+   "value": 17,
+   "type": "voucher",
+   "category": "מסעדות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "2 משפחתיות + מוצר נלווה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
    "merchant": "שובר לרשת דומינו'ס פיצה",
    "title": "שובר לרשת דומינו'ס פיצה - לרכישה ב-₪68 בשווי ₪75",
    "discount": "9% (75 ₪ ב-68 ₪)",
@@ -24379,9 +24343,27 @@
   },
   {
    "program": "corporate",
-   "merchant": "מנת פסטה לבחירה + פחית שתיה",
-   "title": "מנת פסטה לבחירה + פחית שתיה - לרכישה ב-₪51 בשווי ₪58",
-   "discount": "12% (58 ₪ ב-51 ₪)",
+   "merchant": "משפחתית + תוספת באיסוף",
+   "title": "משפחתית + תוספת באיסוף - לרכישה ב-₪59 בשווי ₪66",
+   "discount": "11% (66 ₪ ב-59 ₪)",
+   "value": 11,
+   "type": "voucher",
+   "category": "מסעדות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "משפחתית + תוספת באיסוף"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "שובר לרשת דומינו'ס פיצה",
+   "title": "שובר לרשת דומינו'ס פיצה - לרכישה ב-₪88 בשווי ₪100",
+   "discount": "12% (100 ₪ ב-88 ₪)",
    "value": 12,
    "type": "voucher",
    "category": "מסעדות",
@@ -24390,7 +24372,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "מנת פסטה לבחירה + פחית שתיה"
+    "שובר לרשת דומינו'ס פיצה"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -24409,42 +24391,6 @@
    "online": false,
    "keywords": [
     "שני מגשי L משפחתי"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "מגש L עם עד 3 תוספות",
-   "title": "מגש L עם עד 3 תוספות - לרכישה ב-₪65 בשווי ₪78",
-   "discount": "17% (78 ₪ ב-65 ₪)",
-   "value": 17,
-   "type": "voucher",
-   "category": "מסעדות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "מגש L עם עד 3 תוספות"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "רשת פיצה עגבניה",
-   "title": "רשת פיצה עגבניה - שוברים ב- 15% הנחה",
-   "discount": "15% הנחה",
-   "value": 15,
-   "type": "club",
-   "category": "מסעדות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "רשת פיצה עגבניה"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -24487,6 +24433,60 @@
   },
   {
    "program": "corporate",
+   "merchant": "מגש L עם עד 3 תוספות",
+   "title": "מגש L עם עד 3 תוספות - לרכישה ב-₪65 בשווי ₪78",
+   "discount": "17% (78 ₪ ב-65 ₪)",
+   "value": 17,
+   "type": "voucher",
+   "category": "מסעדות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "מגש L עם עד 3 תוספות"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "מנת פסטה לבחירה + פחית שתיה",
+   "title": "מנת פסטה לבחירה + פחית שתיה - לרכישה ב-₪51 בשווי ₪58",
+   "discount": "12% (58 ₪ ב-51 ₪)",
+   "value": 12,
+   "type": "voucher",
+   "category": "מסעדות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "מנת פסטה לבחירה + פחית שתיה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "רשת פיצה עגבניה",
+   "title": "רשת פיצה עגבניה - שוברים ב- 15% הנחה",
+   "discount": "15% הנחה",
+   "value": 15,
+   "type": "club",
+   "category": "מסעדות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "רשת פיצה עגבניה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
    "merchant": "מגש XL עם עד 3 תוספות",
    "title": "מגש XL עם עד 3 תוספות - לרכישה ב-₪78 בשווי ₪89",
    "discount": "12% (89 ₪ ב-78 ₪)",
@@ -24499,24 +24499,6 @@
    "online": false,
    "keywords": [
     "מגש XL עם עד 3 תוספות"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "שובר לרשת פיצה סטורי",
-   "title": "שובר לרשת פיצה סטורי - לרכישה ב-₪87 בשווי ₪100",
-   "discount": "13% (100 ₪ ב-87 ₪)",
-   "value": 13,
-   "type": "voucher",
-   "category": "מסעדות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "שובר לרשת פיצה סטורי"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -24541,10 +24523,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "2 פיצות+תוספת ושתייה",
-   "title": "2 פיצות+תוספת ושתייה - לרכישה ב- ₪81 בשווי ₪90",
-   "discount": "10% (90 ₪ ב-81 ₪)",
-   "value": 10,
+   "merchant": "שובר לרשת פיצה סטורי",
+   "title": "שובר לרשת פיצה סטורי - לרכישה ב-₪87 בשווי ₪100",
+   "discount": "13% (100 ₪ ב-87 ₪)",
+   "value": 13,
    "type": "voucher",
    "category": "מסעדות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -24552,7 +24534,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "2 פיצות+תוספת ושתייה"
+    "שובר לרשת פיצה סטורי"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -24595,10 +24577,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "משפחתית + נלווה",
-   "title": "משפחתית + נלווה - לרכישה ב-₪82 בשווי ₪111.80",
-   "discount": "27% (111.8 ₪ ב-82 ₪)",
-   "value": 27,
+   "merchant": "2 פיצות+תוספת ושתייה",
+   "title": "2 פיצות+תוספת ושתייה - לרכישה ב- ₪81 בשווי ₪90",
+   "discount": "10% (90 ₪ ב-81 ₪)",
+   "value": 10,
    "type": "voucher",
    "category": "מסעדות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -24606,25 +24588,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "משפחתית + נלווה"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "פיצה משפחתית L איסוף עצמי",
-   "title": "פיצה משפחתית L איסוף עצמי - לרכישה ב-₪59 בשווי ₪72.90",
-   "discount": "19% (72.9 ₪ ב-59 ₪)",
-   "value": 19,
-   "type": "voucher",
-   "category": "מסעדות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "פיצה משפחתית L איסוף עצמי"
+    "2 פיצות+תוספת ושתייה"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -24649,6 +24613,24 @@
   },
   {
    "program": "corporate",
+   "merchant": "פיצה משפחתית L איסוף עצמי",
+   "title": "פיצה משפחתית L איסוף עצמי - לרכישה ב-₪59 בשווי ₪72.90",
+   "discount": "19% (72.9 ₪ ב-59 ₪)",
+   "value": 19,
+   "type": "voucher",
+   "category": "מסעדות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "פיצה משפחתית L איסוף עצמי"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
    "merchant": "משפחתית + קינוח",
    "title": "משפחתית + קינוח - לרכישה ב-₪87 בשווי ₪102.80",
    "discount": "15% (102.8 ₪ ב-87 ₪)",
@@ -24667,10 +24649,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "פיצה אישית + תוספת",
-   "title": "פיצה אישית + תוספת - לרכישה ב-₪31 בשווי ₪37",
-   "discount": "16% (37 ₪ ב-31 ₪)",
-   "value": 16,
+   "merchant": "משפחתית + נלווה",
+   "title": "משפחתית + נלווה - לרכישה ב-₪82 בשווי ₪111.80",
+   "discount": "27% (111.8 ₪ ב-82 ₪)",
+   "value": 27,
    "type": "voucher",
    "category": "מסעדות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -24678,43 +24660,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "פיצה אישית + תוספת"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "פיצה משפחתית",
-   "title": "פיצה משפחתית - לרכישה ב-₪59 במקום ₪75",
-   "discount": "21% (75 ₪ ב-59 ₪)",
-   "value": 21,
-   "type": "voucher",
-   "category": "מסעדות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "פיצה משפחתית"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "2 פיצות+לחם שום+שתייה",
-   "title": "2 פיצות+לחם שום+שתייה - לרכישה ב-₪146 בשווי ₪177",
-   "discount": "18% (177 ₪ ב-146 ₪)",
-   "value": 18,
-   "type": "voucher",
-   "category": "מסעדות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "2 פיצות+לחם שום+שתייה"
+    "משפחתית + נלווה"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -24739,6 +24685,60 @@
   },
   {
    "program": "corporate",
+   "merchant": "פיצה משפחתית",
+   "title": "פיצה משפחתית - לרכישה ב-₪59 במקום ₪75",
+   "discount": "21% (75 ₪ ב-59 ₪)",
+   "value": 21,
+   "type": "voucher",
+   "category": "מסעדות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "פיצה משפחתית"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "פיצה משפחתית + שתיה",
+   "title": "פיצה משפחתית + שתיה - לרכישה ב-₪77 במקום ₪90",
+   "discount": "14% (90 ₪ ב-77 ₪)",
+   "value": 14,
+   "type": "voucher",
+   "category": "מסעדות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "פיצה משפחתית + שתיה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "פיצה אישית + תוספת",
+   "title": "פיצה אישית + תוספת - לרכישה ב-₪31 בשווי ₪37",
+   "discount": "16% (37 ₪ ב-31 ₪)",
+   "value": 16,
+   "type": "voucher",
+   "category": "מסעדות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "פיצה אישית + תוספת"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
    "merchant": "2 פיצות משפחתיות",
    "title": "2 פיצות משפחתיות - לרכישה ב-₪113 בשווי ₪150",
    "discount": "25% (150 ₪ ב-113 ₪)",
@@ -24751,6 +24751,24 @@
    "online": false,
    "keywords": [
     "2 פיצות משפחתיות"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "2 פיצות+לחם שום+שתייה",
+   "title": "2 פיצות+לחם שום+שתייה - לרכישה ב-₪146 בשווי ₪177",
+   "discount": "18% (177 ₪ ב-146 ₪)",
+   "value": 18,
+   "type": "voucher",
+   "category": "מסעדות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "2 פיצות+לחם שום+שתייה"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -24919,6 +24937,24 @@
   },
   {
    "program": "corporate",
+   "merchant": "מסעדת Sakura",
+   "title": "מסעדת Sakura - שוברים ב-15% הנחה",
+   "discount": "15% הנחה",
+   "value": 15,
+   "type": "club",
+   "category": "מסעדות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "מסעדת Sakura"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
    "merchant": "סושי טיים משלוחי סושי",
    "title": "סושי טיים משלוחי סושי - שוברים ב-15% הנחה",
    "discount": "15% הנחה",
@@ -24949,24 +24985,6 @@
    "online": false,
    "keywords": [
     "מסעדת Umatuma"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "מסעדת Sakura",
-   "title": "מסעדת Sakura - שוברים ב-15% הנחה",
-   "discount": "15% הנחה",
-   "value": 15,
-   "type": "club",
-   "category": "מסעדות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "מסעדת Sakura"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -25387,10 +25405,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "כרטיס יחיד+פופקורן ושתיה",
-   "title": "כרטיס יחיד+פופקורן ושתיה - לרכישה ב-₪62 בשווי ₪87",
-   "discount": "29% (87 ₪ ב-62 ₪)",
-   "value": 29,
+   "merchant": "כרטיס זוגי+פופקורן ושתיה",
+   "title": "כרטיס זוגי+פופקורן ושתיה - לרכישה ב-₪120 בשווי ₪174",
+   "discount": "31% (174 ₪ ב-120 ₪)",
+   "value": 31,
    "type": "voucher",
    "category": "בילוי ותרבות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -25398,7 +25416,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "כרטיס יחיד+פופקורן ושתיה"
+    "כרטיס זוגי+פופקורן ושתיה"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -25423,24 +25441,6 @@
   },
   {
    "program": "corporate",
-   "merchant": "כרטיס זוגי+פופקורן ושתיה",
-   "title": "כרטיס זוגי+פופקורן ושתיה - לרכישה ב-₪120 בשווי ₪174",
-   "discount": "31% (174 ₪ ב-120 ₪)",
-   "value": 31,
-   "type": "voucher",
-   "category": "בילוי ותרבות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "כרטיס זוגי+פופקורן ושתיה"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "כרטיס יחיד לסרט רגיל",
    "title": "כרטיס יחיד לסרט רגיל - לרכישה ב-₪40 בשווי ₪46",
    "discount": "13% (46 ₪ ב-40 ₪)",
@@ -25453,6 +25453,24 @@
    "online": false,
    "keywords": [
     "כרטיס יחיד לסרט רגיל"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "כרטיס יחיד+פופקורן ושתיה",
+   "title": "כרטיס יחיד+פופקורן ושתיה - לרכישה ב-₪62 בשווי ₪87",
+   "discount": "29% (87 ₪ ב-62 ₪)",
+   "value": 29,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "כרטיס יחיד+פופקורן ושתיה"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -25495,24 +25513,6 @@
   },
   {
    "program": "corporate",
-   "merchant": "כרטיסיית 5 סרטים VOD",
-   "title": "כרטיסיית 5 סרטים VOD - לרכישה ב-₪62 בשווי ₪75",
-   "discount": "17% (75 ₪ ב-62 ₪)",
-   "value": 17,
-   "type": "voucher",
-   "category": "בילוי ותרבות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "כרטיסיית 5 סרטים VOD"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "כרטיסיית 10 סרטים לסינמטק",
    "title": "כרטיסיית 10 סרטים לסינמטק - לרכישה ב-₪260 במקום ₪290",
    "discount": "10% (290 ₪ ב-260 ₪)",
@@ -25531,10 +25531,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "מובילנד סרט לזוג+פופקורן ענק+2 שתייה",
-   "title": "מובילנד סרט לזוג+פופקורן ענק+2 שתייה - לרכישה ב-₪115 במקום ₪180",
-   "discount": "36% (180 ₪ ב-115 ₪)",
-   "value": 36,
+   "merchant": "כרטיסיית 5 סרטים VOD",
+   "title": "כרטיסיית 5 סרטים VOD - לרכישה ב-₪62 בשווי ₪75",
+   "discount": "17% (75 ₪ ב-62 ₪)",
+   "value": 17,
    "type": "voucher",
    "category": "בילוי ותרבות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -25542,7 +25542,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "מובילנד סרט לזוג+פופקורן ענק+2 שתייה"
+    "כרטיסיית 5 סרטים VOD"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -25561,6 +25561,24 @@
    "online": false,
    "keywords": [
     "פופקורן קטן במובילנד"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "מובילנד סרט לזוג+פופקורן ענק+2 שתייה",
+   "title": "מובילנד סרט לזוג+פופקורן ענק+2 שתייה - לרכישה ב-₪115 במקום ₪180",
+   "discount": "36% (180 ₪ ב-115 ₪)",
+   "value": 36,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "מובילנד סרט לזוג+פופקורן ענק+2 שתייה"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -25765,24 +25783,6 @@
   },
   {
    "program": "corporate",
-   "merchant": "המחזמר פריסילה מלכת המדבר",
-   "title": "המחזמר פריסילה מלכת המדבר - לרכישה ב-₪305 במקום ₪499",
-   "discount": "39% (499 ₪ ב-305 ₪)",
-   "value": 39,
-   "type": "voucher",
-   "category": "בילוי ותרבות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "המחזמר פריסילה מלכת המדבר"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "הצגה \"הברווז\"",
    "title": "הצגה \"הברווז\" - הבימה - לרכישה ב-₪83 במקום ₪109",
    "discount": "24% (109 ₪ ב-83 ₪)",
@@ -25795,6 +25795,24 @@
    "online": false,
    "keywords": [
     "הצגה \"הברווז\""
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "המחזמר פריסילה מלכת המדבר",
+   "title": "המחזמר פריסילה מלכת המדבר - לרכישה ב-₪305 במקום ₪499",
+   "discount": "39% (499 ₪ ב-305 ₪)",
+   "value": 39,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "המחזמר פריסילה מלכת המדבר"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -25945,24 +25963,6 @@
   },
   {
    "program": "corporate",
-   "merchant": "שובר להצגה",
-   "title": "שובר להצגה - לרכישה ב-₪102 בשווי ₪220",
-   "discount": "54% (220 ₪ ב-102 ₪)",
-   "value": 54,
-   "type": "voucher",
-   "category": "בילוי ותרבות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "שובר להצגה"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "שובר להצגה בתיאטרון חיפה",
    "title": "שובר להצגה בתיאטרון חיפה - לרכישה ב-₪92 בשווי ₪199",
    "discount": "54% (199 ₪ ב-92 ₪)",
@@ -25975,6 +25975,24 @@
    "online": false,
    "keywords": [
     "שובר להצגה בתיאטרון חיפה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "שובר להצגה",
+   "title": "שובר להצגה - לרכישה ב-₪102 בשווי ₪220",
+   "discount": "54% (220 ₪ ב-102 ₪)",
+   "value": 54,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "שובר להצגה"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -25999,10 +26017,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "חגיגת חנוכה עם מיני מאוס",
-   "title": "חגיגת חנוכה עם מיני מאוס - לרכישה ב-₪62 במקום ₪75",
-   "discount": "17% (75 ₪ ב-62 ₪)",
-   "value": 17,
+   "merchant": "אליסה בארץ הפלאות",
+   "title": "אליסה בארץ הפלאות - לרכישה ב-₪93 במקום ₪134",
+   "discount": "31% (134 ₪ ב-93 ₪)",
+   "value": 31,
    "type": "voucher",
    "category": "בילוי ותרבות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -26010,79 +26028,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "חגיגת חנוכה עם מיני מאוס"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "ההצגה \"חנן הגנן\"",
-   "title": "ההצגה \"חנן הגנן\" - לרכישה ב-₪75 בשווי ₪99",
-   "discount": "24% (99 ₪ ב-75 ₪)",
-   "value": 24,
-   "type": "voucher",
-   "category": "בילוי ותרבות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "ההצגה \"חנן הגנן\""
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "קטנטנות",
-   "title": "קטנטנות - לרכישה ב-₪167 במקום ₪229",
-   "discount": "27% (229 ₪ ב-167 ₪)",
-   "value": 27,
-   "type": "voucher",
-   "category": "בילוי ותרבות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "קטנטנות"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "SELAS",
-   "title": "SELAS - מופע חדש מבית מיומנה - לרכישה ב-₪132 במקום ₪154",
-   "discount": "14% (154 ₪ ב-132 ₪)",
-   "value": 14,
-   "type": "voucher",
-   "category": "בילוי ותרבות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "SELAS"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "הנס",
-   "title": "הנס - מבית תפארת - המסע לאי הניסים - לרכישה ב-₪72 במקום ₪109",
-   "discount": "34% (109 ₪ ב-72 ₪)",
-   "value": 34,
-   "type": "voucher",
-   "category": "בילוי ותרבות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "הנס"
+    "אליסה בארץ הפלאות"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -26107,10 +26053,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "היי סקול דרמה",
-   "title": "היי סקול דרמה - לרכישה ב-₪93 במקום ₪119",
-   "discount": "22% (119 ₪ ב-93 ₪)",
-   "value": 22,
+   "merchant": "הנס",
+   "title": "הנס - מבית תפארת - המסע לאי הניסים - לרכישה ב-₪72 במקום ₪109",
+   "discount": "34% (109 ₪ ב-72 ₪)",
+   "value": 34,
    "type": "voucher",
    "category": "בילוי ותרבות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -26118,17 +26064,17 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "היי סקול דרמה"
+    "הנס"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
   },
   {
    "program": "corporate",
-   "merchant": "סינדרלה",
-   "title": "סינדרלה - מבית הבלט הישראלי - לרכישה ב-₪99 במקום ₪179",
-   "discount": "45% (179 ₪ ב-99 ₪)",
-   "value": 45,
+   "merchant": "המכבים",
+   "title": "המכבים - חנוכה 2026 - לרכישה ב-₪93 במקום ₪104",
+   "discount": "11% (104 ₪ ב-93 ₪)",
+   "value": 11,
    "type": "voucher",
    "category": "בילוי ותרבות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -26136,7 +26082,61 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "סינדרלה"
+    "המכבים"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "SELAS",
+   "title": "SELAS - מופע חדש מבית מיומנה - לרכישה ב-₪132 במקום ₪154",
+   "discount": "14% (154 ₪ ב-132 ₪)",
+   "value": 14,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "SELAS"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "סביב העולם",
+   "title": "סביב העולם - לרכישה ב-₪167 במקום ₪299",
+   "discount": "44% (299 ₪ ב-167 ₪)",
+   "value": 44,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "סביב העולם"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "חגיגת חנוכה עם מיני מאוס",
+   "title": "חגיגת חנוכה עם מיני מאוס - לרכישה ב-₪62 במקום ₪75",
+   "discount": "17% (75 ₪ ב-62 ₪)",
+   "value": 17,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "חגיגת חנוכה עם מיני מאוס"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -26161,10 +26161,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "אליסה בארץ הפלאות",
-   "title": "אליסה בארץ הפלאות - לרכישה ב-₪93 במקום ₪134",
-   "discount": "31% (134 ₪ ב-93 ₪)",
-   "value": 31,
+   "merchant": "החבר הדמיוני שלי",
+   "title": "החבר הדמיוני שלי - לרכישה ב-₪83 במקום ₪109",
+   "discount": "24% (109 ₪ ב-83 ₪)",
+   "value": 24,
    "type": "voucher",
    "category": "בילוי ותרבות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -26172,17 +26172,17 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "אליסה בארץ הפלאות"
+    "החבר הדמיוני שלי"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
   },
   {
    "program": "corporate",
-   "merchant": "כספיון",
-   "title": "כספיון - שעת סיפור תיאטרלית - לרכישה ב-₪59 במקום ₪89",
-   "discount": "34% (89 ₪ ב-59 ₪)",
-   "value": 34,
+   "merchant": "היי סקול דרמה",
+   "title": "היי סקול דרמה - לרכישה ב-₪93 במקום ₪119",
+   "discount": "22% (119 ₪ ב-93 ₪)",
+   "value": 22,
    "type": "voucher",
    "category": "בילוי ותרבות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -26190,17 +26190,17 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "כספיון"
+    "היי סקול דרמה"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
   },
   {
    "program": "corporate",
-   "merchant": "מופע סטנדאפ",
-   "title": "מופע סטנדאפ - נועם אונגר - כרטיס לרכישה ב-₪92 במקום ₪119",
-   "discount": "23% (119 ₪ ב-92 ₪)",
-   "value": 23,
+   "merchant": "חנות סופגניות קטנה ומצחיקה",
+   "title": "חנות סופגניות קטנה ומצחיקה - לרכישה ב-₪93 במקום ₪129",
+   "discount": "28% (129 ₪ ב-93 ₪)",
+   "value": 28,
    "type": "voucher",
    "category": "בילוי ותרבות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -26208,7 +26208,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "מופע סטנדאפ"
+    "חנות סופגניות קטנה ומצחיקה"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -26237,6 +26237,24 @@
    "title": "מופע סטנדאפ - אמירם טובים - כרטיס לרכישה ב-₪112 במקום ₪149",
    "discount": "25% (149 ₪ ב-112 ₪)",
    "value": 25,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "מופע סטנדאפ"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "מופע סטנדאפ",
+   "title": "מופע סטנדאפ - נועם אונגר - כרטיס לרכישה ב-₪92 במקום ₪119",
+   "discount": "23% (119 ₪ ב-92 ₪)",
+   "value": 23,
    "type": "voucher",
    "category": "בילוי ותרבות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -26287,10 +26305,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "החבר הדמיוני שלי",
-   "title": "החבר הדמיוני שלי - לרכישה ב-₪83 במקום ₪109",
-   "discount": "24% (109 ₪ ב-83 ₪)",
-   "value": 24,
+   "merchant": "WINTER DREAMS",
+   "title": "WINTER DREAMS - לרכישה ב-₪93 במקום ₪139",
+   "discount": "33% (139 ₪ ב-93 ₪)",
+   "value": 33,
    "type": "voucher",
    "category": "בילוי ותרבות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -26298,25 +26316,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "החבר הדמיוני שלי"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "כרטיס כניסה להצגות תיאטרון",
-   "title": "כרטיס כניסה להצגות תיאטרון - לרכישה ב-₪100 בשווי ₪115",
-   "discount": "13% (115 ₪ ב-100 ₪)",
-   "value": 13,
-   "type": "voucher",
-   "category": "בילוי ותרבות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "כרטיס כניסה להצגות תיאטרון"
+    "WINTER DREAMS"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -26341,24 +26341,6 @@
   },
   {
    "program": "corporate",
-   "merchant": "הדבר העגול הזה",
-   "title": "הדבר העגול הזה - תיאטרון דוואי - 20% הנחה +5% הנחה במעמד חיוב",
-   "discount": "20% הנחה",
-   "value": 20,
-   "type": "club",
-   "category": "בילוי ותרבות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "הדבר העגול הזה"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "כרטיס כניסה למופעי זמר",
    "title": "כרטיס כניסה למופעי זמר - לרכישה ב-₪89 בשווי ₪115",
    "discount": "23% (115 ₪ ב-89 ₪)",
@@ -26377,6 +26359,78 @@
   },
   {
    "program": "corporate",
+   "merchant": "הדבר העגול הזה",
+   "title": "הדבר העגול הזה - תיאטרון דוואי - 20% הנחה +5% הנחה במעמד חיוב",
+   "discount": "20% הנחה",
+   "value": 20,
+   "type": "club",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "הדבר העגול הזה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "סינדרלה",
+   "title": "סינדרלה - מבית הבלט הישראלי - לרכישה ב-₪99 במקום ₪179",
+   "discount": "45% (179 ₪ ב-99 ₪)",
+   "value": 45,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "סינדרלה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "כרטיס כניסה להצגות תיאטרון",
+   "title": "כרטיס כניסה להצגות תיאטרון - לרכישה ב-₪100 בשווי ₪115",
+   "discount": "13% (115 ₪ ב-100 ₪)",
+   "value": 13,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "כרטיס כניסה להצגות תיאטרון"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "קטנטנות",
+   "title": "קטנטנות - לרכישה ב-₪167 במקום ₪229",
+   "discount": "27% (229 ₪ ב-167 ₪)",
+   "value": 27,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "קטנטנות"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
    "merchant": "מוטי אהרונוביץ",
    "title": "מוטי אהרונוביץ - מופע סטנדאפ ב₪80 +5% הנחה במעמד חיוב",
    "discount": "5% הנחה",
@@ -26389,42 +26443,6 @@
    "online": false,
    "keywords": [
     "מוטי אהרונוביץ"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "סביב העולם",
-   "title": "סביב העולם - לרכישה ב-₪167 במקום ₪299",
-   "discount": "44% (299 ₪ ב-167 ₪)",
-   "value": 44,
-   "type": "voucher",
-   "category": "בילוי ותרבות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "סביב העולם"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "WINTER DREAMS",
-   "title": "WINTER DREAMS - לרכישה ב-₪93 במקום ₪139",
-   "discount": "33% (139 ₪ ב-93 ₪)",
-   "value": 33,
-   "type": "voucher",
-   "category": "בילוי ותרבות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "WINTER DREAMS"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -26485,24 +26503,6 @@
   },
   {
    "program": "corporate",
-   "merchant": "קיפצובה",
-   "title": "קיפצובה - פארק שעשועים שוברים עד 31% הנחה",
-   "discount": "31% הנחה",
-   "value": 31,
-   "type": "club",
-   "category": "בילוי ותרבות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "קיפצובה"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "כרטיס לספארי",
    "title": "כרטיס לספארי - לרכישה ב- ₪95 במקום ₪116",
    "discount": "18% (116 ₪ ב-95 ₪)",
@@ -26521,18 +26521,18 @@
   },
   {
    "program": "corporate",
-   "merchant": "כרטיס ללונה פארק",
-   "title": "כרטיס ללונה פארק - לרכישה ב- ₪129 במקום ₪149",
-   "discount": "13% (149 ₪ ב-129 ₪)",
-   "value": 13,
-   "type": "voucher",
+   "merchant": "קיפצובה",
+   "title": "קיפצובה - פארק שעשועים שוברים עד 31% הנחה",
+   "discount": "31% הנחה",
+   "value": 31,
+   "type": "club",
    "category": "בילוי ותרבות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
    "source": "מועדון Corporate",
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "כרטיס ללונה פארק"
+    "קיפצובה"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -26551,6 +26551,24 @@
    "online": false,
    "keywords": [
     "כרטיס לסופרלנד"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "כרטיס ללונה פארק",
+   "title": "כרטיס ללונה פארק - לרכישה ב- ₪129 במקום ₪149",
+   "discount": "13% (149 ₪ ב-129 ₪)",
+   "value": 13,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "כרטיס ללונה פארק"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -26647,24 +26665,6 @@
   },
   {
    "program": "corporate",
-   "merchant": "150 אסימונים-STREET GAMES",
-   "title": "150 אסימונים-STREET GAMES - לרכישה ב-₪93 בשווי ₪120",
-   "discount": "22% (120 ₪ ב-93 ₪)",
-   "value": 22,
-   "type": "voucher",
-   "category": "בילוי ותרבות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "150 אסימונים-STREET GAMES"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "75 אסימונים STREET GAMES",
    "title": "75 אסימונים STREET GAMES - לרכישה ב-₪53 בשווי ₪65",
    "discount": "18% (65 ₪ ב-53 ₪)",
@@ -26683,24 +26683,6 @@
   },
   {
    "program": "corporate",
-   "merchant": "שובר יום הולדת",
-   "title": "שובר יום הולדת - לרכישה ב-₪750 בשווי ₪1,000",
-   "discount": "25% (1000 ₪ ב-750 ₪)",
-   "value": 25,
-   "type": "voucher",
-   "category": "בילוי ותרבות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "שובר יום הולדת"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "משחק באולינג לזוג",
    "title": "משחק באולינג לזוג - לרכישה ב-₪66 במקום ₪74",
    "discount": "11% (74 ₪ ב-66 ₪)",
@@ -26713,6 +26695,42 @@
    "online": false,
    "keywords": [
     "משחק באולינג לזוג"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "150 אסימונים-STREET GAMES",
+   "title": "150 אסימונים-STREET GAMES - לרכישה ב-₪93 בשווי ₪120",
+   "discount": "22% (120 ₪ ב-93 ₪)",
+   "value": 22,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "150 אסימונים-STREET GAMES"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "שובר יום הולדת",
+   "title": "שובר יום הולדת - לרכישה ב-₪750 בשווי ₪1,000",
+   "discount": "25% (1000 ₪ ב-750 ₪)",
+   "value": 25,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "שובר יום הולדת"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -26791,10 +26809,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "אבוב שכיבה יחיד קיסוסקי אילת",
-   "title": "אבוב שכיבה יחיד קיסוסקי אילת - לרכישה ב-₪60 במקום ₪80",
-   "discount": "25% (80 ₪ ב-60 ₪)",
-   "value": 25,
+   "merchant": "דיל אקשן וכיף קיסוסקי אילת",
+   "title": "דיל אקשן וכיף קיסוסקי אילת - לרכישה ב-₪155 במקום ₪190",
+   "discount": "18% (190 ₪ ב-155 ₪)",
+   "value": 18,
    "type": "voucher",
    "category": "בילוי ותרבות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -26802,25 +26820,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "אבוב שכיבה יחיד קיסוסקי אילת"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "מצנח ים זוגי קיסוסקי אילת",
-   "title": "מצנח ים זוגי קיסוסקי אילת - לרכישה ב-₪340 במקום ₪360",
-   "discount": "6% (360 ₪ ב-340 ₪)",
-   "value": 6,
-   "type": "voucher",
-   "category": "בילוי ותרבות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "מצנח ים זוגי קיסוסקי אילת"
+    "דיל אקשן וכיף קיסוסקי אילת"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -26845,28 +26845,10 @@
   },
   {
    "program": "corporate",
-   "merchant": "אופנוע ים יחיד קיסוסקי אילת",
-   "title": "אופנוע ים יחיד קיסוסקי אילת - לרכישה ב-₪160 במקום ₪190",
-   "discount": "16% (190 ₪ ב-160 ₪)",
-   "value": 16,
-   "type": "voucher",
-   "category": "אופנה",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "אופנוע ים יחיד קיסוסקי אילת"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "דיל לעוף בטירוף קיסוסקי אילת",
-   "title": "דיל לעוף בטירוף קיסוסקי אילת - לרכישה ב-₪250 במקום ₪295",
-   "discount": "15% (295 ₪ ב-250 ₪)",
-   "value": 15,
+   "merchant": "מצנח ים זוגי קיסוסקי אילת",
+   "title": "מצנח ים זוגי קיסוסקי אילת - לרכישה ב-₪340 במקום ₪360",
+   "discount": "6% (360 ₪ ב-340 ₪)",
+   "value": 6,
    "type": "voucher",
    "category": "בילוי ותרבות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
@@ -26874,7 +26856,43 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "דיל לעוף בטירוף קיסוסקי אילת"
+    "מצנח ים זוגי קיסוסקי אילת"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "אבוב שכיבה יחיד קיסוסקי אילת",
+   "title": "אבוב שכיבה יחיד קיסוסקי אילת - לרכישה ב-₪60 במקום ₪80",
+   "discount": "25% (80 ₪ ב-60 ₪)",
+   "value": 25,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "אבוב שכיבה יחיד קיסוסקי אילת"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "טורנדו סירת מירוץ קיסוסקי אילת",
+   "title": "טורנדו סירת מירוץ קיסוסקי אילת - לרכישה ב-₪52 במקום ₪70",
+   "discount": "26% (70 ₪ ב-52 ₪)",
+   "value": 26,
+   "type": "voucher",
+   "category": "בילוי ותרבות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "טורנדו סירת מירוץ קיסוסקי אילת"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -26899,18 +26917,18 @@
   },
   {
    "program": "corporate",
-   "merchant": "תו קנייה לרשת נעלי BROOKS",
-   "title": "תו קנייה לרשת נעלי BROOKS - לרכישה ב-₪85 בשווי ₪100",
-   "discount": "15% (100 ₪ ב-85 ₪)",
+   "merchant": "תו קנייה ל-raven",
+   "title": "תו קנייה ל-raven - לרכישה ב-₪170 בשווי ₪200",
+   "discount": "15% (200 ₪ ב-170 ₪)",
    "value": 15,
    "type": "voucher",
-   "category": "אופנה",
+   "category": "בילוי ותרבות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
    "source": "מועדון Corporate",
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "תו קנייה לרשת נעלי BROOKS"
+    "תו קנייה ל-raven"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -26935,18 +26953,18 @@
   },
   {
    "program": "corporate",
-   "merchant": "תו קנייה ל-raven",
-   "title": "תו קנייה ל-raven - לרכישה ב-₪170 בשווי ₪200",
-   "discount": "15% (200 ₪ ב-170 ₪)",
+   "merchant": "תו קנייה לרשת נעלי BROOKS",
+   "title": "תו קנייה לרשת נעלי BROOKS - לרכישה ב-₪85 בשווי ₪100",
+   "discount": "15% (100 ₪ ב-85 ₪)",
    "value": 15,
    "type": "voucher",
-   "category": "בילוי ותרבות",
+   "category": "אופנה",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
    "source": "מועדון Corporate",
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "תו קנייה ל-raven"
+    "תו קנייה לרשת נעלי BROOKS"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -26971,42 +26989,6 @@
   },
   {
    "program": "corporate",
-   "merchant": "15%+3% הנחה במלון הכרם",
-   "title": "15%+3% הנחה במלון הכרם - לילה אמצ\"ש בת\"א שובר מתנה 200₪ באבא יאגה",
-   "discount": "15% הנחה",
-   "value": 15,
-   "type": "club",
-   "category": "חופשות וטיסות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "15%+3% הנחה במלון הכרם"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "תו קנייה לרשת למטייל",
-   "title": "תו קנייה לרשת למטייל - לרכישה ב-₪184 בשווי ₪200",
-   "discount": "8% (200 ₪ ב-184 ₪)",
-   "value": 8,
-   "type": "voucher",
-   "category": "חופשות וטיסות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "תו קנייה לרשת למטייל"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
    "merchant": "שובר לחופשה – נופש בארץ/ בחו\"ל",
    "title": "שובר לחופשה – נופש בארץ/ בחו\"ל - לרכישה ב-₪450 בשווי ₪500",
    "discount": "10% (500 ₪ ב-450 ₪)",
@@ -27019,6 +27001,24 @@
    "online": false,
    "keywords": [
     "שובר לחופשה – נופש בארץ/ בחו\"ל"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "15%+3% הנחה במלון הכרם",
+   "title": "15%+3% הנחה במלון הכרם - לילה אמצ\"ש בת\"א שובר מתנה 200₪ באבא יאגה",
+   "discount": "15% הנחה",
+   "value": 15,
+   "type": "club",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "15%+3% הנחה במלון הכרם"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -27043,18 +27043,18 @@
   },
   {
    "program": "corporate",
-   "merchant": "15% +3% הנחה במלון הכרם",
-   "title": "15% +3% הנחה במלון הכרם - לילה סופ\"ש בת\"א שובר מתנה 200₪ באבא יאגה",
-   "discount": "15% הנחה",
-   "value": 15,
-   "type": "club",
+   "merchant": "תו קנייה לרשת למטייל",
+   "title": "תו קנייה לרשת למטייל - לרכישה ב-₪184 בשווי ₪200",
+   "discount": "8% (200 ₪ ב-184 ₪)",
+   "value": 8,
+   "type": "voucher",
    "category": "חופשות וטיסות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
    "source": "מועדון Corporate",
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "15% +3% הנחה במלון הכרם"
+    "תו קנייה לרשת למטייל"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -27073,6 +27073,24 @@
    "online": false,
    "keywords": [
     "תו קנייה לרשת למטייל"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "15% +3% הנחה במלון הכרם",
+   "title": "15% +3% הנחה במלון הכרם - לילה סופ\"ש בת\"א שובר מתנה 200₪ באבא יאגה",
+   "discount": "15% הנחה",
+   "value": 15,
+   "type": "club",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "15% +3% הנחה במלון הכרם"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -27151,18 +27169,18 @@
   },
   {
    "program": "corporate",
-   "merchant": "eSIMo",
-   "title": "eSIMo - שובר בשווי $10 - לרכישה ב-₪24 בשווי ₪34",
-   "discount": "29% (34 ₪ ב-24 ₪)",
-   "value": 29,
-   "type": "voucher",
+   "merchant": "רשת AFI HOTELS",
+   "title": "רשת AFI HOTELS - 12% הנחה בהזמנות אונליין באתר",
+   "discount": "12% הנחה",
+   "value": 12,
+   "type": "club",
    "category": "חופשות וטיסות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
    "source": "מועדון Corporate",
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "eSIMo"
+    "רשת AFI HOTELS"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -27187,36 +27205,18 @@
   },
   {
    "program": "corporate",
-   "merchant": "רשת AFI HOTELS",
-   "title": "רשת AFI HOTELS - 12% הנחה בהזמנות אונליין באתר",
-   "discount": "12% הנחה",
-   "value": 12,
-   "type": "club",
+   "merchant": "eSIMo",
+   "title": "eSIMo - שובר בשווי $10 - לרכישה ב-₪24 בשווי ₪34",
+   "discount": "29% (34 ₪ ב-24 ₪)",
+   "value": 29,
+   "type": "voucher",
    "category": "חופשות וטיסות",
    "howToRedeem": "רוכשים באתר מועדון Corporate.",
    "source": "מועדון Corporate",
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "רשת AFI HOTELS"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "פסח 2027 בגיאורגיה- SKY36",
-   "title": "פסח 2027 בגיאורגיה- SKY36 - 3% הנחה במעמד ההזמנה +4% הנחה במעמד חיוב",
-   "discount": "3% הנחה",
-   "value": 3,
-   "type": "club",
-   "category": "חופשות וטיסות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "פסח 2027 בגיאורגיה- SKY36"
+    "eSIMo"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -27235,6 +27235,24 @@
    "online": false,
    "keywords": [
     "פסח כשר בגיאורגיה- SKY360"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "פסח 2027 בגיאורגיה- SKY36",
+   "title": "פסח 2027 בגיאורגיה- SKY36 - 3% הנחה במעמד ההזמנה +4% הנחה במעמד חיוב",
+   "discount": "3% הנחה",
+   "value": 3,
+   "type": "club",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "פסח 2027 בגיאורגיה- SKY36"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -27313,8 +27331,8 @@
   },
   {
    "program": "corporate",
-   "merchant": "חבילת נופש ​​​​​​​לבוקרשט",
-   "title": "חבילת נופש ​​​​​​​לבוקרשט - החל מ- $699 לאדם +3% הנחה במעמד חיוב",
+   "merchant": "מדגסקר בטיסות ישירות",
+   "title": "מדגסקר בטיסות ישירות - €100 הנחה לזוג +3% הנחה במעמד חיוב",
    "discount": "3% הנחה",
    "value": 3,
    "type": "club",
@@ -27324,43 +27342,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "חבילת נופש ​​​​​​​לבוקרשט"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "טיול מאורגן מקיף ליפן",
-   "title": "טיול מאורגן מקיף ליפן - 3% הנחה במעמד חיוב",
-   "discount": "3% הנחה",
-   "value": 3,
-   "type": "club",
-   "category": "חופשות וטיסות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "טיול מאורגן מקיף ליפן"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "חבילות נופש לטביליסי",
-   "title": "חבילות נופש לטביליסי - החל מ- $599 לאדם +3% הנחה במעמד חיוב",
-   "discount": "3% הנחה",
-   "value": 3,
-   "type": "club",
-   "category": "חופשות וטיסות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "חבילות נופש לטביליסי"
+    "מדגסקר בטיסות ישירות"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -27385,6 +27367,24 @@
   },
   {
    "program": "corporate",
+   "merchant": "טיולים מאורגנים לוייטנאם / לוייטנאם וקמבודיה",
+   "title": "טיולים מאורגנים לוייטנאם / לוייטנאם וקמבודיה - $100 הנחה לזוג +3% הנחה במעמד חיוב",
+   "discount": "3% הנחה",
+   "value": 3,
+   "type": "club",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "טיולים מאורגנים לוייטנאם / לוייטנאם וקמבודיה"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
    "merchant": "דרום אפריקה לשומרי מסורת",
    "title": "דרום אפריקה לשומרי מסורת - הטבת ויזה כניסה מתנה +5% הנחה במעמד חיוב",
    "discount": "5% הנחה",
@@ -27397,24 +27397,6 @@
    "online": false,
    "keywords": [
     "דרום אפריקה לשומרי מסורת"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "טיול מאורגן ליפן בפריחת הדובדבן",
-   "title": "טיול מאורגן ליפן בפריחת הדובדבן - $80 הנחה לנוסע +3% הנחה במעמד חיוב",
-   "discount": "3% הנחה",
-   "value": 3,
-   "type": "club",
-   "category": "חופשות וטיסות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "טיול מאורגן ליפן בפריחת הדובדבן"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -27439,8 +27421,8 @@
   },
   {
    "program": "corporate",
-   "merchant": "טיולים מאורגנים לוייטנאם / לוייטנאם וקמבודיה",
-   "title": "טיולים מאורגנים לוייטנאם / לוייטנאם וקמבודיה - $100 הנחה לזוג +3% הנחה במעמד חיוב",
+   "merchant": "חבילות נופש לטביליסי",
+   "title": "חבילות נופש לטביליסי - החל מ- $599 לאדם +3% הנחה במעמד חיוב",
    "discount": "3% הנחה",
    "value": 3,
    "type": "club",
@@ -27450,33 +27432,15 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "טיולים מאורגנים לוייטנאם / לוייטנאם וקמבודיה"
+    "חבילות נופש לטביליסי"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
   },
   {
    "program": "corporate",
-   "merchant": "טיול מאורגן לויאטנם",
-   "title": "טיול מאורגן לויאטנם - החל מ–$2,899 לאדם +2.5% הנחה במעמד חיוב",
-   "discount": "2.5% הנחה",
-   "value": 2.5,
-   "type": "club",
-   "category": "חופשות וטיסות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "טיול מאורגן לויאטנם"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "מדגסקר בטיסות ישירות",
-   "title": "מדגסקר בטיסות ישירות - €100 הנחה לזוג +3% הנחה במעמד חיוב",
+   "merchant": "טיול מאורגן ליפן בפריחת הדובדבן",
+   "title": "טיול מאורגן ליפן בפריחת הדובדבן - $80 הנחה לנוסע +3% הנחה במעמד חיוב",
    "discount": "3% הנחה",
    "value": 3,
    "type": "club",
@@ -27486,25 +27450,7 @@
    "url": "https://www.mycorporate.co.il/",
    "online": false,
    "keywords": [
-    "מדגסקר בטיסות ישירות"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "טיול מאורגן לתאילנד",
-   "title": "טיול מאורגן לתאילנד - $80 הנחה לנוסע +3% הנחה במעמד חיוב",
-   "discount": "3% הנחה",
-   "value": 3,
-   "type": "club",
-   "category": "חופשות וטיסות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "טיול מאורגן לתאילנד"
+    "טיול מאורגן ליפן בפריחת הדובדבן"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -27529,6 +27475,78 @@
   },
   {
    "program": "corporate",
+   "merchant": "טיול מאורגן לתאילנד",
+   "title": "טיול מאורגן לתאילנד - $80 הנחה לנוסע +3% הנחה במעמד חיוב",
+   "discount": "3% הנחה",
+   "value": 3,
+   "type": "club",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "טיול מאורגן לתאילנד"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "טיול מאורגן מקיף ליפן",
+   "title": "טיול מאורגן מקיף ליפן - 3% הנחה במעמד חיוב",
+   "discount": "3% הנחה",
+   "value": 3,
+   "type": "club",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "טיול מאורגן מקיף ליפן"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "טיול מאורגן לויאטנם",
+   "title": "טיול מאורגן לויאטנם - החל מ–$2,899 לאדם +2.5% הנחה במעמד חיוב",
+   "discount": "2.5% הנחה",
+   "value": 2.5,
+   "type": "club",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "טיול מאורגן לויאטנם"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "חבילת נופש ​​​​​​​לבוקרשט",
+   "title": "חבילת נופש ​​​​​​​לבוקרשט - החל מ- $699 לאדם +3% הנחה במעמד חיוב",
+   "discount": "3% הנחה",
+   "value": 3,
+   "type": "club",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "חבילת נופש ​​​​​​​לבוקרשט"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
    "merchant": "אוטו יורופ",
    "title": "אוטו יורופ - השכרת רכב בחו\"ל - 8% הנחה + 5% הנחה אוטומטית במעמד החיוב",
    "discount": "8% הנחה",
@@ -27541,6 +27559,24 @@
    "online": false,
    "keywords": [
     "אוטו יורופ"
+   ],
+   "validUntil": "",
+   "seen": "2026-12-26"
+  },
+  {
+   "program": "corporate",
+   "merchant": "טיולים מאורגנים להודו",
+   "title": "טיולים מאורגנים להודו - $100 הנחה לזוג +3% הנחה במעמד חיוב",
+   "discount": "3% הנחה",
+   "value": 3,
+   "type": "club",
+   "category": "חופשות וטיסות",
+   "howToRedeem": "רוכשים באתר מועדון Corporate.",
+   "source": "מועדון Corporate",
+   "url": "https://www.mycorporate.co.il/",
+   "online": false,
+   "keywords": [
+    "טיולים מאורגנים להודו"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
@@ -27577,24 +27613,6 @@
    "online": false,
    "keywords": [
     "שובר לאתר TIKTIK"
-   ],
-   "validUntil": "",
-   "seen": "2026-12-26"
-  },
-  {
-   "program": "corporate",
-   "merchant": "טיולים מאורגנים להודו",
-   "title": "טיולים מאורגנים להודו - $100 הנחה לזוג +3% הנחה במעמד חיוב",
-   "discount": "3% הנחה",
-   "value": 3,
-   "type": "club",
-   "category": "חופשות וטיסות",
-   "howToRedeem": "רוכשים באתר מועדון Corporate.",
-   "source": "מועדון Corporate",
-   "url": "https://www.mycorporate.co.il/",
-   "online": false,
-   "keywords": [
-    "טיולים מאורגנים להודו"
    ],
    "validUntil": "",
    "seen": "2026-12-26"
